@@ -17,6 +17,10 @@ Try [Chat to Project](chat-to-project/README.md) or [Treasures](PILOT.md) in pri
 
 Keep the issue link. When a fix lands, try the same case on the linked version. Reply in the same thread with “worked”, “still blocked” or “different result” and the detail that changed. Reporting is voluntary. Posting a report gives no permission to quote you in marketing.
 
+## Optional weekly review for Treasures
+
+[Set up the skill](KEEP.md) to keep a private list of fictional checks, bugs and ideas. When supported, your agent can show one weekly review. It needs your approval before submitting each selected draft through the forms above. An unconfirmed attempt stays on hold. You can use these forms yourself at any time.
+
 ## Maintainer checklist
 
 Use the issue itself as the record. Before each release and during feedback reviews, check [recent issue activity](https://github.com/lifeosgit/publication-factory/issues?q=is%3Aissue+sort%3Aupdated-desc) and [pull requests including reviews](https://github.com/lifeosgit/publication-factory/pulls?q=is%3Apr+sort%3Aupdated-desc), including new comments on closed work.

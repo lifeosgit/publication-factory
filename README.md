@@ -10,7 +10,7 @@
 
 Treasures is a set of instructions for your **dot in ChatGPT**. Bring a photo of something you found. Your dot helps identify it, look for comparable sales, tell a story and prepare posts for different audiences. Correct one detail and you can see which drafts need to change.
 
-[**Get Treasures.md**](Treasures.md) · [Try the owl](examples/treasures/DEMO.md) · [Project vision](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Install Treasures once**](KEEP.md) · [**Get Treasures.md**](Treasures.md) · [Try the owl](examples/treasures/DEMO.md) · [Project vision](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ## Try it in a private conversation
 
@@ -28,7 +28,7 @@ Both drafts should change from 18 to 16 cm. The missing pad stays in the descrip
 
 > Help me identify this find. What should I photograph next? Compare completed sales with asking prices if you can. Suggest whether to sell it alone or in a bundle. Prepare a story and a separate seller preview. Show what I still need to confirm.
 
-The setup runs in conversation. It needs no extra server, code installation, social login or second AI assistant. Search and file production depend on your available tools. Without access, dot should show the gap and the next useful check. You may need to reattach it in another conversation. The setup prepares drafts. It cannot authorize real posts, sales or account changes.
+The setup runs in conversation. It needs no extra server, code installation, social login or second AI assistant. Search and file production depend on your available tools. Without access, dot should show the gap and the next useful check. For repeat use, [install the skill or keep the file in a private project](KEEP.md). The setup prepares drafts. It cannot authorize real posts, sales or account changes.
 
 ## Three factories, one physical item
 
@@ -64,6 +64,6 @@ These checks concern files and examples. Independent use in dot is a [separate e
 
 I'm [Maksym Babii](https://github.com/lifeosgit), the independent maintainer. My aim is to make everyday work in dot easy enough to start with an ordinary photo or note. Treasures grew out of Publication Factory. The original [workshop example](QUICKSTART.md) and [v1 handoff](HANDOFF.md) remain available for people who just want to turn a shop update into drafts.
 
-A useful first contribution is a fictional example that makes a draft overstate what a photo proves. [Report a case](https://github.com/lifeosgit/publication-factory/issues/new?template=first-use.md) or [send a change](CONTRIBUTING.md).
+A useful first contribution is a fictional example that makes a draft overstate what a photo proves. [Report a case](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml) or [send a change](CONTRIBUTING.md).
 
 [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Safety and privacy](SECURITY.md) · [Project notice](NOTICE.md)

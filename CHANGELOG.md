@@ -1,5 +1,11 @@
 # Change history
 
+## 0.4.0 · Treasures
+
+- Added an installable skill with the full workflow, a fresh-chat test and a private project fallback. The attachment still works on its own.
+- Added optional private quality checks and a weekly review of invented bug reports and suggestions. Each public submission needs the user's approval of the exact draft.
+- Added offline checks for consent, duplicates, interruptions, delivery receipts, opt-out and package contents.
+
 ## 0.3.2 · Treasures
 
 - Added a YouTube related-video guide with same-channel, feature-access, native readback and hold rules.
