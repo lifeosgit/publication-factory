@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Factory publication v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "revision",
+    "mode",
+    "handoff_sha256",
+    "placements"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "type": "string",
+      "const": "preview"
+    },
+    "handoff_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "asset_ids",
+          "text",
+          "fact_ids",
+          "state"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "YouTube",
+              "Facebook Page",
+              "TikTok",
+              "Instagram",
+              "Pinterest",
+              "Threads",
+              "X",
+              "Snapchat Spotlight",
+              "Bluesky",
+              "Nextdoor",
+              "Reddit",
+              "Telegram",
+              "WhatsApp Channels"
+            ]
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1,
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "pattern": "\\S"
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1,
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "state": {
+            "type": "string",
+            "const": "draft"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 13,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

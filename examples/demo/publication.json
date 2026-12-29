@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "job_id": "demo-paper-01",
+  "revision": 1,
+  "mode": "preview",
+  "handoff_sha256": "3b8d8bd5c8ce11de50c0432a67395894ca10d289d9de0dd08b72f3f491fe13fe",
+  "placements": [
+    {
+      "target": "Facebook Page",
+      "asset_ids": [
+        "invitation"
+      ],
+      "text": "Which page would you mend first? Fold & Field’s paper repair workshop is on Saturday at 11:00. Capacity is 8. What would you like to learn?",
+      "fact_ids": [
+        "event",
+        "time",
+        "capacity"
+      ],
+      "state": "draft"
+    },
+    {
+      "target": "Telegram",
+      "asset_ids": [
+        "invitation"
+      ],
+      "text": "Saturday · 11:00\nFold & Field paper repair workshop · 8 seats\nWhat would you like to know?",
+      "fact_ids": [
+        "event",
+        "time",
+        "capacity"
+      ],
+      "state": "draft"
+    }
+  ]
+}

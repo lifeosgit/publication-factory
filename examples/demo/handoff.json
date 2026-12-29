@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "job_id": "demo-paper-01",
+  "revision": 1,
+  "mode": "preview",
+  "brand": "Fold & Field",
+  "audience": "People curious about repairing paper",
+  "objective": "Invite questions about the workshop",
+  "facts": [
+    {
+      "id": "event",
+      "text": "Fold & Field offers a paper repair workshop.",
+      "source": "Fictional brief, section A"
+    },
+    {
+      "id": "time",
+      "text": "Saturday at 11:00.",
+      "source": "Fictional brief, section B"
+    },
+    {
+      "id": "capacity",
+      "text": "Capacity is 8 seats.",
+      "source": "Fictional brief, section C"
+    }
+  ],
+  "targets": [
+    "Facebook Page",
+    "Telegram"
+  ],
+  "assets": [
+    {
+      "id": "invitation",
+      "path": "assets/invitation.txt",
+      "media_type": "text/plain",
+      "sha256": "8f82d9921adcf68c553fd0515cb82548285890d8f8edcddf7f0b1753a4c31ac5",
+      "rights": "Original example copy for this fictional demonstration.",
+      "alt": "Text invitation for a paper repair workshop, Saturday at 11:00, capacity 8.",
+      "fact_ids": [
+        "event",
+        "time",
+        "capacity"
+      ]
+    }
+  ],
+  "review": {
+    "creator": "simulated-writer",
+    "reviewer": "simulated-editor",
+    "decision": "accepted",
+    "checks": [
+      "facts",
+      "rights",
+      "accessibility",
+      "format"
+    ]
+  }
+}

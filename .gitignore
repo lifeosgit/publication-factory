@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+.DS_Store
+private/
+runs/
+dist/
+*-proof.html
+proof.html
+!examples/demo/proof.html
+brief-*.md
