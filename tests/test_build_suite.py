@@ -45,3 +45,12 @@ class TreasuresSetup(unittest.TestCase):
             self.assertFalse(any(c.isalpha() and not c.isascii() for c in body), name)
             if name.endswith('-Factory.md') or name == 'Treasures.md':
                 self.assertIn('Use English throughout.', body)
+
+    def test_youtube_related_video_stays_verified_and_optional(self):
+        source = (ROOT / 'playbooks/channels/youtube.md').read_text(encoding='utf-8')
+        self.assertIn('same-channel public or unlisted companion', source)
+        self.assertIn('N/A** or **HOLD**', source)
+        self.assertIn('native readback', source)
+        for name, data in attachments().items():
+            if 'Publication' in name or name == 'Treasures.md':
+                self.assertIn('same-channel public or unlisted companion', data.decode())

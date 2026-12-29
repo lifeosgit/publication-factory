@@ -34,7 +34,7 @@ def attachments(root=ROOT):
         title = 'Treasures' if full else label + ' Factory'
         scope = ('Use Research, Content and Publication together for one find.'
                  if full else f'Use {title} alone. Return its record and stop.')
-        sections = [f'# {title} · 0.3.1 · for your dot in ChatGPT\n\n'
+        sections = [f'# {title} · 0.3.2 · for your dot in ChatGPT\n\n'
                     f'{scope} Use English throughout. Start with a photo, a note, '
                     'or “Run the owl exercise”. Keep all results in private preview.\n\n'
                     'Independent project by Maksym Babii. Instructions and forms are embedded. '
