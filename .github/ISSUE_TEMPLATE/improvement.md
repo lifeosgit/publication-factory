@@ -1,6 +1,6 @@
 ---
-name: Improvement or correction
-about: Suggest a change, including a clearer example or test
+name: Channel guidance correction
+about: Help verify a change to a publication channel.
 title: "[Improvement] "
 ---
 What did you try? Include the release version.
@@ -11,4 +11,4 @@ What change would help? What should still work afterwards?
 
 For a platform change, include the current official source, observation date and region.
 
-Please omit personal data, customer materials, credentials and private links.
+Use English and fictional details only. Leave out personal data, customer materials, credentials and private links.

@@ -1,6 +1,6 @@
 ---
-name: First run in dot
-about: Share a small fictional reproduction
+name: Treasures exercise in dot
+about: Walk through the owl or workshop exercise.
 title: "[First run] "
 ---
 Which release and attachment did you try?

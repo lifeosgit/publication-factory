@@ -1,5 +1,10 @@
 # Change history
 
+## Chat to Project 1.0.0 · Separate setup
+
+- Added a [standalone attachment](chat-to-project/Chat-to-Project.md) for turning an idea or conversation into a private working project. Try the [book swap](chat-to-project/TRY.md), change its venue twice and check the handoff.
+- Added a [portfolio](PORTFOLIO.md) and [public feedback forms](FEEDBACK.md) for both products. The Treasures 0.3.0 attachments are unchanged.
+
 ## 0.3.0 · Treasures
 
 - Added Research, Content and Publication as standalone setups and one complete photo-to-publication workflow.

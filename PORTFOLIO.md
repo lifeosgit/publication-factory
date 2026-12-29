@@ -1,0 +1,18 @@
+# Ready-to-use setups for dot
+
+Bring something you already have. Pick one file and use it in a private chat. Each setup is free to try and works independently.
+
+| Start with | Pick a setup | Test it with an example |
+| --- | --- | --- |
+| An idea or an old conversation | [**Chat to Project**](chat-to-project/README.md) · Turn decisions into a private project with working instructions, focused chats and a first result. Also designed for ChatGPT Work. | [Correct a book swap sign](chat-to-project/TRY.md) |
+| A photo or notes about an object | [**Treasures**](README.md) · Research the item, prepare a story and adapt it into channel drafts with a publication plan. | [Investigate a brass-colored owl](examples/treasures/DEMO.md) |
+
+**Just need one stage of Treasures?** Download [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md).
+
+## Help shape the next version
+
+A useful report can be as short as “I changed the place. The brief changed but the sign kept the old address.” Use fictional details only. Search for a matching issue and add a comment, or start with one of the forms.
+
+[Report a test](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml) · [Suggest an improvement](https://github.com/lifeosgit/publication-factory/issues/new?template=idea.yml) · [Share an example](https://github.com/lifeosgit/publication-factory/issues/new?template=example.yml) · [How we handle feedback](FEEDBACK.md)
+
+Independent work by [Maksym Babii](https://github.com/lifeosgit). No affiliation with OpenAI. The setups are [MIT licensed](LICENSE). Your service access, available tools and usage limits still apply.
