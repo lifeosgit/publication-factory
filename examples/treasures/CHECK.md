@@ -1,0 +1,17 @@
+# Trace the owl through all three factories
+
+The training narrator supplies the measurement and reports a missing pad. The AI illustration shows a color and shape. It cannot establish the underlying material, the condition of the base or the existence of a real product. “Verified” in this fixture means supported within the fictional exercise.
+
+From a trusted checkout with Python 3.11 or newer, run these optional read-only checks.
+
+```sh
+python tools/treasures.py examples/treasures
+python -m unittest discover -s tests -p test_treasures.py -v
+```
+
+1. Read [the Item Card](item.json). Locate the owner's statements F3 and F4. No comparable transactions or price decision support an offer.
+2. Compare [the Creative Pack](creative.json) to [the illustration](owl.jpg). Facebook Page asks about material. Telegram asks what a front view misses. Both cite the same facts.
+3. Inspect [the Publication Plan](plan.json). Expect two editorial drafts, a held seller route and `publication_authorized` set to `false`. The checker prints the exact plan digest for later comparison.
+4. The correction test changes 18 cm to 16 cm in a temporary copy. The old pack fails. Updating the pack leaves the plan stale. Both drafts must carry the correction and retain the missing pad. The stock test checks that a reservation blocks an offer while the stories remain usable.
+
+This checker covers the small English exercise only. It requires literal fact phrases, matching file digests, references and revisions. It cannot evaluate meaning, validate rights, establish true inventory or detect a false source repackaged with fresh digests. A person still reviews the evidence and copy. It never contacts an account or publishes.

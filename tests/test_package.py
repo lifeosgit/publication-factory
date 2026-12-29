@@ -25,8 +25,8 @@ class DotAttachment(unittest.TestCase):
         self.assertIn("Fold & Field", attachment)
         self.assertIn("Saturday at 11:00", attachment)
         self.assertIn("unverified text draft", attachment)
-        for start in ("Run the Fold & Field demo", "Покажи пример", "Покажи приклад"):
-            self.assertIn(start, attachment)
+        self.assertIn("Run the Fold & Field demo", attachment)
+        self.assertIn("Use English throughout.", attachment)
 
     def test_target_coverage(self):
         text = build().decode()

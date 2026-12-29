@@ -1,71 +1,66 @@
-# Publication Factory
+# Treasures · From a photo to a publication plan
 
-**One shop update. A draft for each channel. A way to check what changed.**
+**What could you say about this owl if all you had was a picture?**
 
-Publication Factory is an open-source setup for your **dot in ChatGPT**. Attach one file and give it a note. Your dot prepares drafts for different audiences, shows which facts support them and flags what you still need to confirm. You decide what goes live.
+<img src="examples/treasures/owl.jpg" width="400" alt="AI-generated example of a brass-colored owl on a rectangular base against a teal background">
 
-This is our [first step toward a library of everyday workflows for dot](ROADMAP.md). The project includes guides for 13 channels, an example you can try in three languages and an offline checker for teams reviewing files.
+*Fictional exercise. The color is visible. The material, the height and a missing felt pad under the base need other evidence.*
 
-[Get the setup](Publication-Factory.md) · [English / Українська / Русский](QUICKSTART.md) · [Try the pilot](PILOT.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+Treasures is a set of instructions for your **dot in ChatGPT**. Bring a photo of something you found. Your dot helps identify it, look for comparable sales, tell a story and prepare posts for different audiences. Correct one detail and you can see which drafts need to change.
 
-## The room holds eight. How many seats are left?
-
-**We don't know.** “Eight seats left” turns a fact about the room into a promise the owner never made.
-
-In the [fictional brief](examples/demo/BRIEF.md), Fold & Field asks readers what they want to learn at a paper repair workshop. The owner supplied the time and capacity, with no booking figures.
-
-| Audience | Sample draft |
-| --- | --- |
-| Facebook Page | Which page would you mend first? Join Fold & Field for a paper repair workshop on Saturday at 11:00. Capacity: 8. What would you like to learn? |
-| Telegram | Saturday · 11:00<br>Fold & Field paper repair workshop<br>Capacity: 8<br>What would you like to know? |
-
-Now the owner changes the start time to **12:30**. Both drafts should change. The capacity stays at eight. Availability, price, location and booking details remain unknown. Repeat the correction and you should still have just two current drafts.
-
-These are [worked examples](examples/demo/publication.json). Compare them with what your own dot produces.
+[**Get Treasures.md**](Treasures.md) · [Try the owl](examples/treasures/DEMO.md) · [Project vision](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ## Try it in a private conversation
 
-1. Open [Publication-Factory.md](Publication-Factory.md), choose **Download raw file** and review it.
-2. Use **+** to attach it to a private conversation with your dot in ChatGPT.
-3. Send the first message, then the correction.
+1. Open [Treasures.md](Treasures.md), choose **Download raw file** and review the instructions.
+2. Attach that one file to a private conversation with [your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot). You can also attach the [synthetic owl image](examples/treasures/owl.jpg). The exercise includes written notes for people without image access.
+3. Send the first message, review the results and try the correction.
 
-> Run the Fold & Field demo. Give me a Facebook Page draft and a Telegram draft. List unsupported claims. Keep everything in preview.
+> Run the owl exercise. Prepare a Facebook Page story and a Telegram post. Show where each claim comes from. Can I list this item for sale?
 
-> The workshop now starts at 12:30 on Saturday. Update both drafts. How many seats are left?
+> I measured again. It is 16 cm tall, and it is now reserved. Update both drafts. What should happen to the seller listing?
 
-The exercise needs no extra server, code installation or social login. The attachment supplies instructions in this conversation. You may need to attach it again later. This version prepares previews only. [Setup and reuse](INSTALL.md) · [Using your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+Both drafts should change from 18 to 16 cm. The missing pad stays in the description. The metal remains unknown. The separate seller offer stays on hold. Repeat the correction and check that you still have two current drafts.
 
-## Why publish the source?
+**Try your own find.** Attach a photo you have permission to use. Remove personal labels and location details first.
 
-A shop owner can spot a misleading word. A translator can show where it crept in. A developer can turn that example into a test. The next person can download the improved setup without learning how to run the test suite.
+> Help me identify this find. What should I photograph next? Compare completed sales with asking prices if you can. Suggest whether to sell it alone or in a bundle. Prepare a story and a separate seller preview. Show what I still need to confirm.
 
-The project gives contributors three things they can reuse under [MIT](LICENSE).
+The setup runs in conversation. It needs no extra server, code installation, social login or second AI assistant. Search and file production depend on your available tools. Without access, dot should show the gap and the next useful check. You may need to reattach it in another conversation. The setup prepares drafts. It cannot authorize real posts, sales or account changes.
 
-- **Editable instructions for 13 channels.** Each [channel guide](playbooks/channels/index.md) covers audience, creative choices and review. [Marketplace](playbooks/channels/marketplace.md) has its own checklist.
-- **A reproducible build.** A [builder](tools/package.py) turns the reviewed source files into one attachment. Contributors can verify that the download matches the source.
-- **An optional review step for teams.** Two [JSON schemas](contract) connect a source packet to its draft plan. The [offline checker](tools/check.py) detects a changed invitation or a plan tied to an earlier packet. A person still checks the meaning of the words.
+## Three factories, one physical item
 
-## A correction you can reproduce
+Each factory is available as a separate attachment. Use just the one you need, or use the [complete setup](Treasures.md) to carry one item through all three.
 
-The [workshop test](tests/test_workshop.py) changes the time in a temporary copy of the invitation. The old review fails. After a simulated review of the corrected source, the old draft plan still fails. Only the updated packet and matching plan pass together. The result is two drafts with no authorization to publish.
+| Download | What it does | What you get |
+| --- | --- | --- |
+| [1 · Research Factory](setups/Research-Factory.md) | Matches photos to physical copies, checks identifying marks and condition, compares sold and asking prices, and estimates net proceeds. | An Item Card with evidence, defects, unknowns and a selling decision. |
+| [2 · Content Factory](setups/Content-Factory.md) | Turns the evidence into copy, photos or production plans, a carousel or a video treatment, with rights and accessibility checks. | A Creative Pack linking claims and media to the item. |
+| [3 · Publication Factory](setups/Publication-Factory.md) | Adapts each piece to a destination, keeps offers separate from stories and tracks corrections, placement evidence and outcomes. | A Publication Plan with drafts, holds and an operator checklist. |
 
-Run from a trusted checkout with Python 3.11+ and the standard library.
+**For a box of mixed finds** use the [category checks](modules/research/CATEGORIES.md) and [43 operating checks](modules/research/OPERATIONS.md). Two identical covers may belong to different copies. Two proposed bundles can compete for the same copy. A reservation affects every offer containing that copy.
+
+**For a shop** use the [13 social channel guides](playbooks/channels/index.md), [profile audit](playbooks/profiles.md), [portfolio guidance](modules/publication/WORKFLOW.md) and [seller guide](modules/publication/SELLER.md). After a separately authorized publication, compare observations at the same post age. Feed corrections back to the item, the creative work or the channel guide. A shipped order and a payout each need their own evidence.
+
+## Follow the evidence
+
+Compare the [Item Card](examples/treasures/item.json), [Creative Pack](examples/treasures/creative.json) and [Publication Plan](examples/treasures/plan.json). The optional [checker](examples/treasures/CHECK.md) catches a changed image, mixed versions and broken references in the owl exercise. A person still decides whether the copy is true.
+
+From a trusted checkout with Python 3.11+ and the standard library, run
 
 ```sh
-python -m unittest discover -s tests -p test_workshop.py -v
-python tools/check.py examples/demo/handoff.json --plan examples/demo/publication.json
+python tools/treasures.py examples/treasures
+python tools/build_suite.py --check
 python tools/package.py --check
 python -m unittest discover -s tests
 ```
 
-The tests check files, examples and review rules. Live assistant behavior needs a [separate pilot](PILOT.md). This early release has no verified external adoption figures yet.
+These checks concern files and examples. Independent use in dot is a [separate evaluation](PILOT.md). No adoption figures are claimed.
 
-## From the maintainer
+## Build with us
 
-I'm [Maksym Babii](https://github.com/lifeosgit), the primary maintainer. I'm building an independent collection of ready-to-use setups exclusively for dot. My goal is to make this the first place people turn to automate recurring work at home or in a small business.
+I'm [Maksym Babii](https://github.com/lifeosgit), the independent maintainer. My aim is to make everyday work in dot easy enough to start with an ordinary photo or note. Treasures grew out of Publication Factory. The original [workshop example](QUICKSTART.md) and [v1 handoff](HANDOFF.md) remain available for people who just want to turn a shop update into drafts.
 
-My plan is to teach each workflow in public, invite people to break it with realistic examples, and show how their reports improve the next release. I would welcome guidance from experienced maintainers and the OpenAI community on evaluating assistant behavior across languages. [The roadmap](ROADMAP.md) explains how I plan to use Codex to maintain the open project.
+A useful first contribution is a fictional example that makes a draft overstate what a photo proves. [Report a case](https://github.com/lifeosgit/publication-factory/issues/new?template=first-use.md) or [send a change](CONTRIBUTING.md).
 
-**A useful first contribution** is one example where a draft makes a stronger claim than the original note. [Share a fictional example](https://github.com/lifeosgit/publication-factory/issues/new?template=first-use.md) or [send a correction](CONTRIBUTING.md).
-
-[Handoff format](HANDOFF.md) · [Profile audit](playbooks/profiles.md) · [Change history](CHANGELOG.md) · [Security](SECURITY.md) · [Independent project and license](NOTICE.md)
+[Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Safety and privacy](SECURITY.md) · [Project notice](NOTICE.md)

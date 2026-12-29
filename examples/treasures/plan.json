@@ -1,0 +1,48 @@
+{
+  "item_id": "owl-01",
+  "revision": 1,
+  "pack_revision": 1,
+  "mode": "preview",
+  "creative_sha256": "8f578d324ebc9acec677041ed88f6db8b915d8fdf0c4bc17d3655789212c8bcc",
+  "placements": [
+    {
+      "variant_id": "finish",
+      "target": "Facebook Page",
+      "purpose": "editorial",
+      "copy": "Can you identify a material by color alone? This is one owl-shaped bookend, 18 cm tall. Brass-colored describes what we see. The material is still a mystery. The owner says one felt pad is missing. Which angle would you ask to see next?",
+      "fact_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "asset_ids": [
+        "owl-front"
+      ],
+      "state": "draft",
+      "disclosure": "Fictional example with an AI illustration."
+    },
+    {
+      "variant_id": "base",
+      "target": "Telegram",
+      "purpose": "editorial",
+      "copy": "What does the front view miss? This brass-colored find is one owl-shaped bookend, 18 cm tall. The owner checked underneath and found that one felt pad is missing.",
+      "fact_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "asset_ids": [
+        "owl-front"
+      ],
+      "state": "draft",
+      "disclosure": "Fictional example with an AI illustration."
+    }
+  ],
+  "seller_handoff": {
+    "state": "held",
+    "reason": "Training illustration only. No verified stock, comparable sales, real listing photos or approved price."
+  },
+  "feedback": "For each surface, count replies identifying a missing view in the first day. No responses have been measured."
+}

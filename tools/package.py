@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'Publication-Factory.md'
-VERSION = '0.2.2'
+VERSION = '0.3.0'
 
 
 def reviewed(root):
@@ -41,13 +41,9 @@ def build(root=ROOT):
 
 For your dot in ChatGPT. Created by Maksym Babii, an independent maintainer.
 
-Follow the owner's request. If no task was given, offer the Fold & Field demo or a new shop note. Use the note path by default. Do not run every workflow. Reply in the user's language. Use only the owner's own facts for real jobs. No live actions.
+Follow the owner's request. If no task was given, offer the Fold & Field demo or a new shop note. Use the note path by default. Do not run every workflow. Use English throughout. Use only the owner's own facts for real jobs. No live actions.
 
 **Start** · Run the Fold & Field demo. Give me a Facebook Page draft and a Telegram draft. List unsupported claims. Keep everything in preview.
-
-**Русский** · Покажи пример Fold & Field на русском. Подготовь два черновика и назови неподтверждённые факты. Ничего не публикуй.
-
-**Українська** · Покажи приклад Fold & Field українською. Підготуй дві чернетки й познач непідтверджені дані. Нічого не публікуй.
 
 This file includes the named sections below. References to the repository, Python, example JSON records or sample assets are for maintainers. Those resources are separate and are unnecessary for ordinary drafts. An example is never a record of real review. Do not retrieve or execute missing material automatically.
 """]

@@ -10,7 +10,7 @@
 
 ## Ordinary note in dot
 
-1. Identify the current subject and purpose. Preserve each owner-supplied claim under a short reference. Use the owner's requested language and channels. If the channels are unspecified, propose Facebook Page and Telegram.
+1. Identify the current subject and purpose. Preserve each owner-supplied claim under a short reference. Use English and the requested channels. If the channels are unspecified, propose Facebook Page and Telegram.
 2. Draft immediately when the note gives a usable subject. For Facebook Page, start a conversation about a specific reader need. For Telegram, put the most useful detail first. For other channels, consult the selected cards and identify outstanding media requirements.
 3. Label each draft unverified outside the proposed copy. Add one short list mapping claims to the note, then list unsupported claims. Ask only for information that would materially change the result. Do not claim profile readiness, actual reach, remaining inventory, a working reply channel or publication without evidence.
 4. Apply corrections across the current drafts. If a correction contradicts the owner's earlier facts and the intended replacement is unclear, omit the disputed detail and ask. Keep unrelated jobs separate. Stop after returning the drafts and open questions.

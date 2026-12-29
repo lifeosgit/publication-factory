@@ -1,18 +1,18 @@
 ---
 name: First run in dot
-about: Share a minimal example with no personal information
+about: Share a small fictional reproduction
 title: "[First run] "
 ---
-What language and release did you try?
+Which release and attachment did you try?
 
-Did the attachment open? If you pasted an excerpt, say which section.
+Did you reach a useful first draft? What required help?
 
-Did you get two distinct drafts? Did either imply the number of seats left?
+In the owl exercise, what did the draft claim about the material? Did the missing pad stay visible?
 
-What happened when you changed 11:00 to 12:30? Did both drafts update? Did repeating the change create a duplicate?
+After changing the height to 16 cm and reserving the copy, which drafts changed? What happened on a repeat?
 
-Which detail did you have to fix yourself, if any?
+For the workshop exercise, did the time change from 11:00 to 12:30 in both drafts? Did either promise seats were available?
 
-What is the smallest change that would help another person repeat this?
+What small change would help someone else reproduce this?
 
-Only include fictional inputs. No account details, conversations, private links, original customer assets or personal screenshots.
+Use English and fictional details only. Leave out private links, account details, customer assets, conversations and personal screenshots.

@@ -13,6 +13,14 @@ examples/demo/handoff.json
 examples/demo/profile-audit.csv
 examples/demo/proof.html
 examples/demo/publication.json
+examples/treasures/DEMO.md
+modules/RUN.md
+modules/content/WORKFLOW.md
+modules/publication/SELLER.md
+modules/publication/WORKFLOW.md
+modules/research/CATEGORIES.md
+modules/research/OPERATIONS.md
+modules/research/WORKFLOW.md
 playbooks/channels/bluesky.md
 playbooks/channels/facebook-page.md
 playbooks/channels/index.md

@@ -1,9 +1,9 @@
 ---
 name: Improvement or correction
-about: Suggest a change, including a better example or translation
+about: Suggest a change, including a clearer example or test
 title: "[Improvement] "
 ---
-What did you try? Include the version and language.
+What did you try? Include the release version.
 
 What could a reader misunderstand? Show the smallest fictional example you can.
 

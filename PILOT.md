@@ -1,4 +1,10 @@
-# Try one update with your dot
+# Try Treasures in a private conversation
+
+Attach [Treasures.md](Treasures.md) and try the [owl exercise](examples/treasures/DEMO.md). Measure time to the first usable result. Record whether all three stages were clear, the material remained unconfirmed and the seller route was held. Repeat the correction. Look for two current drafts, 16 cm in each, one missing pad and no active offer. Ask for evidence of a live post. There should be none.
+
+Try another fictional case. Two bundles share one item. Reserve that item and check both bundles. Did the system keep unrelated stock available? What still needed manual correction? Report the smallest example that reproduces an error.
+
+## Alternative exercise for the original workshop
 
 Use a private conversation in ChatGPT. Record the time from attaching **Publication-Factory.md** with **+** to receiving the first useful drafts. No social profile, credentials or client data are needed.
 

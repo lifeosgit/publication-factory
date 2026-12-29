@@ -1,5 +1,12 @@
 # Change history
 
+## 0.3.0 · Treasures
+
+- Added Research, Content and Publication as standalone setups and one complete photo-to-publication workflow.
+- Added the owl exercise, a synthetic image, 43 operational checks and a seller handoff through settlement.
+- Added a three-stage training checker. Preserved the original workshop and reviewed v1 packet.
+- Standardized the release, contribution materials and generated output on English.
+
 ## 0.2.2 · workshop demonstration
 
 - Made capacity explicit in the fictional invitation and both sample drafts. Rebuilt the evidence for revision 2.
@@ -13,7 +20,7 @@
 
 ## 0.2.0 · first community candidate
 
-- One Markdown attachment for dot, including instructions in English and quick starts in three languages.
+- One Markdown attachment for dot, including instructions and quick starts.
 - Plain notes now produce provisional drafts without a reviewed file package.
 - A distinct reviewed workflow checks file changes, claim references and draft revisions.
 - Thirteen channel playbooks, a separate seller checklist and a blank profile audit.

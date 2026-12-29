@@ -1,0 +1,17 @@
+{
+  "item_id": "owl-01",
+  "revision": 1,
+  "mode": "preview",
+  "facts": [
+    {"id":"F1", "statement":"one owl-shaped bookend", "source":"Fictional owner, item count and purpose", "status":"verified"},
+    {"id":"F2", "statement":"brass-colored", "source":"Training illustration, front view", "status":"verified"},
+    {"id":"F3", "statement":"18 cm tall", "source":"Fictional owner, measurement", "status":"verified"},
+    {"id":"F4", "statement":"one felt pad is missing", "source":"Fictional owner, base inspection", "status":"verified"}
+  ],
+  "defects": ["F4"],
+  "unknowns": ["Solid brass or another material?", "Maker and date?", "Matching second bookend?"],
+  "comparables": [],
+  "price_decision": "hold",
+  "rights": "training only",
+  "availability": "unknown"
+}

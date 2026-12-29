@@ -1,0 +1,32 @@
+{
+  "item_id": "owl-01",
+  "revision": 1,
+  "pack_revision": 1,
+  "mode": "preview",
+  "item_sha256": "8acc53bc7efb6e5bfe8402a0f615bc510bf471858f1323f4f4f28ce0abf38322",
+  "asset": {
+    "id": "owl-front",
+    "file": "owl.jpg",
+    "sha256": "d1b320505e1fcfccdb474937361b3c2e85ca195f54751f2e0dd380a482198f76",
+    "rights": "training only",
+    "alt": "AI illustration of a brass-colored owl bookend with layered feathers on a wooden surface against a teal background."
+  },
+  "variants": [
+    {
+      "variant_id": "finish",
+      "target": "Facebook Page",
+      "purpose": "editorial",
+      "copy": "Can you identify a material by color alone? This is one owl-shaped bookend, 18 cm tall. Brass-colored describes what we see. The material is still a mystery. The owner says one felt pad is missing. Which angle would you ask to see next?",
+      "fact_ids": ["F1","F2","F3","F4"],
+      "asset_ids": ["owl-front"]
+    },
+    {
+      "variant_id": "base",
+      "target": "Telegram",
+      "purpose": "editorial",
+      "copy": "What does the front view miss? This brass-colored find is one owl-shaped bookend, 18 cm tall. The owner checked underneath and found that one felt pad is missing.",
+      "fact_ids": ["F1","F2","F3","F4"],
+      "asset_ids": ["owl-front"]
+    }
+  ]
+}
