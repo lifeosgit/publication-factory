@@ -81,6 +81,9 @@ def check(folder):
     # This fixture describes one measured height and no other dimensions.
     height = re.fullmatch(r"(\d+(?:[.,]\d+)?) cm tall", facts.get("F3", ""))
     require(height is not None, "expected owl height in F3")
+    cm = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*[-\u2010-\u2014]?\s*cm\b", re.I)
+    require(all(value == height[1] for value in cm.findall(asset["alt"])),
+            "conflicting height in owl image description")
     variants = {}
     require(type(pack["variants"]) is list, "expected variants")
     for row in pack["variants"]:
@@ -94,7 +97,7 @@ def check(folder):
         for code, statement in facts.items():
             require(re.search(r"(?<!\w)" + re.escape(statement) + r"(?!\w)", copy),
                     f"missing fact phrase {code}")
-        measures = re.findall(r"\b(\d+(?:[.,]\d+)?)\s*cm\b", copy)
+        measures = cm.findall(copy)
         require(measures == [height[1]], "conflicting height in owl draft")
         variants[key] = row
     channels = distinct([row["target"] for row in variants.values()])

@@ -71,7 +71,7 @@ class Treasures(unittest.TestCase):
         self.assertEqual(check(self.folder), result)
 
     def test_stale_height_beside_current_height_is_rejected(self):
-        for unexpected in ("16 cm tall", "16CM", "16.5 cm", "16.18 cm"):
+        for unexpected in ("16 cm tall", "16CM", "16.5 cm", "16.18 cm", "16-cm", "16\u2011cm"):
             with self.subTest(height=unexpected):
                 for rows in (self.pack["variants"], self.plan["placements"]):
                     rows[0]["copy"] += " Height: " + unexpected
@@ -80,6 +80,15 @@ class Treasures(unittest.TestCase):
                     check(self.folder)
                 for rows in (self.pack["variants"], self.plan["placements"]):
                     rows[0]["copy"] = rows[0]["copy"].split(" Height:")[0]
+
+    def test_height_in_image_description_must_be_current(self):
+        self.pack["asset"]["alt"] += " Owner reports 16 cm."
+        self.pin()
+        with self.assertRaisesRegex(ValueError, "conflicting height"):
+            check(self.folder)
+        self.pack["asset"]["alt"] = self.pack["asset"]["alt"].replace("16 cm", "18 cm")
+        self.pin()
+        self.assertEqual(check(self.folder)["drafts"], 2)
 
     def test_stock_change_leaves_editorial_only(self):
         for state in ("unknown", "reserved", "held", "sold", "withdrawn", "available"):

@@ -14,7 +14,7 @@ python -m unittest discover -s tests -p test_treasures.py -v
 2. Compare [the Creative Pack](creative.json) to [the illustration](owl.jpg). Facebook Page asks about material. Telegram asks what a front view misses. Both cite the same facts.
 3. Inspect [the Publication Plan](plan.json). Expect two editorial drafts, a held seller route and `publication_authorized` set to `false`. The checker prints the exact plan digest for later comparison.
 4. The correction test changes 18 cm to 16 cm in a temporary copy. The old pack fails. Updating the pack leaves the plan stale. Both drafts must carry the correction and retain the missing pad. The stock test checks that a reservation blocks an offer while the stories remain usable.
-5. Look for a stale height even if the right one also appears. The owl fixture uses one measurement in centimetres per draft. The checker compares numeric cm values to F3. It does not interpret other units or natural language.
+5. Look for a stale height even if the right one also appears. The owl fixture uses one measurement in centimetres per draft. The checker compares numeric cm values in copy and the image description to F3, including hyphenated forms. It does not interpret other units or natural language.
 6. Run the separate [bundle exercise](DEMO.md#two-bundles-one-shared-copy). Expect A, AB and AC held, B, C and D still drafts and `repeat_unchanged` true.
 
 These checks cover small English exercises only. The owl requires literal fact phrases, matching file digests, references and revisions. Neither check can evaluate meaning, validate rights, establish true inventory or detect a false source repackaged with fresh digests. A person still reviews the evidence and copy. Neither tool contacts an account or publishes.
