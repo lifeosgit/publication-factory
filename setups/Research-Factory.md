@@ -1,4 +1,4 @@
-# Research Factory · 0.3.1 · for your dot in ChatGPT
+# Research Factory · 0.3.2 · for your dot in ChatGPT
 
 Use Research Factory alone. Return its record and stop. Use English throughout. Start with a photo, a note, or “Run the owl exercise”. Keep all results in private preview.
 

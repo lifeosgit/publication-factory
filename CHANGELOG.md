@@ -1,5 +1,10 @@
 # Change history
 
+## 0.3.2 · Treasures
+
+- Added a YouTube related-video guide with same-channel, feature-access, native readback and hold rules.
+- Kept the companion optional. The setup does not create an unrelated video or claim an unverified link.
+
 ## 0.3.1 · Treasures
 
 - Check current drafts for superseded measurements. The owl exercise now rejects a draft that includes both the previous and corrected heights.
