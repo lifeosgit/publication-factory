@@ -1,0 +1,33 @@
+name: Share a fictional example
+description: Give the community a small exercise with an expected result.
+title: "[Example] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Write an original, fictional example in English. Leave out chats, screenshots, private links, credentials and personal data. For sensitive problems, follow [security guidance](https://github.com/lifeosgit/publication-factory/blob/main/SECURITY.md).
+  - type: dropdown
+    id: product
+    attributes:
+      label: Which setup should we use?
+      options:
+        - Chat to Project
+        - Treasures
+        - Publication Factory or a standalone module
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What should someone try?
+      description: Give the smallest fictional input and, if helpful, one correction.
+      placeholder: "A red mug belongs to both gift sets. The mug is now reserved."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: How can we tell it worked?
+      placeholder: "Both sets should be on hold. A separate blue mug stays available."
+    validations:
+      required: true

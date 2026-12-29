@@ -1,0 +1,27 @@
+name: Suggest an improvement
+description: Ask a question or tell us what would make the workflow easier.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Write in English and use fictional details only. Leave out chats, screenshots, private links, credentials and personal data. For sensitive problems, follow [security guidance](https://github.com/lifeosgit/publication-factory/blob/main/SECURITY.md).
+  - type: dropdown
+    id: product
+    attributes:
+      label: Where would this help?
+      options:
+        - Chat to Project
+        - Treasures
+        - Publication Factory or a standalone module
+        - Across the collection
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you like to do?
+      description: A question or one change is enough. What would a better result look like?
+      placeholder: "I want to see which drafts a correction affects before I update them."
+    validations:
+      required: true

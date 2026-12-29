@@ -1,0 +1,34 @@
+name: Try a setup or report a bug
+description: Share a success, a confusing step or a failure in either product.
+title: "[Test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Write in English and use fictional details only. Leave out chats, screenshots, private links, credentials and personal data. For sensitive problems, follow [security guidance](https://github.com/lifeosgit/publication-factory/blob/main/SECURITY.md).
+  - type: dropdown
+    id: product
+    attributes:
+      label: Which setup did you try?
+      options:
+        - Chat to Project
+        - Treasures
+        - Publication Factory or a standalone module
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Where did you try it?
+      description: Include the file version or download date if known.
+      placeholder: "ChatGPT Work, attachment, version unknown"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Give a tiny made-up input, what you expected and what you saw. If you repeated the request, what changed?
+      placeholder: "I changed the meeting to Friday. The brief updated, but the first task still said Thursday."
+    validations:
+      required: true

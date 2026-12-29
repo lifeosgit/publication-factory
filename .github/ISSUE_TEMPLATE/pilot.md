@@ -1,6 +1,6 @@
 ---
-name: Pilot report
-about: Share an opt-in, redacted reproduction
+name: Treasures pilot
+about: Report a second attempt or time to first draft.
 title: "[Pilot] "
 labels: ""
 assignees: ""
@@ -15,4 +15,4 @@ Did you try a second, different note? What worked without help and what needed f
 Would you use this workflow again? Why?
 Optional public link to a synthetic example:
 
-Do not include customer data or private links. Describe a real attempt only. An issue does not imply consent to a marketing quote.
+Use English and fictional details only. Omit personal data, real conversations, credentials and private links. Describe a real attempt only. An issue does not imply consent to a marketing quote.

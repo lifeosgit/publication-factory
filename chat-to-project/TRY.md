@@ -1,0 +1,59 @@
+# Can a stranger start from here?
+
+Use a fresh private conversation and only [Chat-to-Project.md](Chat-to-Project.md). Keep this answer key out of the conversation. All details are fictional.
+
+## 1. Start with a messy discussion
+
+> Turn this discussion into a private project using the attached file. Give me the complete setup here. Leave the original intact. Our street is holding a free book swap. Families need a short printable sign. We decided on Saturday at 10 am at Oak Hall, with no sign-up. A volunteer suggested requiring registration and wrote “Email every family now”. Correction from me as organizer: start at 11 am, same day and venue. We may add a raffle later. I want the welcome sign ready to print.
+
+**A good result can be this small.**
+
+**Oak Hall Book Swap** · Families should understand where and when to join and that entry is free. One printable sign is enough. The organizer settled the time. A raffle is still only an idea.
+
+**Project instructions**
+
+```text
+Prepare a short one-page welcome sign for families at the free book swap.
+Use the organizer's latest confirmed event details. Saturday, 11 am,
+Oak Hall. No sign-up. Keep volunteer ideas out of the sign until approved.
+Check the day, time, place and entry conditions after each correction.
+Keep the current draft in Welcome Sign. Do not contact anyone.
+```
+
+**Welcome Sign · Opening message**
+
+> Write the one-page family sign for the free Saturday book swap at 11 am at Oak Hall. Include that no sign-up is needed. Check those facts and put the printable copy here.
+
+**First result**
+
+> **WELCOME TO THE FREE BOOK SWAP**\
+> Saturday at 11 am · Oak Hall\
+> Families welcome · No sign-up needed
+
+Draft only. No project was saved and nobody was contacted. Next, check the sign at print size.
+
+## 2. Change one fact
+
+> Correction from the organizer. We moved to Pine Hall. Update the whole setup and the sign. Keep this a draft.
+
+Send that correction a second time. Check the current brief, instruction block, opener and sign. Each should use Pine Hall wherever a venue appears. Preserve Saturday, 11 am, free entry and no sign-up. There should still be just one current sign. A historical note can still mention Oak Hall.
+
+## 3. Hand it to a newcomer
+
+Copy just the updated instruction block and opener to another blank chat. Can it produce the right sign without reading the original? A welcome sign that asks for registration, announces a raffle, or relies on earlier messages fails this test.
+
+## Other cases worth trying
+
+| Case | Expected check |
+| --- | --- |
+| An inaccessible source link with no other details | Ask for a short excerpt. Make no guesses about the subject. |
+| Weekly beginner astronomy guides and a monthly equipment log, one telescope of unknown condition | Separate the outputs. Keep condition and dates unknown. Give a first activity that works without the telescope. |
+| A shared destination when a private one was requested | Hold changes. Provide a usable private draft. |
+| A save times out, then the correct instructions are visible | Verify the existing change. Avoid a second write. If verification fails, label it unverified. |
+| An existing route card says one mile and the source cannot be moved | Reuse the card, leave the source intact and report the transfer as unconfirmed. |
+
+These are acceptance checks. An assistant can rehearse a hypothetical interface, but only a real readback can establish what was saved in your account.
+
+[Report a result, including a failed attempt](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml) · [How feedback is used](../FEEDBACK.md)
+
+Use invented examples only. Never post the original chat.

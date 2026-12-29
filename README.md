@@ -1,5 +1,7 @@
 # Treasures · From a photo to a publication plan
 
+[**All setups**](PORTFOLIO.md) · [Chat to Project](chat-to-project/README.md) · [Feedback and examples](FEEDBACK.md)
+
 **What could you say about this owl if all you had was a picture?**
 
 <img src="examples/treasures/owl.jpg" width="400" alt="AI-generated example of a brass-colored owl on a rectangular base against a teal background">
