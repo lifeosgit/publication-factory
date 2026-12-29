@@ -4,6 +4,8 @@ Turn one real find into a story someone can follow and check. Work in English, i
 
 ## First run with one photo
 
+Match each requested output to an eligible destination before making it. A correction can affect words printed on a graphic, narration or subtitles even when the caption is current. Name the affected files, mark the old versions unusable and return only the supported replacement or the missing production step.
+
 > Use this photo to tell a short story about one detail worth a closer look. Give me a caption, alt text, a picture plan and a Creative Pack. Flag anything we still need to check. Keep it editorial.
 
 Open the image if available. Choose a precise, non-sensitive detail. Show the reader where to look, what they can see and why it matters. Lead with the actual copy. Give the picture plan in one sentence, describe the visible image for someone who cannot see it and list the supporting facts below the draft. Finish with the most useful missing view or check, if any.

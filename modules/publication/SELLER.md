@@ -11,6 +11,10 @@ Use this private worksheet for local pickup or a shipped order. Return a **draft
 
 ## Checklist for a separately authorized seller
 
+**Check the acting account first.** A shop Page and a personal seller can share a login and have different permissions. Verify the selected identity, seller surface and listing before interpreting an access error. If the wrong identity is visible, stop and ask the authorized seller to verify the correct one. A Page error alone leaves seller access unknown.
+
+**Reconcile a batch.** Count distinct listing references across all pages. Compare with the expected scope and report gaps. The first screen can be only part of the queue. Before each action, record the seller reference, listing, action and authorized cycle. Resolve pending attempts against native history before retrying. Keep a receipt per listing. A renewal confirms only that listing action. It proves neither physical stock nor a sale.
+
 Check current platform rules, account and authority for each action. Listing approval alone grants no permission to message buyers, accept offers, withdraw other listings or issue refunds. Keep buyer details inside the authorized order system.
 
 | Event | Action and evidence |

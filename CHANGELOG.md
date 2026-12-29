@@ -1,5 +1,12 @@
 # Change history
 
+## 0.3.1 · Treasures
+
+- Check current drafts for superseded measurements. The owl exercise now rejects a draft that includes both the previous and corrected heights.
+- Try [two competing bundles](examples/treasures/DEMO.md#two-bundles-one-shared-copy) and repeat a reservation without changing unrelated offers.
+- Respect manual-only destinations. Check the acting seller, outstanding attempts, pagination and the actual destination of a short link.
+- Run package checks, both training examples and tests on pull requests and main. The original workshop and Chat to Project attachments are unchanged.
+
 ## Chat to Project 1.0.0 · Separate setup
 
 - Added a [standalone attachment](chat-to-project/Chat-to-Project.md) for turning an idea or conversation into a private working project. Try the [book swap](chat-to-project/TRY.md), change its venue twice and check the handoff.
