@@ -109,7 +109,7 @@ class Contract(unittest.TestCase):
         self.reject("job_id mismatch")
 
     def test_wrong_revision(self):
-        self.plan["revision"] = 2
+        self.plan["revision"] += 1
         self.reject("revision mismatch")
 
     def test_boolean_revision(self):

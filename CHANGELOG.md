@@ -1,5 +1,11 @@
 # Change history
 
+## 0.2.2 · workshop demonstration
+
+- Made capacity explicit in the fictional invitation and both sample drafts. Rebuilt the evidence for revision 2.
+- Standardized the pilot and first-use report on a change from 11:00 to 12:30.
+- Added regression checks for the demonstration, including a corrected invitation paired with an outdated draft plan.
+
 ## 0.2.1 · MIT release
 
 - Released the project under MIT and opened contributions under the same terms.

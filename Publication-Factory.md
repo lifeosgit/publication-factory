@@ -1,4 +1,4 @@
-# Publication Factory · 0.2.1
+# Publication Factory · 0.2.2
 
 For your dot in ChatGPT. Created by Maksym Babii, an independent maintainer.
 

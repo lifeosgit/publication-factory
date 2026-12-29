@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "job_id": "demo-paper-01",
-  "revision": 1,
+  "revision": 2,
   "mode": "preview",
   "brand": "Fold & Field",
   "audience": "People curious about repairing paper",
@@ -32,7 +32,7 @@
       "id": "invitation",
       "path": "assets/invitation.txt",
       "media_type": "text/plain",
-      "sha256": "8f82d9921adcf68c553fd0515cb82548285890d8f8edcddf7f0b1753a4c31ac5",
+      "sha256": "0b82d224455b75aff2516148d415fd5f2025f2625e79fc70ea6255f6a13b4d30",
       "rights": "Original example copy for this fictional demonstration.",
       "alt": "Text invitation for a paper repair workshop, Saturday at 11:00, capacity 8.",
       "fact_ids": [

@@ -1,25 +1,37 @@
-# What comes next
+# A collection of everyday workflows for dot
 
-## Help wanted now
+Publication Factory is the first open release. Our aim is to become the most useful independent source of ready-to-use setups for people who already have a dot in ChatGPT. We start with a shop owner writing an announcement. The same design could help someone at home turn a changing family schedule into a reliable plan.
 
-| Task | What to contribute | How to tell it works |
-|---|---|---|
-| First-use test | Try the private exercise with a clean dot conversation and describe any missing step | Two useful drafts, no invented availability, no account connection |
-| Corrections | Add a fictional case where two venues change at different times | Only the affected claims change, repeating an update produces no duplicate |
-| Accessible copy | Improve one channel card with a concrete text alternative | Someone can understand the offer without seeing the media |
-| Language review | Check one English, Ukrainian or Russian example for a change of meaning | Capacity, availability, time and uncertainty survive translation |
-| Channel changes | Report an outdated instruction with its current primary source, region and date | A second person can follow the corrected check |
+Each setup should work inside dot with the capabilities available to the user. It should come with a small fictional exercise, an expected result, a correction and a way to tell whether the correction worked. People who use the setup should be able to report a mistake in plain language.
 
-## How we intend to use Codex in maintenance
+## What the first project contributes
 
-Reproduce a bug from an anonymized report, add a failing test, and propose a focused pull request. Review changes to the draft schema, verify the generated Markdown against its editable inputs, test version mismatches and check release archives for accidental data. A human maintainer decides which changes ship.
+The [editable instructions](SKILL.md), [two JSON schemas](contract), [checker](tools/check.py), [attachment builder](tools/package.py) and [test cases](tests) are available under the [MIT License](LICENSE). Other maintainers can use the same pattern to test an instruction change, see which source it depends on and distribute an updated file.
 
-Support for this work would help us spend more time testing real failures and explaining the fixes in public tutorials. We particularly welcome mentorship on open-source maintenance, transparent evaluation of assistants and responsible community education. The product itself is built for dot.
+For example, the [workshop exercise](PILOT.md) tests whether a model confuses capacity with availability. The [file checks](tests/test_workshop.py) answer a different question. If the invitation changes after review, can the old plan still pass against the new packet? Both questions matter when an owner corrects a post.
 
-## Evidence we will report
+## What I would do with six months of Codex support
 
-Keep downloads separate from successful setup, repeat use and client engagements. Link only voluntarily public examples. Distinguish a simulated example, a test run by a maintainer and an independent field report. Every claim of adoption needs a time period and a source.
+I'm Maksym Babii. As primary maintainer I review changes, maintain the examples and decide what goes into the downloadable setup. These are proposed milestones. Progress will be visible in issues, pull requests and release notes.
 
-## Boundaries
+| Period | Open maintenance work | What someone else could verify |
+| --- | --- | --- |
+| Months 1–2 | Use Codex to reproduce first-use reports and turn recurring errors into small fictional fixtures. Check a workshop, a shop update and a schedule correction in English, Ukrainian and Russian. | A public table of prompts and expected outcomes, with real observations, failures and untested cases identified separately. |
+| Months 3–4 | Review changes across all 13 channel guides. Add tests for stale source files, partial corrections and translations that change a quantity or a time. | A contributor can run the relevant test, inspect a failing example and compare the fix with the original report. |
+| Months 5–6 | Check proposed releases for unintended files, schema changes and discrepancies between the source and the downloadable setup. Publish a walkthrough that follows a reported problem through to a fix. | A clean checkout reproduces the attachment. Release notes link to the tests and explain what still needs human review. |
 
-The project covers Publication Factory. Future independent products, customization services and teaching materials may have different terms. They are outside this repository. The [MIT License](LICENSE) permits commercial reuse of this project and its contributions with the required notices. Participation never requires a purchase, star or favorable review.
+Codex would help with the public repository. The person using the setup needs only dot for the ordinary drafting exercise. Maintainers review proposed changes and keep private customer materials out of reproductions.
+
+## How we will learn from users
+
+[First-use reports](https://github.com/lifeosgit/publication-factory/issues/new?template=first-use.md) and [repeat trials](https://github.com/lifeosgit/publication-factory/issues/new?template=pilot.md) are voluntary. We want to know which step people got stuck on, how long it took to reach a useful draft, and whether a second task worked without help. We will count a repeat only when someone reports actually doing it.
+
+We will distinguish a download, a maintainer rehearsal, an independent trial and a repeat use. We will include failures and the number of attempts behind each published result. A missing report stays unknown. Please use fictional examples only and avoid sharing account details.
+
+## Teaching and community
+
+We plan to teach through YouTube and shorter social tutorials. A typical episode would show the original note, an ambiguous phrase, the correction and the updated public example. We hope to earn the opportunity to represent the community as ambassadors for dot in the future. We are independent and have no official appointment or endorsement.
+
+We would value advice on multilingual evaluation, accessible examples and mentoring first-time contributors. We welcome [pull requests](CONTRIBUTING.md) from writers, reviewers, translators and developers.
+
+This project stays available under MIT. We plan to support the wider effort through educational media, training, implementation services and separate specialist setups. Participation here is free. Any program support requested for open-source maintenance would be dedicated to that work.

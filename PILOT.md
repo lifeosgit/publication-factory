@@ -14,4 +14,4 @@ Use a private conversation in ChatGPT. Record the time from attaching **Publicat
 
 For an optional second rehearsal, start over with your own fictional shop note. Try the [additional cases](playbooks/rehearsal.md) to compare ordinary drafts with reviewed files.
 
-A useful voluntary report includes the release version, the prompt, what appeared, any missing step, elapsed time and whether you would use the workflow again. Use only fictional material in public issues. Report unsuccessful attempts too. A rehearsal alone does not show a customer deployment.
+[Share your first run](https://github.com/lifeosgit/publication-factory/issues/new?template=first-use.md) or [report a second attempt](https://github.com/lifeosgit/publication-factory/issues/new?template=pilot.md). A useful voluntary report includes the release version, the prompt, what appeared, any missing step, elapsed time and whether you would use the workflow again. Use only fictional material in public issues. Report unsuccessful attempts too. A rehearsal alone does not show a customer deployment.
