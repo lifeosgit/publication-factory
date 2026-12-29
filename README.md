@@ -40,7 +40,7 @@ Each factory is available as a separate attachment. Use just the one you need, o
 | [2 · Content Factory](setups/Content-Factory.md) | Turns the evidence into copy, photos or production plans, a carousel or a video treatment, with rights and accessibility checks. | A Creative Pack linking claims and media to the item. |
 | [3 · Publication Factory](setups/Publication-Factory.md) | Adapts each piece to a destination, keeps offers separate from stories and tracks corrections, placement evidence and outcomes. | A Publication Plan with drafts, holds and an operator checklist. |
 
-**For a box of mixed finds** use the [category checks](modules/research/CATEGORIES.md) and [43 operating checks](modules/research/OPERATIONS.md). Two identical covers may belong to different copies. Two proposed bundles can compete for the same copy. A reservation affects every offer containing that copy.
+**For a box of mixed finds** use the [category checks](modules/research/CATEGORIES.md) and [43 operating checks](modules/research/OPERATIONS.md). Two identical covers may belong to different copies. Try [two bundles with a shared copy](examples/treasures/DEMO.md#two-bundles-one-shared-copy). Reserve it twice and check that only the affected offers go on hold.
 
 **For a shop** use the [13 social channel guides](playbooks/channels/index.md), [profile audit](playbooks/profiles.md), [portfolio guidance](modules/publication/WORKFLOW.md) and [seller guide](modules/publication/SELLER.md). After a separately authorized publication, compare observations at the same post age. Feed corrections back to the item, the creative work or the channel guide. A shipped order and a payout each need their own evidence.
 
@@ -52,6 +52,7 @@ From a trusted checkout with Python 3.11+ and the standard library, run
 
 ```sh
 python tools/treasures.py examples/treasures
+python tools/offer_check.py
 python tools/build_suite.py --check
 python tools/package.py --check
 python -m unittest discover -s tests

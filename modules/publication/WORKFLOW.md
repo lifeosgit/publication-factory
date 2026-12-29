@@ -20,6 +20,8 @@ Keep one **private channel register**. For each project and network record the o
 - Verify current rules and actual capabilities for that account before relying on a feature. Split eligible free, limited allowance, blocked and inapplicable opportunities. Give every proposed placement a distinct question, demonstration or story and a measurable purpose. Request missing finals from production. A repeated caption with a different crop adds no new story.
 - When a rule changes, record the source, date and affected surfaces. Update the reusable checklist and recheck only affected profiles, pending variants and templates. Preserve prior observations and keep the next project free of account-specific values.
 
+**Link check.** Keep the full verified destination in the private record. Prefer a short, readable official address or a descriptive label for the audience. Test that the clean link still reaches the intended public page without a private session. Never guess a handle or strip parameters needed for routing. If a shorter address fails, keep the verified public version. Omit the link if its destination or permission is uncertain.
+
 ## Route the work
 
 | Route | What to prepare | What to verify |

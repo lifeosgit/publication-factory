@@ -78,6 +78,9 @@ def check(folder):
     require(digest == asset["sha256"], "changed asset")
 
     # Training stories use exact fact snippets so corrections are observable offline.
+    # This fixture describes one measured height and no other dimensions.
+    height = re.fullmatch(r"(\d+(?:[.,]\d+)?) cm tall", facts.get("F3", ""))
+    require(height is not None, "expected owl height in F3")
     variants = {}
     require(type(pack["variants"]) is list, "expected variants")
     for row in pack["variants"]:
@@ -91,6 +94,8 @@ def check(folder):
         for code, statement in facts.items():
             require(re.search(r"(?<!\w)" + re.escape(statement) + r"(?!\w)", copy),
                     f"missing fact phrase {code}")
+        measures = re.findall(r"\b(\d+(?:[.,]\d+)?)\s*cm\b", copy)
+        require(measures == [height[1]], "conflicting height in owl draft")
         variants[key] = row
     channels = distinct([row["target"] for row in variants.values()])
     require(channels == {"Facebook Page", "Telegram"}, "expected both social channels")

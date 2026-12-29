@@ -38,6 +38,7 @@ class Treasures(unittest.TestCase):
         before = check(self.folder)
         self.item["revision"] += 1
         self.item["facts"][2]["statement"] = "16 cm tall"
+        self.item["availability"] = "reserved"
         self.save("item.json", self.item)
         with self.assertRaisesRegex(ValueError, "stale Item Card"):
             check(self.folder)
@@ -68,6 +69,17 @@ class Treasures(unittest.TestCase):
         self.assertEqual(result["drafts"], 2)
         self.assertFalse(result["publication_authorized"])
         self.assertEqual(check(self.folder), result)
+
+    def test_stale_height_beside_current_height_is_rejected(self):
+        for unexpected in ("16 cm tall", "16CM", "16.5 cm", "16.18 cm"):
+            with self.subTest(height=unexpected):
+                for rows in (self.pack["variants"], self.plan["placements"]):
+                    rows[0]["copy"] += " Height: " + unexpected
+                self.pin()
+                with self.assertRaisesRegex(ValueError, "conflicting height"):
+                    check(self.folder)
+                for rows in (self.pack["variants"], self.plan["placements"]):
+                    rows[0]["copy"] = rows[0]["copy"].split(" Height:")[0]
 
     def test_stock_change_leaves_editorial_only(self):
         for state in ("unknown", "reserved", "held", "sold", "withdrawn", "available"):

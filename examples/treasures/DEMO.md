@@ -27,6 +27,12 @@ When practicing one module, return only its part of the result. In the full exer
 
 Keep the same ID. On a single combined update, advance the card once. Both current drafts now say 16 cm. The material remains unknown and the missing pad stays visible. The seller route is held, with reservation as a further reason. Remove any purchase invitation. A factual story can remain. The repeated message produces no third draft or additional reservation.
 
+## Two bundles, one shared copy
+
+> Use four fictional available items A, B, C and D. Show individual seller drafts and two alternative bundles AB and AC. Which offers compete? Now reserve A. Repeat the same reservation. What stays unchanged?
+
+Flag the shared A before the reservation. Compare AB and AC as alternatives. After the reservation, hold A, AB and AC. Keep B, C and unrelated D as individual drafts. Retain any earlier independent holds. Repeating the request adds no reservation, revision or duplicate draft. No sale or publication is authorized.
+
 ## Optional pricing exercise
 
 Use these **invented arithmetic inputs** separately from the owl. They provide no valuation. Suppose a local sale would bring 30 units after travel. A shipped sale would collect 46 including buyer-paid shipping, with 5 in fees, 9 in postage and 3 in materials. Its net is 29. At unchanged expenses the shipped route must collect more than 47 to beat local pickup. Unknown acquisition cost means profit is unknown. If one unit is reserved, neither route can promise that copy.
