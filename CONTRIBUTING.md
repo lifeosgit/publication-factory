@@ -8,7 +8,7 @@ Take the fictional workshop. Replace its opening time. Show what each draft shou
 
 ## Editing the source
 
-Before sending code, check the current terms. When code contributions are open, use the steps below.
+Contributions are welcome under the [MIT License](LICENSE). By submitting a contribution for inclusion, you agree to provide it under the same license. You retain your copyright.
 
 Read [the terms](NOTICE.md) first. Use only your own work or material you have permission to share under those terms. Remove private links, account identifiers and client data. Use a topic branch, keep one issue per pull request and explain how someone else can test it. Do not edit the generated attachment by hand.
 

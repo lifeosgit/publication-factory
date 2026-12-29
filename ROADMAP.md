@@ -22,4 +22,4 @@ Keep downloads separate from successful setup, repeat use and client engagements
 
 ## Boundaries
 
-The project covers Publication Factory. Future independent products, customization services and teaching materials may have different terms. They are outside this repository. A contribution here does not grant rights to reuse it in a closed product outside its license. Participation never requires a purchase, star or favorable review.
+The project covers Publication Factory. Future independent products, customization services and teaching materials may have different terms. They are outside this repository. The [MIT License](LICENSE) permits commercial reuse of this project and its contributions with the required notices. Participation never requires a purchase, star or favorable review.

@@ -4,7 +4,7 @@
 
 A paper repair class has eight seats. How many are still available? The brief never says. Publication Factory helps your dot keep that distinction when it turns an update into drafts for different channels.
 
-[Get the one-file setup](Publication-Factory.md) · [English · Українська · Русский](QUICKSTART.md) · [See the 13 channels](playbooks/channels/index.md) · [Contribute](CONTRIBUTING.md)
+[Get the one-file setup](Publication-Factory.md) · [English · Українська · Русский](QUICKSTART.md) · [See the 13 channels](playbooks/channels/index.md) · [Contribute](CONTRIBUTING.md) · [MIT License](LICENSE)
 
 ## Try it with your dot in ChatGPT
 
@@ -40,6 +40,8 @@ Our first priorities are reliable one-file setup, clearer evidence for claims an
 This is an independent project. We do not claim a partnership, an ambassador appointment or an endorsement. The examples are rehearsals. We have no verified external adoption figures to report.
 
 ## Help improve the next release
+
+This project is open source under the [MIT License](LICENSE). You can use, change, share and sell copies. Keep the copyright and permission notices in copies or substantial portions. [Pull requests](CONTRIBUTING.md) are welcome for examples, translations, tests and fixes.
 
 [Try a pilot](PILOT.md) · [Report a reproducible issue](https://github.com/lifeosgit/publication-factory/issues/new/choose) · [See the roadmap](ROADMAP.md)
 

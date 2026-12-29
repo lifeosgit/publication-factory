@@ -1,4 +1,4 @@
-# Publication Factory · 0.2.0
+# Publication Factory · 0.2.1
 
 For your dot in ChatGPT. Created by Maksym Babii, an independent maintainer.
 
@@ -1265,10 +1265,38 @@ If files or Python are unavailable, use a human-readable draft table and mark ha
 
 ## Section · NOTICE.md
 
-# Publication Factory · community preview
+# Publication Factory
 
-Maintained by Maksym Babii ([@lifeosgit](https://github.com/lifeosgit)).
+Copyright (c) 2026 Maksym Babii · SPDX-License-Identifier: MIT
 
-The licensing decision for the first release is pending. This preview is available for inspection and feedback under the applicable GitHub terms. No separate open-source license has been granted yet. Please share suggestions and synthetic test cases through Issues. We will wait until contribution terms are published before merging outside code.
+The MIT License covers the source, documentation, templates and generated setup distributed with Publication Factory. The full license appears in LICENSE and at the end of the one-file setup. Keep the copyright and permission notices with copies or substantial portions.
+
+Source and contributions: https://github.com/lifeosgit/publication-factory
 
 This independent project has no official affiliation with OpenAI or the social platforms it discusses. Each service has its own terms. Platform names identify the contexts in which the instructions can be used.
+
+---
+
+## License
+
+MIT License
+
+Copyright (c) 2026 Maksym Babii
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

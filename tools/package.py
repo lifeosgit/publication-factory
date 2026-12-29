@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'Publication-Factory.md'
-VERSION = '0.2.0'
+VERSION = '0.2.1'
 
 
 def reviewed(root):

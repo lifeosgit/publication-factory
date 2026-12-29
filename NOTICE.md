@@ -1,7 +1,9 @@
-# Publication Factory · community preview
+# Publication Factory
 
-Maintained by Maksym Babii ([@lifeosgit](https://github.com/lifeosgit)).
+Copyright (c) 2026 Maksym Babii · SPDX-License-Identifier: MIT
 
-The licensing decision for the first release is pending. This preview is available for inspection and feedback under the applicable GitHub terms. No separate open-source license has been granted yet. Please share suggestions and synthetic test cases through Issues. We will wait until contribution terms are published before merging outside code.
+The MIT License covers the source, documentation, templates and generated setup distributed with Publication Factory. The full license appears in LICENSE and at the end of the one-file setup. Keep the copyright and permission notices with copies or substantial portions.
+
+Source and contributions: https://github.com/lifeosgit/publication-factory
 
 This independent project has no official affiliation with OpenAI or the social platforms it discusses. Each service has its own terms. Platform names identify the contexts in which the instructions can be used.

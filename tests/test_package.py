@@ -15,6 +15,11 @@ class DotAttachment(unittest.TestCase):
     def test_current(self):
         self.assertEqual(build(), TARGET.read_bytes())
 
+    def test_license_included_in_standalone_setup(self):
+        license_text = (ROOT / "LICENSE").read_bytes()
+        self.assertTrue(license_text.startswith(b"MIT License\n"))
+        self.assertTrue(build().endswith(license_text))
+
     def test_demo(self):
         attachment = build().decode()
         self.assertIn("Fold & Field", attachment)
