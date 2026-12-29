@@ -32,6 +32,10 @@ python tools/package.py
 python tools/build_suite.py
 ```
 
+### Treasures skill
+
+Review the skill instructions, weekly procedure and optional offline helper under skills/treasures. After building the attachments, run `python tools/build_skill.py` to refresh the embedded Treasures reference and the upload package. Only the four named files belong in that package. Never include a private state folder. Run the [fresh-chat exercise](KEEP.md) separately and report the actual host and any gaps.
+
 ### Checks for all contributions
 
 Use a trusted checkout and Python 3.11 or later.
@@ -39,6 +43,7 @@ Use a trusted checkout and Python 3.11 or later.
 ```sh
 python tools/package.py --check
 python tools/build_suite.py --check
+python tools/build_skill.py --check
 python tools/treasures.py examples/treasures
 python -m unittest discover -s tests -v
 python tools/check.py examples/demo/handoff.json --plan examples/demo/publication.json

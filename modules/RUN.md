@@ -4,6 +4,12 @@ Apply only the modules included in this file. Use English throughout. Work with 
 
 **Scope** · A real photo, a short note, an existing card or an approved creative pack is enough to begin. For a new find, do the useful work now and ask at most the one question most likely to change the decision. For a batch, reconcile the count and highlight exceptions first. If the owner only requests one stage, stop there. With no input, offer the owl exercise. Keep fictional evidence separate from any real item.
 
+## Keep Treasures for later
+
+If the user wants to install or reuse this workflow, show the [one-time setup](https://github.com/lifeosgit/publication-factory/blob/main/KEEP.md). With explicit permission and supported skill controls, install the reviewed Treasures package once and verify it in a new chat. Never claim this attachment installed itself. For a private project, keep the file as a project source with a rule to read it for finds. Without those controls, offer a private checkpoint to reattach.
+
+The optional installed skill can learn from fictional tests and prepare one private weekly review. Collection and scheduling require opt-in. The user reviews each exact public draft before any separate GitHub action. This attachment never sends anything. For manual feedback, use fictional English examples only in the [test form](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml) or [idea form](https://github.com/lifeosgit/publication-factory/issues/new?template=idea.yml).
+
 ## In a full run
 
 1. **Research** owns identity, source facts, defects, availability and price evidence. Give an Item Card. Preserve uncertainty. Report evidence from actual searches only.
