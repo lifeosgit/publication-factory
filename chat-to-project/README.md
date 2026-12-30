@@ -3,7 +3,7 @@
 **Before** · A book swap sign says 10 am at Oak Hall. The organizer later changed both details.\
 **After** · **Free book swap · Saturday, 11 am · Pine Hall · No sign-up.** The sign, brief and next chat all use the corrected details.
 
-**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.7.0.
+**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.7.1.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -18,6 +18,8 @@ Install Chat to Project and Dot Workflow Builder for me and check both. If you c
 A sign in progress and a published guide both mention the same book swap. The organizer corrects the start twice to **11 am**. Keep one decision. Update the proposed sign once and prepare one change request for the guide. A passing thought about flowers stays with the ideas. A later thread can refer to the sign by an old name. Check what actually landed before doing more.
 
 [Try the mixed case](TRY.md#one-thread-several-projects) · [Inspect the routing example](../skills/chat-to-project/references/Intake.md) · [Choose updates](../START.md#choose-your-update-settings)
+
+**Dictated a long request?** Ask “Check this against what I actually said. What was missed, which work ran and what is still open?” The assistant compares a second reading with the plan. An idea for a published guide stays in the backlog. Pausing one project leaves unrelated work available. [Test a dropped sentence](TRY.md#catch-a-missing-request).
 
 ## Check before work
 

@@ -3,7 +3,7 @@ name: dot-workflow-builder
 description: "Turn a recurring multi-step workflow in a selected conversation into a reusable private skill draft with tests. Use for repeated work such as turning separate workshop notes into checked signs, requests to make a skill from a repeated process, or a Chat to Project handoff about a stable pattern. Check project or global scope, caller and return route for these workflows. Audit existing skill routing conflicts on request. Understand equivalent intent across languages. Exclude ordinary thread reviews, single tasks, retries, generic skill installation and quoted examples."
 ---
 
-# Dot Workflow Builder · 2.7.0
+# Dot Workflow Builder · 2.7.1
 
 **First visible line on explicit use, before project work.** On explicit invocation first show a short receipt with the actual loaded name and version, checked release and evidence, intended owner, mode, destination, visibility, limits and gaps. Distinguish requested, loaded, planned delegation, observed execution and completion. An implicit host may limit disclosure. In that case describe the task and boundaries only. Never infer invocation from a directory listing. On preflight only, restrict reads to package, tools and necessary destination metadata, return the receipt and stop. No work, changes or feedback. If advance notice is required and no early message is possible, use this two-turn path. Recheck on continuation. Never switch an active job silently.
 

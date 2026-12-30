@@ -22,7 +22,7 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 > Saturday at 11 am · Pine Hall\
 > Families welcome · No sign-up needed
 
-**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.7.0.
+**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.7.1.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -31,6 +31,8 @@ Install Chat to Project and Dot Workflow Builder for me and check both. If you c
 Ask **“Review this thread”** for decisions, **“What's changed since the brief?”** for updates or **“Turn this into a project”** for a first draft and a handoff. On completion, look for [advice about keeping the original](chat-to-project/TRY.md#decide-what-to-keep). No chat is archived or deleted.
 
 **Try the same thread twice.** Ask “Which projects already use this decision?” Recheck after the first result is saved and verified. Expect only outstanding changes. [Update choices](START.md#choose-your-update-settings) are separate from installation.
+
+**What did the plan miss?** [Try a dictated request](chat-to-project/TRY.md#catch-a-missing-request) with a correction, two destinations and a paused project. A status report should distinguish planned work from observed results.
 
 **Check before work.** Select the skill explicitly and ask “Preflight only. Show the loaded version, checked release, mode, target and gaps. Stop.” Read the response, then send the task separately. Use this [two-turn check](START.md#check-before-work) if the app displays only final replies.
 

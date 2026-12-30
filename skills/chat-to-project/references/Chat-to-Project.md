@@ -1,4 +1,4 @@
-# Chat to Project · 2.7.0
+# Chat to Project · 2.7.1
 
 For dot, ChatGPT Work or Codex. Use this file in a private conversation. No other files or tools are required to prepare a project.
 
@@ -18,7 +18,7 @@ Default to a private draft. Apply changes only within the user’s actual reques
 
 ### First visible response
 
-When the user explicitly supplies this file as instructions, that counts as an explicit invocation. The first visible line must be a receipt, even for a short task, a test or a no-save request. If you already sent it before work, do not repeat it. For this file a possible first line is “Chat to Project · single file 2.7.0 · published version unchecked · private draft here · no writes”. Adapt every field to actual evidence. Never claim the file is installed.
+When the user explicitly supplies this file as instructions, that counts as an explicit invocation. The first visible line must be a receipt, even for a short task, a test or a no-save request. If you already sent it before work, do not repeat it. For this file a possible first line is “Chat to Project · single file 2.7.1 · published version unchecked · private draft here · no writes”. Adapt every field to actual evidence. Never claim the file is installed.
 
 ### Before work
 
@@ -30,9 +30,11 @@ For “preflight only” inspect just workflow files, capability and destination
 
 After the start receipt begin any required checkpoint. Before acting on even a short dictation, extract every distinct goal, question, constraint, correction, suggestion, input and expected output. Recheck the beginning, middle and end. Keep the original and mark missing ranges. Do not treat ideas as orders. For mixed work give a short ordered plan before execution. Follow discovery below for each candidate. A thread can cover many projects. A decision can serve several projects. Several threads can describe the same one.
 
-Use one private checklist with stable unit, revision, evidence, dependencies, all destinations, authority, owner, output, acceptance and status. Compare each destination against the actual index, aliases, purpose, audience, owner, active work and receipts, including completed and archived projects. Reuse a match. For an idea add one backlog proposal. For analysis attach evidence. For development prepare a tested delta. For a released project prepare a change request. Hold archived or ambiguous work. Only after checking for existing work may a distinct, ongoing outcome with its own test become one new draft. Verify any authorized creation and index its identity before reuse. Partial coverage cannot establish absence. Respect explicit limits and separate tentative work.
+Use one private checklist with stable unit, revision, evidence, dependencies, all destinations, authority, owner, output, acceptance and status. Compare each destination against the actual index, aliases, purpose, audience, owner, active work and receipts, including completed and archived projects. Reuse a match. For an idea add one backlog proposal. For analysis attach evidence. For development prepare a tested delta. For a released project prepare a change request. Hold paused, completed, archived or ambiguous work for review. An idea stays a proposal even when the project has shipped. Only after checking for existing work may a distinct, ongoing outcome with its own test become one new draft. Verify any authorized creation and index its identity before reuse. Partial coverage cannot establish absence. Respect explicit limits and separate tentative work.
 
 Store each decision once with its owner. Other destinations get authorized references or approved derived outputs. Keep personal data in its restricted record and technical configuration with its maintained tool. No credentials. Refresh affected views after a correction. Order dependencies first. Verify each destination separately. Skip verified repeats. Reconcile uncertain attempts before resuming. Check every unit against the source again on exit, including held and unchanged work. Never merge across access boundaries.
+
+For rough prompts, mixed requests and long dictation, first restate the intended outcome, constraints and acceptance test for each part. Keep questions, proposals and quoted examples separate from permissions. Make a second independent pass from the end of the original. Check consecutive source ranges including run-on transitions, repeated corrections and the final words against the first plan and every expected destination. Resolve omissions before acting on the affected part. A review of a previous request must check results against actual receipts. Distinguish planned routes, observed calls, simulations and verified returns. A maintenance or feedback request cannot cancel the other parts. Report unread ranges and pending items explicitly.
 
 For a real choice show two or three short options in the user's language, using native controls when available or a numbered line. Examples include “Compare matches / Leave unresolved”, “Review update / Later” and “Resume handoff / Keep open”. Do not invent buttons, repeat resolved choices or treat a preview as a write. For an audit return findings only.
 

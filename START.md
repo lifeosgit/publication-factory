@@ -3,7 +3,7 @@
 **Before** · The sign says noon. The organizer changed the start to 2 pm.\
 **After** · One sign reads **Free Saturday seed exchange · 2 pm**. The handoff carries the correction.
 
-Paste one line into ChatGPT, dot or Codex. This requests **Chat to Project** and **Dot Workflow Builder** (2.7.0). Both are free under the MIT license. [Project Repair](chat-to-project/README.md#repair-an-existing-project) is included. To request only one skill, name it with the same link.
+Paste one line into ChatGPT, dot or Codex. This requests **Chat to Project** and **Dot Workflow Builder** (2.7.1). Both are free under the MIT license. [Project Repair](chat-to-project/README.md#repair-an-existing-project) is included. To request only one skill, name it with the same link.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -38,6 +38,8 @@ After a verified installation, choose once if you want checks. Keep manual check
 When installing, offer the choices once after verification if no preference is known. Apply [the maintenance checks](skills/chat-to-project/references/Maintenance.md) to any requested change. Verify the saved schedule and next run. If the user says “Stop reports”, pause the matching task and verify. “Stop automatic updates” restores approval for each change. No external reporting.
 
 For 2.6.0 users, finish active jobs first. Retain the previous package. Recheck saved routes against the [companion rules](skills/dot-workflow-builder/references/Dispatch.md#packaged-specialists), then run [the mixed example](chat-to-project/TRY.md#one-thread-several-projects). Restore the verified previous package if that check fails. No project data migration is required.
+
+**Updating from 2.7.0** · Review 2.7.1 for both core packages. It checks the original wording against planned work and catches unsupported manager assignments earlier. The optional GitHub add-on stays at 1.1.0. Keep active jobs on their loaded versions. Rehearse [the omission check](chat-to-project/TRY.md#catch-a-missing-request) and keep the previous copies until the new ones pass. Do not create a second maintenance task.
 
 ## Check before work
 
