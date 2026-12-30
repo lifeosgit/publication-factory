@@ -1,11 +1,11 @@
-"""Grant Radar 0.1.0-beta.2. Pure proposal engine: no network, writes or submits."""
+"""Grant Radar 0.1.0-beta.3. Pure proposal engine: no network, writes or submits."""
 import hashlib
 import json
 import re
 import sys
 import unicodedata
 
-VERSION = "0.1.0-beta.2"
+VERSION = "0.1.0-beta.3"
 AXES = {"goal": 35, "deliverable": 30, "audience": 20, "method": 15}
 GATES = ("official_source", "intake_open", "deadline_known", "eligible",
          "terms_reviewed", "no_new_cost", "no_binding_terms", "privacy_cleared",
@@ -73,9 +73,17 @@ def context(doc, selected):
                    "selected": selected})
 
 def propose(doc):
+    """Standalone review. Controller input always requires the event envelope."""
+    if doc.get("caller") == CONTROLLER or doc.get("recipient") == CONTROLLER:
+        return dict(version=VERSION, state="HOLD", write=False, submit=False, effects=0,
+                    next_action="use-controller-event", reasons=["controller-event-required"])
+    return _assess(doc)
+
+
+def _assess(doc):
     ident = {k: opaque(doc[k]) for k in ("project", "owner")}
     if doc.get("scope") != "project-only" or doc.get("caller") not in (
-            "owner", "coordinator", "chat-to-project") or doc.get("recipient") != doc.get("caller"):
+            "owner", "coordinator", "chat-to-project", "dot-project-controller") or doc.get("recipient") != doc.get("caller"):
         raise ValueError("explicit private caller binding required")
     revision = opaque(doc["ledger_revision"])
     if not isinstance(doc["ledger"], list) or not isinstance(doc.get("aliases", []), list):
@@ -90,9 +98,14 @@ def propose(doc):
     candidate_key = key(doc["profile"]["intake"], aliases)
     result["intake"] = candidate_key
     rows = [r for r in doc["ledger"] if key(r, aliases) == candidate_key]
-    if any(r.get("state") not in STATES or not isinstance(r.get("revision"), str)
-           or not r["revision"].strip() for r in doc["ledger"]):
-        raise ValueError("invalid intake state or revision")
+    if any(not isinstance(r.get("revision"), str) or not r["revision"].strip()
+           for r in doc["ledger"]):
+        raise ValueError("invalid intake revision")
+    # Never silently drop a matching private state new to this version.
+    if any(not isinstance(r.get("state"), str) or r["state"] not in STATES for r in rows):
+        result["reasons"].append("unmapped-intake-state")
+        result["next_action"] = "reconcile-private-record"
+        return result
     if len(rows) > 1:
         result["reasons"].append("competing-intake-records")
         return result
@@ -135,7 +148,7 @@ def propose(doc):
         matched = {k: set(fixed[k]).issubset(set(tags(option[k]))) for k in AXES}
         score = sum(AXES[k] for k in AXES if matched[k])
         good = eligible and matched["goal"] and matched["deliverable"] and score >= 80
-        result["comparisons"].append({"id": norm(option["id"]), "score": score,
+        result["comparisons"].append({"id": opaque(option["id"]), "score": score,
                                        "candidate": good, "matches": matched})
     result["comparisons"].append({"id": "skip", "score": 0, "candidate": False})
     shortlist = sorted((x for x in result["comparisons"] if x["candidate"]),
@@ -165,6 +178,74 @@ def propose(doc):
     result["reasons"].append("beta-draft-only")
     return result
 
+CONTROLLER = "dot-project-controller"
+EVENT_TYPES = {"intake.review", "terms.changed", "reply.received", "review.due"}
+EVENT_FIELDS = ("event_id", "run_id", "project_id", "work_id", "intake_id",
+                "source_revision", "owner", "event_type")
+
+
+def event(packet):
+    """Evaluate a supplied event once against host-provided receipts, offline."""
+    result = dict(version=VERSION, state="HOLD", write=False, submit=False, effects=0,
+                  next_action="reconcile-with-controller", recipient=CONTROLLER)
+
+    def hold(reason):
+        return dict(result, reasons=[reason])
+
+    if not isinstance(packet, dict):
+        return hold("invalid-event")
+    if (packet.get("schema") != "grant-radar/event-v1"
+            or packet.get("caller") != CONTROLLER or packet.get("recipient") != CONTROLLER
+            or packet.get("mode") != "draft" or not isinstance(packet.get("event_type"), str)
+            or packet["event_type"] not in EVENT_TYPES):
+        return hold("unsupported-route")
+    try:
+        ids = {k: opaque(packet[k]) for k in EVENT_FIELDS}
+        case = packet["case"]
+        if (case.get("project") != ids["project_id"] or case.get("owner") != ids["owner"]
+                or case.get("ledger_revision") != ids["source_revision"]
+                or case.get("caller") != CONTROLLER or case.get("recipient") != CONTROLLER
+                or case.get("mode") != "draft" or case.get("scope") != "project-only"
+                or key(case["profile"]["intake"], alias_map(case.get("aliases", [])))
+                != ids["intake_id"]):
+            return hold("binding-mismatch")
+        if case.get("work_id") != ids["work_id"]:
+            return hold("work-mismatch")
+        result.update(ids)
+        if packet.get("prior_effect") != "NONE":
+            return hold("reconcile-prior-effect")
+        seen = packet.get("seen_events")
+        if not isinstance(seen, list):
+            return hold("receipt-history-required")
+        # Preserve logical identity across fresh run and event IDs.
+        operation = digest({k: ids[k] for k in EVENT_FIELDS if k not in ("event_id", "run_id")})
+        payload = digest({"operation": operation, "body": {k: v for k, v in packet.items()
+                          if k not in ("event_id", "run_id", "seen_events")}, "version": VERSION})
+        receipt = dict(event_id=ids["event_id"], operation=operation, payload=payload)
+        duplicate = False
+        for row in seen:
+            opaque(row["event_id"])
+            if any(not re.fullmatch("[0-9a-f]{64}", row[k]) for k in ("operation", "payload")):
+                return hold("invalid-receipt")
+            if row["event_id"] == receipt["event_id"] or row["operation"] == operation:
+                if row["operation"] != operation or row["payload"] != payload:
+                    return hold("event-conflict")
+                duplicate = True
+        proposal = _assess(case)
+        if proposal["state"] == "HOLD":
+            return dict(result, reasons=proposal["reasons"], proposal=proposal,
+                        next_action=proposal["next_action"])
+        if duplicate:
+            return dict(result, state="SKIP", next_action="reuse-prior-checkpoint",
+                        reasons=["duplicate-event"])
+        # A suggestion for the caller to record only after its own acceptance.
+        return dict(result, state=proposal["state"], reasons=proposal["reasons"],
+                    next_action=proposal["next_action"], proposal=proposal,
+                    receipt_candidate=receipt)
+    except (KeyError, ValueError, AttributeError, TypeError):
+        return hold("invalid-or-incomplete-snapshot")
+
+
 def strict_json(raw):
     def pairs(items):
         out = {}
@@ -188,10 +269,12 @@ def main():
             response = {"profile_digest": h, "profile": profile}
         elif len(sys.argv) == 2 and sys.argv[1] == "propose":
             response = propose(doc)
+        elif len(sys.argv) == 2 and sys.argv[1] == "event":
+            response = event(doc)
         else:
-            raise ValueError("usage: radar.py freeze|propose < input.json")
+            raise ValueError("usage: radar.py freeze|propose|event < input.json")
         print(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2))
-    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
         # Do not echo potentially private input in an error message.
         print(json.dumps({"state": "INVALID", "reason": type(exc).__name__,
                           "write": False, "submit": False, "effects": 0}))
