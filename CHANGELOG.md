@@ -1,5 +1,10 @@
 # Change history
 
+## 2.4.1 · Chat to Project and Dot Workflow Builder · 30 December 2026
+
+- A short project handoff on 2.4.0 omitted the in-chat journal. Check for numbered checkpoints or a verified private save before replying. A no-save request keeps the record in chat. An opt-out still skips it. [Repeat the exercise](chat-to-project/TRY.md#keep-a-short-handoff-checkable).
+- The reader accepts existing 2.4.0 checkpoints without changing their version. The companion has the same release number and unchanged routing behavior.
+
 ## 2.4.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 - New skill drafts specify which project can use them, who can call them and who receives the result. [Check the route](chat-to-project/TRY.md#check-who-can-call-the-skill) against existing skills and aliases before activation.

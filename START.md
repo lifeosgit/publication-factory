@@ -14,7 +14,7 @@ If prompted, review what will be installed and confirm in your app. Then open th
 
 You never need to paste a password, token or private chat into GitHub. Installation does not turn on sharing, reporting or a schedule.
 
-**Already working on a project?** Keep its current version through the task. You can [start a private journal midway](chat-to-project/QUALITY.md) without upgrading. For new multi-step setups, 2.4.0 keeps brief checkpoints in the conversation unless you skip them or approve private storage. Installing the pair gives no approval to activate a generated workflow.
+**Already working on a project?** Keep its current version through the task. You can [start a private journal midway](chat-to-project/QUALITY.md) without upgrading. For new multi-step setups, 2.4.1 keeps brief checkpoints in the conversation unless you skip them or approve private storage. Installing the pair gives no approval to activate a generated workflow.
 
 ## For the assistant handling an installation request
 

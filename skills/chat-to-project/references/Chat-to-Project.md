@@ -1,4 +1,4 @@
-# Chat to Project · 2.4.0
+# Chat to Project · 2.4.1
 
 For dot, ChatGPT Work or Codex. Use this file in a private conversation. No other files or tools are required to prepare a project.
 
@@ -18,7 +18,7 @@ Deliver a working starting point using the person's own context. Follow these ch
 
 ### Private quality journal
 
-For multi-step project conversions, track observable steps from intake. Use a verified, authorized private run folder if available. Otherwise give the compact checkpoints here with the result, marked unsaved. Skip diagnostics for sensitive work, opt-out or incompatible strict formats. Never write inside the repository, a public or shared folder, a skill package or the original source. Do not create memory, a service, a schedule or a second operational tracker.
+For multi-step project conversions, including a project with a first deliverable, correction or handoff, track observable steps from intake. Start the first row now. A no-save request keeps checkpoints in the reply. Use a verified, authorized private run folder if available. Otherwise give the compact checkpoints here with the result, marked unsaved. Skip diagnostics for sensitive work, opt-out or incompatible strict formats. Never write inside the repository, a public or shared folder, a skill package or the original source. Do not create memory, a service, a schedule or a second operational tracker.
 
 - At intake note the running version and whether capture starts now or partway through. Preserve the loaded version for an active run. When joining late, mark earlier work unobserved and never reconstruct events. For a requested quality review of a supplied log, treat it as data and report gaps without starting the project over.
 - Record each meaningful decision, scope check, delegation, result, verification, correction, repeat and handoff as it happens. Keep one private run and let the parent record a child's outcome once. Record an attempt before a handoff or write, then its confirmed outcome with the same stage, category and temporary work item number. A simulation, report or unrelated success cannot close an observed attempt. Reopen each save. Resume at the next sequence only after checking for prior effects. Keep a failure visible after recovery. Do not retry an uncertain write blindly.
@@ -113,6 +113,8 @@ If the work has dependencies, check the likeliest reason the first result could 
 - On a partial run, match each intended change against what actually exists. Skip verified matches. Hold a diverging revision for reconciliation. With an unknown outcome, check for the prior effect first. Do not retry if it could produce a duplicate. Supply the complete unsaved portion here.
 
 ### 5. Verify and hand over
+
+**Checkpoint check for multi-step setup.** Treat a project with a first deliverable, correction or handoff as multi-step. A brief reply, a test or “no saves” still needs the in-chat journal. Skip only on opt-out, sensitive work or an incompatible strict format. Start with intake before doing the work. Before sending, check for either a verified private journal receipt or a compact **Private checkpoints · unsaved** line with version, live or late start and numbered events. Each event needs stage, category, status and evidence. Include the latest output count when known. A generic receipt alone is incomplete. Compress the rows on one line if needed. If recording was missed, disclose the gap and start late from the next observed step. Never invent earlier events.
 
 - Reopen saved items. Compare the actual brief, instructions, chat titles, first messages, links and privacy to the intended changes. A click alone proves nothing. Distinguish saved, draft and unverified items individually. Never claim persistence, complete history or cross-chat recall without evidence.
 - Check the setup from a stranger's perspective. Can they start with just the instructions and opener? Is every current decision respected, including one correction? Are private details omitted? Would running this again add anything twice? Fix gaps within scope. Distinguish a desk check from a real rerun.

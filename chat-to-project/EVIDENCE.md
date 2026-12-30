@@ -1,4 +1,12 @@
-# What we checked in 2.4.0
+# What we checked in 2.4.1
+
+A fresh Work trial with [2.4.0](https://github.com/lifeosgit/publication-factory/pull/16) produced the correct club program, a project-only proposal and a receipt. It omitted the in-chat checkpoints. We added a final check for multi-step setups, including short answers and requests to keep work unsaved.
+
+We repeated the [club exercise](TRY.md#keep-a-short-handoff-checkable) in a new session with both updated skill paths and no reminder to log. The answer contained six numbered checkpoints covering the correction, repeat, scope and incomplete inventory. It kept the 35-minute program ending at 6:35 pm and returned the proposal to the calling coordinator. An isolated single-file run with diagnostics declined kept the program and omitted the journal.
+
+Another single-file trial retained the corrected book swap sign and showed unsaved checkpoints. It requested an excerpt for an inaccessible source. A separate assistant reproduced the sign from the opener alone. Text checkpoints can be reviewed by a person. Only structured rows in the documented vocabulary are accepted by the offline reader. These fictional trials do not establish a completion rate or independent adoption.
+
+## Earlier checks in 2.4.0
 
 ## Routing and private diagnostics
 

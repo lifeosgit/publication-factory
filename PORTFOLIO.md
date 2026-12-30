@@ -8,7 +8,7 @@ Bring something you already have. Pick one file and use it in a private chat. Ea
 | A repeatable task within a conversation | [**Dot Workflow Builder**](chat-to-project/README.md#turn-repeated-work-into-a-skill) · Chat to Project companion for drafting and checking a new skill. | [Prepare a show program](chat-to-project/TRY.md#turn-repeated-work-into-a-skill) |
 | A photo or notes about an object | [**Treasures**](README.md) · Research the item, prepare a story and adapt it into channel drafts with a publication plan. | [Investigate a brass-colored owl](examples/treasures/DEMO.md) |
 
-[Install Chat to Project and Dot Workflow Builder 2.4.0](START.md) · [Download the companion](dot-workflow-builder.zip) · [Download the main skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict). Ask what a discussion adds to your brief. [Compare the results](chat-to-project/EVIDENCE.md).
+[Install Chat to Project and Dot Workflow Builder 2.4.1](START.md) · [Download the companion](dot-workflow-builder.zip) · [Download the main skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict). Ask what a discussion adds to your brief. [Compare the results](chat-to-project/EVIDENCE.md).
 
 [Check who can call a new skill](chat-to-project/TRY.md#check-who-can-call-the-skill) · [Review a run privately or start a journal midway](chat-to-project/QUALITY.md)
 

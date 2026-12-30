@@ -27,7 +27,7 @@ These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or
 
 **[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
 
-Free · MIT · Version 2.4.0 · No code, extra server or GitHub account needed to try it
+Free · MIT · Version 2.4.1 · No code, extra server or GitHub account needed to try it
 
 ## Turn repeated work into a skill
 

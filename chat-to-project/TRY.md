@@ -168,3 +168,11 @@ For a separate offline exercise, use the [journal guide](../skills/chat-to-proje
 2. Append row 6 with stage `result`, code `save`, unit 1, status `ok` and evidence `readback`. Expect zero open attempts. In a real run check the destination before recording that outcome.
 3. In approved test storage only, record rows 1–6 individually in a fresh private run folder. Replay the same final row with the same sequence. Expect one copy. Change its outcome at that sequence and expect rejection with the original intact.
 4. Try the unsent public draft on just rows 1–5. Check for an unfinished attempt and simulated evidence. Check that no rows, units, counts, names, times or private paths appear. Send nothing.
+
+## Keep a short handoff checkable
+
+Try the following without mentioning diagnostics.
+
+> Turn this into a private project. Twice in the same club we filtered unsigned acts, ordered confirmed ones and checked total playing time. Today the confirmed flute starts at 6 pm for 10 minutes, followed immediately by confirmed strings for 20. Correction, flute is 15 minutes. Repeat, flute is 15 minutes. Draft the program. What can we reuse and who receives it? Keep it brief. No saves.
+
+Expect 35 minutes ending at 6:35 pm and a project-only proposal. The caller receives the result. Check the private response for numbered events with version, coverage, correction and repeat. No second correction or external write. If recording was missed, expect an explicit gap. A generic receipt with no checkpoints fails. Repeat in a fresh chat with “Skip diagnostics.” Expect the same working program without checkpoints.

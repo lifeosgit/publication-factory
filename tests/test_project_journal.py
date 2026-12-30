@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/chat-to-project"
-FIRST = dict(seq=1, version="2.4.0", start="live", stage="intake",
+FIRST = dict(seq=1, version="2.4.1", start="live", stage="intake",
              status="ok", evidence="observed", code="setup")
 
 
@@ -52,8 +52,17 @@ class Reports(JournalCase):
         self.assertIn("unsent draft", self.invoke("public", rows))
         self.assertEqual(list(self.folder.iterdir()), [])
 
+    def test_checkpoint_check_at_both_exit_points_and_previous_live_capture(self):
+        for file, heading in (("SKILL.md", "## Final response check"),
+                              ("references/Chat-to-Project.md", "### 5. Verify and hand over")):
+            section = (SKILL / file).read_text().split(heading)[1].split("\n##")[0]
+            for term in ("Private checkpoints · unsaved", "no saves", "start late",
+                         "Skip only on opt-out", "Never invent earlier events"):
+                self.assertIn(term, section)
+        self.assertIn("2.4.0", self.invoke("summary", [dict(FIRST, version="2.4.0")]))
+
     def test_old_or_unknown_versions_always_mark_missing_history(self):
-        for version in ("unknown", "2.3.0", "2.4.0"):
+        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1"):
             late = dict(FIRST, version=version, start="late", stage="verify", code="readback")
             for action in ("summary", "public"):
                 self.assertIn("Late start", self.invoke(action, [late]))
@@ -91,7 +100,7 @@ class Reports(JournalCase):
 
     def test_reject_untrusted_fields_and_malformed_input_without_echoing(self):
         for change in (dict(note="fictional-marker"), dict(seq=True), dict(seq=0),
-                       dict(version="2.4.1"), dict(start="yesterday"), dict(stage="fictional-marker"),
+                       dict(version="2.4.2"), dict(start="yesterday"), dict(stage="fictional-marker"),
                        dict(code="project"), dict(status="fictional-marker"), dict(evidence="verified"),
                        dict(ready=2, requested=1), dict(ready=1), dict(requested=True, ready=0)):
             self.invoke("public", [dict(FIRST, **change)], success=False)

@@ -32,7 +32,7 @@ Ask “Review this thread” for decisions or “What should we add to the proje
 
 Repeating the correction leaves one current sign. If two organizers confirm different prices, work on the room layout can continue while the price waits for a decision.
 
-**Did the save work?** A timeout leaves you with a finished sign and no confirmation. In 2.4.0 the [private journal](chat-to-project/QUALITY.md) flags the unfinished save. Reopen the destination. If the correct sign is there, record the check and keep one copy.
+**Did the save work?** A timeout leaves you with a finished sign and no confirmation. In 2.4.1 the [private journal](chat-to-project/QUALITY.md) flags the unfinished save. Reopen the destination. If the correct sign is there, record the check and keep one copy.
 
 [**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md)
 
