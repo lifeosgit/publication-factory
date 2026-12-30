@@ -1,0 +1,21 @@
+{
+  "name": "dot-grant-radar",
+  "version": "0.1.0-beta.1",
+  "license": "MIT",
+  "mode": "draft-only",
+  "chat_to_project_baseline": "2.5.0",
+  "files_sha256": {
+    ".github/workflows/grant-radar-beta.yml": "585f8925c2fa77fa0450c82a8bc67a4940a0b4bcb4412f66f3c8d674601d2a64",
+    "grant-radar/BETA.md": "7ffcd45628f7fb175fea9440e325831891464e95a129da21f747e674a2376461",
+    "grant-radar/README.md": "90ce18df94bb0714b6547a3a3df6e1ab95b363e6c73200b3b26ba41aaf142cae",
+    "grant-radar/TRY.md": "3d03c55f8c456219f3ff6658206edb52cc748dab8e3f8d568e0bd6afc7120fe2",
+    "grant-radar/build.py": "7fa4ed504dd3f05544bfde2ab57c8af85a741c6a9f9bc5dd244cef1447f87b77",
+    "grant-radar/fixture-case.json": "05552b6554673b04fa79a0b78a49dd19eeae46075da6d91e21e67ff1873a39ab",
+    "grant-radar/fixture-profile.json": "f461b0119cf0e16ff90dd7e705c7972150757a32298297f4b6f30804df76dba9",
+    "skills/dot-grant-radar/SKILL.md": "eb0f6595d14c086cd17bc1b64d9b928b7468f2fd72fedffcf61f30a2b709410e",
+    "skills/dot-grant-radar/references/WORKFLOW.md": "b996eb551f1ca2cfbc4e36b4b24d7df662ac10dbd696e9beae8e931fdda44644",
+    "skills/dot-grant-radar/scripts/radar.py": "ef1ae4a233779572a33b9cc68968abc9064ff123a7f39adfcf1a24b4658027b6",
+    "skills/dot-grant-radar/scripts/test_radar.py": "647be411472d78e9b532f2452a4572d667513240a2f0923ee0f949027738181f"
+  },
+  "local_zip_sha256": "edd605240c770fb4abd0346a9af624f24f336671a67da7e91c638cc109d031d4"
+}
