@@ -1,7 +1,7 @@
 {
   "mode": "draft",
-  "project": "example",
-  "owner": "example group",
+  "project": "FIXTURE-2030-01",
+  "owner": "Example Group",
   "profile": {
     "intake": {
       "sponsor": "Example Foundation",
@@ -69,47 +69,61 @@
   "gates": {
     "official_source": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "intake_open": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "deadline_known": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "eligible": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "terms_reviewed": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "no_new_cost": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "no_binding_terms": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "privacy_cleared": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "facts_evidenced": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "authorship_allowed": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     },
     "no_overlap": {
       "pass": true,
-      "evidence": "Fictional check only"
+      "evidence": "Fictional check only",
+      "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
     }
-  }
+  },
+  "scope": "project-only",
+  "caller": "owner",
+  "recipient": "owner"
 }
