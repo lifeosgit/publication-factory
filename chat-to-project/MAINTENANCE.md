@@ -20,6 +20,10 @@ Use an authorized maintainer account. A separate runner can repeat these steps. 
 
 Treat [Dot Workflow Builder](../skills/dot-workflow-builder/SKILL.md) as part of this release. Test the main workflow without the companion and with both packages from the same revision. Check each ZIP separately. Keep generated drafts and test transcripts out of both. A partial installation needs only its missing part. Repeat the [two-job exercise](TRY.md#turn-repeated-work-into-a-skill) after a change and distinguish direct selection from automatic routing.
 
+Follow the [caller and scope checks](TRY.md#check-who-can-call-the-skill) on fictional routes. Verify that a 2.3.0 packet without routing stays unbound and an old approval cannot authorize changed files or inventory. Compare the preview with the approved files, including invocation settings. Inspect the host boundary separately.
+
+Run the [journal checks](TRY.md#review-an-interrupted-run) with invented rows. Confirm a late start, unfinished actions, duplicate handling and separation of simulations from observed outcomes. Inspect the unsent draft for private data. Never commit logs, local paths or test reports containing user information. Keep the version of an active run unchanged.
+
 ## Rebuild and verify
 
 Use Python 3.11+ at the root of a trusted checkout. Inspect changes before running code. The shared checks protect the other packages without rebuilding them.

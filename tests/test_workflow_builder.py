@@ -43,7 +43,7 @@ class WorkflowRelease(unittest.TestCase):
             self.assertTrue(entry.endswith((ROOT / "LICENSE").read_text()))
             self.assertIn("# Dot Workflow Builder · " + release["version"], entry.splitlines())
             self.assertRegex(entry, r"^---\nname: dot-workflow-builder\ndescription: [^\n]+\n---\n")
-            self.assertCountEqual(re.findall(r"\]\(([^)]+)\)", entry), PARTS[2:])
+            self.assertCountEqual(set(re.findall(r"\]\(([^)]+)\)", entry)), PARTS[2:])
             ui = package.read(NAME + "/agents/openai.yaml").decode()
             self.assertIn("$" + NAME, ui)
             self.assertIn("allow_implicit_invocation: true", ui)
@@ -69,9 +69,17 @@ class WorkflowBuilder(unittest.TestCase):
         self.packet = json.loads(self.example)
         self.first, self.second = self.packet["runs"]
 
-    def invoke(self, packet, *, export=False, valid=True):
+    def invoke(self, packet, *, export=False, valid=True, approval=None, context=None, system=False):
+        if context is not None:
+            packet = dict(data=packet, context=context)
         raw = packet if isinstance(packet, bytes) else json.dumps(packet).encode()
         args = [sys.executable, "-I", "-B", "scripts/build.py"]
+        if system:
+            args.append("--check-system")
+        if approval is not None:
+            args.extend(["--approved", approval])
+        if context is not None:
+            args.append("--check-call")
         if export:
             args.append("--zip")
         result = subprocess.run(args, cwd=self.folder, input=raw, capture_output=True, timeout=5)
@@ -93,7 +101,10 @@ class WorkflowBuilder(unittest.TestCase):
     def test_documented_example_produces_complete_private_files(self):
         result = self.invoke(self.packet)
         files = result.pop("files")
-        self.assertEqual(result, dict(status="draft", matching_jobs=2, inventory="checked"))
+        self.assertRegex(result.pop("revision"), r"^[0-9a-f]{64}$")
+        route = result.pop("route")
+        self.assertEqual((route["scope"], route["project"]), ("project", "studio"))
+        self.assertEqual(result, dict(status="draft", matching_jobs=2, inventory="checked", approved=False))
         self.assertCountEqual(files, ["workshop-sign/" + path for path in
                                       ("SKILL.md", "agents/openai.yaml", "references/checks.md")])
         draft = self.packet["draft"]
@@ -120,7 +131,17 @@ class WorkflowBuilder(unittest.TestCase):
         self.assertIn("fresh chat", checks)
         self.assertIn("without this skill", checks)
 
+    def test_delegated_specialist_leaves_other_work_to_parent(self):
+        files = self.invoke(self.packet)["files"]
+        skill = files["workshop-sign/SKILL.md"]
+        self.assertIn("return only the assigned part", skill)
+        self.assertNotIn("Complete every other", skill)
+        self.assertIn("Ask $chat-to-project", files["workshop-sign/agents/openai.yaml"])
+        self.register(self.peer(caller="workshop-sign", return_to="workshop-sign"))
+        self.check_closed(self.packet, status="hold", reason="leaf-caller")
+
     def test_mixed_request_keeps_independent_output_when_input_is_missing(self):
+        self.packet["routing"].update(caller="user", return_to="user")
         files = self.invoke(self.packet)["files"]
         skill = " ".join(files["workshop-sign/SKILL.md"].split())
         checks = files["workshop-sign/references/checks.md"]
@@ -133,9 +154,11 @@ class WorkflowBuilder(unittest.TestCase):
     def test_zip_is_reproducible_and_matches_json_without_job_or_inventory_labels(self):
         self.first["job"] = "fictional-marker"
         self.packet["inventory"]["names"] = ["other-private-label"]
-        files = self.invoke(self.packet)["files"]
-        data = self.invoke(self.packet, export=True)
-        self.assertEqual(data, self.invoke(self.packet, export=True))
+        self.packet["routing"]["registry"] = [self.peer(name="other-private-label")]
+        revision = self.invoke(self.packet)["revision"]
+        files = self.invoke(self.packet, approval=revision)["files"]
+        data = self.invoke(self.packet, export=True, approval=revision)
+        self.assertEqual(data, self.invoke(self.packet, export=True, approval=revision))
         with ZipFile(BytesIO(data)) as archive:
             self.assertCountEqual(archive.namelist(), files)
             self.assertFalse(archive.comment)
@@ -154,7 +177,7 @@ class WorkflowBuilder(unittest.TestCase):
         packet = dict(self.packet, runs=[self.first, self.first, *extras])
         self.check_closed(packet, status="insufficient", matching_jobs=1)
         packet["runs"].append(self.second)
-        self.assertEqual(self.invoke(packet), self.invoke(self.packet))
+        self.assertEqual(self.invoke(packet)["files"], self.invoke(self.packet)["files"])
 
     def test_explicit_request_needs_one_completed_job(self):
         packet = dict(self.packet, mode="request", runs=[self.first])
@@ -167,7 +190,7 @@ class WorkflowBuilder(unittest.TestCase):
     def test_additional_incidental_steps_preserve_shared_order(self):
         baseline = self.invoke(self.packet)
         self.second["steps"].insert(1, "sort")
-        self.assertEqual(self.invoke(self.packet), baseline)
+        self.assertEqual(self.invoke(self.packet)["files"], baseline["files"])
 
     def test_divergent_jobs_and_conflicting_copies_hold_even_after_two_good_runs(self):
         for job in ("first", "third"):
@@ -203,7 +226,8 @@ class WorkflowBuilder(unittest.TestCase):
 
     def test_yaml_scalar_names_remain_quoted_strings(self):
         for name in ("true", "null", "no", "off"):
-            data = self.invoke(dict(self.packet, name=name), export=True)
+            packet = dict(self.packet, name=name)
+            data = self.invoke(packet, approval=self.invoke(packet)["revision"], export=True)
             with ZipFile(BytesIO(data)) as package:
                 entry = package.read(name + "/SKILL.md").decode()
                 field = entry.splitlines()[1].removeprefix("name: ")
@@ -248,3 +272,133 @@ class WorkflowBuilder(unittest.TestCase):
                     raw.replace(b'"title":', b'"title":"fictional-marker","title":')):
             self.invoke(bad, valid=False)
             self.invoke(bad, export=True, valid=False)
+
+    @staticmethod
+    def peer(**changes):
+        item = dict(name="calendar", aliases=["agenda"], scope="project", project="studio",
+                    intent="plan-dates", output="schedule", caller="user", return_to="user",
+                    role="coordinator", invocation="explicit", implicit=False)
+        return dict(item, **changes)
+
+    def register(self, *items):
+        self.packet["routing"]["registry"] = list(items)
+        self.packet["inventory"]["names"] = [item["name"] for item in items]
+
+    def call(self, **changes):
+        ctx = dict(project="studio", intent="prepare-sign", caller="chat-to-project",
+                   return_to="chat-to-project", invocation="explicit")
+        return dict(ctx, **changes)
+
+    def test_project_stays_explicit_after_approval(self):
+        preview = self.invoke(self.packet)
+        self.assertIn("Unapproved", preview["files"]["workshop-sign/SKILL.md"])
+        self.invoke(self.packet, export=True, valid=False)
+        approved = self.invoke(self.packet, approval=preview["revision"])
+        self.assertTrue(approved["approved"])
+        self.assertIn("only in project studio", approved["files"]["workshop-sign/SKILL.md"])
+        self.assertIn("allow_implicit_invocation: false",
+                      approved["files"]["workshop-sign/agents/openai.yaml"])
+        self.packet["routing"]["invocation"] = "automatic"
+        self.check_closed(self.packet, status="hold", reason="project-boundary")
+
+    def test_dispatch_requires_exact_context(self):
+        rev = self.invoke(self.packet)["revision"]
+        self.assertEqual(self.invoke(self.packet, context=self.call(), approval=rev),
+                         dict(status="match", return_to="chat-to-project", output="workshop-sign"))
+        self.assertEqual(self.invoke(self.packet, context=self.call())["status"], "hold")
+        for changes in (dict(project="other"), dict(project=None), dict(caller="user"),
+                        dict(return_to="other"), dict(intent="translate"), dict(invocation="automatic")):
+            with self.subTest(changes=changes):
+                answer = self.invoke(self.packet, approval=rev, context=self.call(**changes))
+                self.assertEqual(answer["status"], "hold")
+                self.assertNotIn("files", answer)
+
+    def test_global_is_portable_and_approved_only(self):
+        self.packet["routing"].update(scope="global", project=None, caller="user",
+                                      return_to="user", invocation="automatic")
+        self.check_closed(self.packet, status="hold", reason="global-evidence")
+        self.second["project"] = "gallery"
+        self.check_closed(self.packet, status="hold", reason="global-evidence")
+        self.packet["routing"]["portable"] = True
+        preview = self.invoke(self.packet)
+        self.assertIn("invocation: false", preview["files"]["workshop-sign/agents/openai.yaml"])
+        rev = preview["revision"]
+        approved = self.invoke(self.packet, approval=rev)["files"]
+        self.assertIn("invocation: true", approved["workshop-sign/agents/openai.yaml"])
+        self.assertNotRegex(str(approved), "studio|gallery")
+        ctx = self.call(project=None, caller="user", return_to="user", invocation="automatic")
+        self.assertEqual(self.invoke(self.packet, approval=rev, context=ctx)["status"], "match")
+
+    def test_global_does_not_hide_project_owner(self):
+        self.register(self.peer(intent="prepare-sign", project="another"))
+        self.assertEqual(self.invoke(self.packet)["status"], "draft")
+        self.packet["routing"].update(scope="global", project=None, portable=True)
+        self.second["project"] = "other"
+        self.check_closed(self.packet, status="hold", reason="trigger-collision")
+
+    def test_system_review_is_read_only_and_checks_the_actual_policy(self):
+        guide = (self.folder / "references/Build.md").read_text()
+        packet = json.loads(guide.split("```json\n")[-1].split("\n```")[0])
+        answer = self.invoke(packet, system=True)
+        self.assertEqual(answer, dict(status="hold", reason="policy-mismatch"))
+        packet["registry"][0]["implicit"] = False
+        for _ in range(2):
+            self.assertEqual(self.invoke(packet, system=True), dict(status="consistent", routes=1))
+        packet["coverage"] = "unknown"
+        self.assertEqual(self.invoke(packet, system=True)["reason"], "partial-inventory")
+        self.invoke(packet, system=True, approval="fictional-marker", valid=False)
+
+    def test_registry_prevents_automatic_project_route_and_leaf_delegation(self):
+        self.register(self.peer(invocation="automatic", implicit=True))
+        self.check_closed(self.packet, status="hold", reason="automatic-boundary")
+        self.register(self.peer(role="specialist"))
+        self.packet["routing"].update(caller="calendar", return_to="calendar")
+        self.check_closed(self.packet, status="hold", reason="leaf-caller")
+
+    def test_system_conflicts(self):
+        for peer, reason in (
+                (self.peer(aliases=["workshop-sign"]), "alias-collision"),
+                (self.peer(intent="prepare-sign"), "trigger-collision"),
+                (self.peer(output="workshop-sign", scope="global", project=None), "output-collision"),
+                (self.peer(return_to="other"), "return-route"),
+                (self.peer(caller="missing", return_to="missing"), "unknown-caller"),
+                (self.peer(caller="calendar", return_to="calendar"), "cycle")):
+            with self.subTest(reason=reason):
+                self.register(peer)
+                self.check_closed(self.packet, status="hold", reason=reason)
+
+    def test_project_parent_cannot_receive_another_projects_work(self):
+        self.register(self.peer(project="another"))
+        self.packet["routing"].update(caller="calendar", return_to="calendar")
+        self.check_closed(self.packet, status="hold", reason="caller-boundary")
+        self.register(self.peer())
+        self.assertEqual(self.invoke(self.packet)["status"], "draft")
+        self.register(self.peer(caller="workshop-sign", return_to="workshop-sign"))
+        self.check_closed(self.packet, status="hold", reason="cycle")
+
+    def test_stale_approval_and_missing_coverage(self):
+        rev = self.invoke(self.packet)["revision"]
+        self.register(self.peer())
+        self.assertEqual(self.invoke(self.packet, approval=rev)["reason"], "stale-approval")
+        self.invoke(self.packet, approval=rev, export=True, valid=False)
+        self.register()
+        self.packet["draft"]["trigger"] = "make a new sign for this project"
+        self.assertEqual(self.invoke(self.packet, approval=rev)["reason"], "stale-approval")
+        self.packet["inventory"]["names"] = ["missing"]
+        self.check_closed(self.packet, status="hold", reason="incomplete-registry")
+        self.register()
+        self.packet["inventory"]["coverage"] = "unknown"
+        rev = self.invoke(self.packet)["revision"]
+        self.invoke(self.packet, approval=rev, export=True, valid=False)
+        self.assertEqual(self.invoke(self.packet, context=self.call(), approval=rev)["status"], "hold")
+
+    def test_old_input_has_no_approval(self):
+        del self.packet["routing"]
+        for row in self.packet["runs"]:
+            del row["project"]
+        self.check_closed(self.packet, status="hold", reason="unbound")
+
+    def test_repeated_job_cannot_be_relabelled_across_projects(self):
+        self.second.update(project="other", job=self.first["job"])
+        self.packet["mode"] = "request"
+        self.check_closed(self.packet, status="hold", reason="job-project-conflict")

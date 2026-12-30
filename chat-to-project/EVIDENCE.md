@@ -1,4 +1,20 @@
-# What we checked in 2.3.0
+# What we checked in 2.4.0
+
+## Routing and private diagnostics
+
+The [previous generator](https://github.com/lifeosgit/publication-factory/pull/15) allowed implicit selection without a project boundary. Now an unapproved preview stays inactive. [Offline tests](../tests/test_workflow_builder.py) compare a project specialist with a portable workflow, including conflicting aliases, an unexpected caller, an incorrect destination, a loop, an outdated approval and a launcher that permits automatic selection against its instructions. They validate supplied fields. The host still has to establish identity, inventory, permissions and isolation.
+
+| Fictional exercise | Observed result |
+| --- | --- |
+| Single file, corrected and repeated book swap, volunteer suggestion | One sign for 11 am at Pine Hall, no sign-up. A fresh assistant given the opener alone confirmed all six facts. An unreadable source prompted a request for an excerpt. |
+| Two reported workshop jobs and a new sign with a separate schedule | The assistant returned one corrected Pottery sign and kept the Weaving room open. The skill preview stayed project-only. The local recorder refused a test directory within version control. The trial continued in memory. |
+| A puzzle swap with no confirmed helper | A separate assistant wrote a temporary private journal during setup. We reopened eleven checkpoints. Both drafts were present, one decision remained open and the repeat added nothing. No project or chat was moved. |
+
+In a pre-release [interrupted save exercise](TRY.md#review-an-interrupted-run), a draft or simulated success could close an actual save attempt. The corrected check keeps it open through both events and a different work item. Only a matching confirmed outcome closes it. We also saw an intermediate one-of-two count appear as a problem after both outputs were ready. We replayed the same journal after the change. The draft identified only the missing decision. [Journal checks](../tests/test_project_journal.py) cover partial writes, retries, concurrent recording, late starts and rejected private fields.
+
+These are maintainer trials with supplied file locations. No installation of a generated skill, independent adoption, silent monitoring or public reporting was tested. A missing event is a gap in the evidence. A checkpoint cannot verify unobserved work.
+
+## Earlier checks in 2.3.0
 
 All scenarios below use invented details. These are maintainer tests. We have no independent user result to report for these examples.
 

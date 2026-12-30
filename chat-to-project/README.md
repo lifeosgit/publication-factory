@@ -18,6 +18,8 @@ Install Chat to Project and Dot Workflow Builder for me and check both. If you c
 | Your brief already has 11 am. The venue changed. A volunteer proposed a raffle. | “What should we add to our project from this thread?” | Change Oak Hall to Pine Hall once. The raffle stays a proposal. Repeating the update adds nothing. |
 | One organizer says entry is free. Another confirmed $5. | “Sort out this thread. What can we finish?” | Keep the admission line open. Arrange the welcome and browsing tables now. Ask which price applies. |
 | The first astronomy workshop moves to Sunday. The same discussion contains a monthly equipment log. | “Update the handoff.” | The workshop moves. The log still lists one telescope in unknown condition. |
+| The Studio team has made two signs. The Gallery team asks for a sign too. | “Where should the sign maker run?” | Keep the draft in Studio. Only the approved caller in Studio can request and receive its sign. |
+| The assistant tried to save a brief, then the connection dropped. | “Check the run before retrying.” | The [private journal](QUALITY.md) shows an open attempt. Reopen the destination. If the latest brief is there, confirm it once and skip the retry. |
 
 These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or [run the same cases](TRY.md).
 
@@ -25,7 +27,7 @@ These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or
 
 **[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
 
-Free · MIT · Version 2.3.0 · No code, extra server or GitHub account needed to try it
+Free · MIT · Version 2.4.0 · No code, extra server or GitHub account needed to try it
 
 ## Turn repeated work into a skill
 
@@ -33,7 +35,13 @@ After each of two workshops you checked the latest room and time, made a sign an
 
 The [Dot Workflow Builder companion](../skills/dot-workflow-builder/SKILL.md) produces a private SKILL.md, a launcher and fictional checks. An audit only identifies a candidate. If you already have an equivalent skill, reuse it. If you want a provisional draft from one worked example, ask directly. Nothing in your chat is sent to this repository.
 
+**Before activation**, review one proposed route. For example, Chat to Project explicitly asks the Studio sign maker for a sign and gets one checked draft back. If you also asked for an invitation translation, Chat to Project handles that separately. If another skill already owns the sign, resolve the overlap first. A global workflow needs a portable method demonstrated in at least two distinct projects, a complete inventory check and approval.
+
 [Download the companion](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/dot-workflow-builder.zip) · [How the offline builder works](../skills/dot-workflow-builder/references/Build.md) · [What we learned from six projects](RESEARCH.md)
+
+## Review a run privately
+
+Multi-step setup records short checkpoints from intake unless you opt out or the work is sensitive or needs a strict format. Without approved private storage they stay in the conversation, marked unsaved. If work is already underway on 2.3.0, [start a journal midway](QUALITY.md) without changing versions. Earlier steps stay unknown. A private checkpoint never goes into a public report.
 
 ## Ask in your own words
 
@@ -70,6 +78,8 @@ After a successful task, your assistant can ask what worked or what to change. Y
 ### Included tools
 
 The skill includes the complete single-file workflow. An optional [feedback check](../skills/chat-to-project/scripts/feedback.py) compares a proposed public post with the approved version offline. It never contacts GitHub. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. For a fresh start bring the latest private handoff. A saved skill does not retain your work.
+
+**Upgrading the builder from 2.3.0?** An older input without a route is unbound. Add the project evidence, inventory and caller details in the [builder guide](../skills/dot-workflow-builder/references/Build.md). Review the new preview and approve the exact revision before ZIP export or use. A revision identifies the reviewed plan. Only the owner can approve it. Installation needs its own authorization.
 
 To update, compare the [change history](../CHANGELOG.md) with the installed version, keep the previous package and replace only that copy. Run the fresh-chat check again. If it fails, restore the previous version and keep the original conversation. Removing the skill leaves your project and drafts alone.
 

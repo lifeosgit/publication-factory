@@ -32,6 +32,8 @@ Ask “Review this thread” for decisions or “What should we add to the proje
 
 Repeating the correction leaves one current sign. If two organizers confirm different prices, work on the room layout can continue while the price waits for a decision.
 
+**Did the save work?** A timeout leaves you with a finished sign and no confirmation. In 2.4.0 the [private journal](chat-to-project/QUALITY.md) flags the unfinished save. Reopen the destination. If the correct sign is there, record the check and keep one copy.
+
 [**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md)
 
 ## Dot Workflow Builder
@@ -39,6 +41,8 @@ Repeating the correction leaves one current sign. If two organizers confirm diff
 **Before.** For each show a club organizer filters unconfirmed performances, puts confirmed ones in time order, checks durations and rewrites the program.
 
 **After.** Chat to Project spots two completed editions. Give it a 15-minute waltz at 6 pm, a 10-minute tango at 6:15 and a tentative samba. You get a 25-minute program ending at 6:25, plus a skill draft that can check the next set of notes. Changing the time twice on one show still counts as one job.
+
+**Where should it run?** Two programs for the same club justify a club-only draft. Once approved, its coordinator can request a program and receive it back once. Another club asking for a program gets no access to that workflow. [Try the scope checks](chat-to-project/TRY.md#check-who-can-call-the-skill).
 
 [Run the example](chat-to-project/TRY.md#turn-repeated-work-into-a-skill) · [Inspect the builder](skills/dot-workflow-builder/SKILL.md) · [Compare six source projects](chat-to-project/RESEARCH.md) · [Installation](START.md)
 
