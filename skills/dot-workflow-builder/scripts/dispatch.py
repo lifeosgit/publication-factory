@@ -107,10 +107,17 @@ def replay(packet):
         closed[call] = event
         waiting, uncertain = None, False
 
+    # The latest outcome belongs to one call. Only the manager can resolve prior gaps.
+    prior_gaps = [dict(call=ref, child=row["key"]["child"], outcome=row["status"], gap=row["gap"])
+                  for ref, row in closed.items() if ref != call and row["gap"] is not None]
     if waiting:
-        return dict(status="reconcile" if uncertain else "waiting", key=waiting)
-    return dict(status="returned" if direct else "resume", key=key, outcome=status,
-                result=event["result"], evidence=event["evidence"], gap=event["gap"])
+        receipt = dict(status="reconcile" if uncertain else "waiting", key=waiting)
+    else:
+        receipt = dict(status="returned" if direct else "resume", key=key, outcome=status,
+                       result=event["result"], evidence=event["evidence"], gap=event["gap"])
+    if prior_gaps:
+        receipt["prior_gaps"] = prior_gaps
+    return receipt
 
 
 if __name__ == "__main__":

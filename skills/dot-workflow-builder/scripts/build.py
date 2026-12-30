@@ -149,6 +149,9 @@ def check_system(inventory, registry, name=None, candidate=None):
         parent = routes.get(row["caller"])
         if parent is not None and parent.get("role") != "coordinator":
             return None, "leaf-caller"
+    # Dispatch supports one manager. Preserve more specific graph errors above.
+    if any(row["role"] == "coordinator" and row["caller"] != "user" for row in registry):
+        return None, "invalid-manager"
     if candidate is None:
         return None, None if inventory["coverage"] == "checked" else "partial-inventory"
     return {key: val for key, val in candidate.items() if key != "registry"}, None

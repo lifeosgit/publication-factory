@@ -203,3 +203,84 @@ class ProjectIntake(unittest.TestCase):
         for key in (None, "garden"):
             data["targets"]["beds"]["project"] = key
             self.assertEqual(actions(self.check(data), "hours")["beds"], ("hold", "ambiguous-project"))
+
+    def test_idle_project_keeps_prior_state_and_other_routes_work(self):
+        for state in ("paused", "completed", "archived"):
+            data = example()
+            data["targets"]["book"]["stage"] = data["projects"]["guide"]["stage"] = state
+            data["projects"]["garden"]["applied"].clear()
+            plan = self.check(data)
+            self.assertEqual(actions(plan, "hours")["book"], ("hold", state))
+            self.assertEqual(actions(plan, "hours")["beds"], ("development-delta", None))
+            self.assertIn("hours", plan["order"])
+
+    def test_idea_for_released_work_remains_a_proposal(self):
+        data = example()
+        data["units"]["hours"]["kind"] = "idea"
+        self.assertEqual(actions(self.check(data), "hours")["book"], ("backlog", None))
+
+
+class SourceAudit(unittest.TestCase):
+    def setUp(self):
+        guide = (SKILL / "references/Intake.md").read_text()
+        self.packet = json.loads(guide.split("```json\n")[2].split("```")[0])
+        self.packet["plan"] = example()
+
+    def audit(self, reason=None, invalid=False):
+        with tempfile.TemporaryDirectory() as work:
+            r = subprocess.run([sys.executable, "-I", SKILL / "scripts/intake.py", "--audit"],
+                               input=json.dumps(self.packet), text=True, capture_output=True,
+                               cwd=work, timeout=5)
+            self.assertEqual(list(Path(work).iterdir()), [])
+        self.assertNotIn("fictional-marker", r.stdout + r.stderr)
+        if invalid:
+            self.assertEqual((r.returncode, r.stdout), (2, ""))
+            return
+        self.assertEqual(r.returncode, 0, r.stderr)
+        result = json.loads(r.stdout)
+        self.assertFalse(result["execution_verified"])
+        if reason:
+            self.assertEqual(result["mapping"], "hold")
+            self.assertIn(reason, result["issues"])
+            self.assertNotIn("plan", result)
+        else:
+            self.assertEqual(result["mapping"], "consistent")
+        return result
+
+    def test_independent_review_repeats_without_new_routes(self):
+        original = self.audit()
+        self.assertEqual((original["units"], original["links"]), (3, 4))
+        self.assertEqual(original, self.audit())
+        self.packet["ranges"][1]["items"]["hours"] = ["book"]
+        self.assertEqual(original["plan"], self.audit()["plan"])
+
+    def test_omitted_in_both_tables_and_lost_recipient(self):
+        plan = self.packet["plan"]
+        plan["sources"]["hours"].remove("book")
+        self.audit("target-mismatch")
+        plan["sources"]["hours"].append("book")
+        del plan["sources"]["survey"], plan["units"]["survey"]
+        self.audit("unit-mismatch")
+
+    def test_shifted_overlap_unread_end_and_revision(self):
+        self.packet["reviewed"]["revision"] = "second"
+        self.audit("source-changed")
+        self.packet["reviewed"]["revision"] = "first"
+        segments = self.packet["ranges"]
+        segments[1]["start"] = 19
+        self.audit("gap")
+        segments[1]["start"] = 17
+        self.audit("overlap-or-order")
+        segments[1]["start"] = 18
+        segments.pop()
+        self.audit("extent-mismatch")
+
+    def test_valid_map_does_not_close_disputed_work(self):
+        self.packet["plan"]["units"]["hours"]["verified"] = False
+        self.assertIn("hours", self.audit()["plan"]["held"])
+
+    def test_reject_text_and_boolean_offset(self):
+        self.packet["ranges"][0]["start"] = False
+        self.audit(invalid=True)
+        self.packet["ranges"][0].update(start=0, text="fictional-marker")
+        self.audit(invalid=True)

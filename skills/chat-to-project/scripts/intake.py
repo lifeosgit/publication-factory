@@ -6,7 +6,8 @@ import sys
 
 
 STAGES = {"idea": "backlog", "backlog": "backlog", "analysis": "analysis-note",
-          "development": "development-delta", "released": "change-request", "archived": "hold"}
+          "development": "development-delta", "released": "change-request",
+          "paused": "hold", "completed": "hold", "archived": "hold"}
 KINDS = "idea fact decision proposal question task file output issue rule".split()
 
 
@@ -147,7 +148,7 @@ def resolve(data):
             reason = "check-existing"
         elif not complete:
             reason = "incomplete-index"
-        elif stage in ("released", "archived"):
+        elif stage in ("released", "paused", "completed", "archived"):
             reason = "missing-project"
         for ref in refs:
             result[ref] = (key, None if key else group, reason)
@@ -170,10 +171,8 @@ def route(unit, row, refs, destination, data):
             reason = "stale-revision"
         elif prior != row["replaces"] or (prior is None and row["revision"] != 1):
             reason = "check-baseline"
-        elif stage == "archived":
-            reason = "archived"
-        elif stage == "released":
-            action = "change-request"
+        elif stage in ("archived", "paused", "completed"):
+            reason = stage
         elif row["kind"] == "idea":
             action = "backlog"
         else:
@@ -234,6 +233,48 @@ def intake(data):
                 order=order, held=held, unchanged=unchanged)
 
 
+def audit(packet):
+    """Reconcile an independent range review with the plan. Never read source text."""
+    fields(packet, "plan original reviewed ranges")
+    plan = packet["plan"]
+    validate(plan)
+    for name in ("original", "reviewed"):
+        stamp = packet[name]
+        fields(stamp, "revision length")
+        label(stamp["revision"])
+        revision(stamp["length"])
+    rows = packet["ranges"]
+    require(type(rows) is list and len(rows) <= 2048)
+    problems = set()
+    if packet["original"] != packet["reviewed"]:
+        problems.add("source-changed")
+    cursor, units = 0, defaultdict(set)
+    for row in rows:
+        fields(row, "start end items")
+        start, end = row["start"], row["end"]
+        require(type(start) is int and type(end) is int and 0 <= start < end <= 2147483647)
+        if start != cursor:
+            problems.add("gap" if start > cursor else "overlap-or-order")
+        cursor = end
+        items = mapping(row["items"])
+        require(1 <= len(items) <= 64)
+        for unit, refs in items.items():
+            units[unit].update(labels(refs))
+    if cursor != packet["original"]["length"]:
+        problems.add("extent-mismatch")
+    expected = set(units)
+    if expected != plan["sources"].keys() or expected != plan["units"].keys():
+        problems.add("unit-mismatch")
+    if any(refs != set(plan["sources"].get(unit, ())) for unit, refs in units.items()):
+        problems.add("target-mismatch")
+    result = dict(review_only=True, mapping="hold" if problems else "consistent",
+                  issues=sorted(problems), ranges=len(rows), units=len(units),
+                  links=sum(map(len, units.values())), execution_verified=False)
+    if not problems:
+        result["plan"] = intake(plan)
+    return result
+
+
 def unique(pairs):
     result = dict(pairs)
     require(len(result) == len(pairs))
@@ -245,7 +286,9 @@ if __name__ == "__main__":
         raw = sys.stdin.buffer.read(1048577)
         require(len(raw) <= 1048576)
         packet = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
-        print(json.dumps(intake(packet), sort_keys=True))
+        require(sys.argv[1:] in ([], ["--audit"]))
+        result = audit(packet) if sys.argv[1:] else intake(packet)
+        print(json.dumps(result, sort_keys=True))
     except (ValueError, TypeError, KeyError, RecursionError):
         print("Invalid private intake. Check fields, labels and revisions.", file=sys.stderr)
         sys.exit(2)

@@ -1,0 +1,145 @@
+"""Exercise two real child CLIs with fictional data and an in-memory manager."""
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEASE = json.loads((ROOT / "chat-to-project/release.json").read_bytes())
+BUILDER, REVIEWER = RELEASE["companion"], RELEASE["github_release"]
+MANAGER, BUILD, REVIEW = RELEASE["name"], BUILDER["name"], REVIEWER["name"]
+
+
+class ProjectIntegration(unittest.TestCase):
+    def cli(self, name, script, packet, code=0):
+        # Only fixed script names from this test. Never execute a route or a return label.
+        run = subprocess.run([sys.executable, "-I", "-B", "scripts/" + script],
+                             cwd=self.root / name, input=json.dumps(packet).encode(),
+                             capture_output=True, timeout=5)
+        self.assertEqual((run.returncode, run.stderr), (code, b""), run.stdout)
+        return json.loads(run.stdout)
+
+    def package(self, record):
+        name = record["name"]
+        self.assertEqual(record["archive"], name + ".zip")
+        self.assertEqual(record["skill"], "skills/" + name)
+        raw = (ROOT / record["archive"]).read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), record["archive_sha256"])
+        with ZipFile(BytesIO(raw)) as archive:
+            hashes = record["files_sha256"]
+            self.assertCountEqual(archive.namelist(), hashes)
+            for path in hashes:
+                self.assertRegex(path, rf"^{name}/(?:(?:scripts|references|agents)/)?[\w-]+\.\w+\Z")
+                data = archive.read(path)
+                self.assertEqual(sha256(data).hexdigest(), hashes[path])
+                target = self.root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open("xb") as file:
+                    file.write(data)
+        launcher = (self.root / name / "agents/openai.yaml").read_text("utf-8")
+        self.assertIn("  allow_implicit_invocation: true", launcher.splitlines())
+        receipt = self.cli(name, "preflight.py", RELEASE)
+        self.assertEqual(receipt, dict(package=name, comparison="workflow-match",
+                                       local=record["version"], reference=record["version"],
+                                       checked=len(hashes) - 1, activation_proven=False))
+        return dict(approved=record["version"], loaded=receipt["local"])
+
+    def prepare(self, include_review=True):
+        self.assertEqual((MANAGER, BUILD, REVIEW),
+                         ("chat-to-project", "dot-workflow-builder", "dot-github-release"))
+        self.assertEqual(REVIEWER["version"], "1.1.0")
+        self.assertEqual(BUILDER["version"], RELEASE["version"])
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        packages = [RELEASE, BUILDER] + ([REVIEWER] if include_review else [])
+        versions = {row["name"]: self.package(row) for row in packages}
+        job = dict(job="workshop", project="studio", manager=MANAGER)
+        binding = dict(job, manager_version=versions[MANAGER]["loaded"], return_to=MANAGER)
+        self.build = dict(binding, call="first", child=BUILD, child_version=BUILDER["version"],
+                          intent="build-workflow", output="skill-draft", resume="inspect-draft")
+        self.review = dict(binding, call="second", child=REVIEW, child_version=REVIEWER["version"],
+                           intent="project-release", output="pull-request", resume="inspect-review")
+        routes = [dict(name=k["child"], intent=k["intent"], output=k["output"], aliases=[],
+                       role="specialist", scope="global", project=None, caller="user",
+                       return_to="user", invocation="automatic", implicit=True)
+                  for k in (self.build, self.review) if k["child"] in versions]
+        system = dict(coverage="checked", names=[r["name"] for r in routes], registry=routes)
+        self.packet = dict(job, system=system, versions=versions, direct=None, events=[])
+
+    def example(self, name, guide, index=0):
+        doc = (self.root / name / "references" / guide).read_text("utf-8")
+        return json.loads(doc.split("```json\n")[index + 1].split("\n```")[0])
+
+    def dispatch(self, event, expected):
+        self.packet["events"].append(event)
+        self.assertEqual(self.cli(BUILD, "dispatch.py", self.packet), expected)
+
+    def reserve(self, key):
+        self.dispatch(dict(op="call", key=key), dict(status="waiting", key=key))
+
+    def resume(self, key, outcome, result, evidence, gap=None):
+        fields = dict(key=key, result=result, evidence=evidence, gap=gap)
+        self.dispatch(dict(fields, op="return", status=outcome),
+                      dict(fields, status="resume", outcome=outcome))
+
+    def test_two_verified_returns_to_one_manager(self):
+        self.prepare()
+        for index, action in enumerate((self.build["output"], "local-python")):
+            advice = self.cli(MANAGER, "route.py", self.example(MANAGER, "Scope.md", index))
+            self.assertEqual(advice, dict(action=action, blockers=[], advisory_only=True))
+
+        self.reserve(self.build)
+        case = self.example(BUILD, "Build.md")
+        # Use the same verified inventory for both the reservation and the preview.
+        case["inventory"]["names"] = self.packet["system"]["names"]
+        case["routing"]["registry"] = self.packet["system"]["registry"]
+        draft = self.cli(BUILD, "build.py", case)
+        self.assertEqual((draft["status"], draft["matching_jobs"]), ("draft", 2))
+        self.assertIs(draft["approved"], False)
+        self.assertEqual(draft["route"], dict(scope="project", project=self.build["project"],
+                                              intent="prepare-sign", output="workshop-sign",
+                                              caller=MANAGER, return_to=MANAGER,
+                                              invocation="explicit", portable=False))
+        files = draft["files"]
+        self.assertEqual(len(files), 3)
+        self.assertIn("Unapproved preview", files["workshop-sign/SKILL.md"])
+        self.assertIn("allow_implicit_invocation: false", files["workshop-sign/agents/openai.yaml"])
+        self.assertIn("Weaving at noon in Oak Hall.", files["workshop-sign/references/checks.md"])
+        self.resume(self.build, "done", draft["route"]["output"], "preview-checked")
+
+        self.reserve(self.review)
+        review = self.cli(REVIEW, "check.py", self.example(REVIEW, "Checks.md"))
+        self.assertEqual(review, dict(readiness="public_review", holds=[],
+                                      next_action="Review the proposed PR."))
+        self.resume(self.review, "done", review["readiness"].replace("_", "-"), "receipt-checked")
+
+    def test_missing_specialist_cannot_be_reserved(self):
+        self.prepare(include_review=False)
+        self.dispatch(dict(op="call", key=self.review), dict(status="hold", reason="route-mismatch"))
+
+    def test_unknown_effect_blocks_unverified_return(self):
+        self.prepare()
+        self.reserve(self.build)
+        self.dispatch(dict(op="timeout", key=self.build), dict(status="reconcile", key=self.build))
+        self.dispatch(dict(op="return", key=self.build, status="done", result="workshop-sign",
+                           evidence="unverified", gap=None),
+                      dict(status="hold", reason="reconcile-first"))
+
+    def test_unknown_return_key_does_not_resume(self):
+        self.prepare()
+        self.reserve(self.review)
+        self.dispatch(dict(op="return", key=dict(self.review, call="unknown"), status="done",
+                           result="public-review", evidence="unverified", gap=None),
+                      dict(status="hold", reason="unmatched-call"))
+
+    def test_failed_check_resumes_with_gap_only(self):
+        self.prepare()
+        self.reserve(self.review)
+        case = dict(self.example(REVIEW, "Checks.md"), tests_passed=False)
+        review = self.cli(REVIEW, "check.py", case, code=1)
+        self.assertEqual((review["readiness"], review["holds"]), ("hold", ["tests_passed"]))
+        self.resume(self.review, "blocked", None, "review-held", gap="tests-failed")

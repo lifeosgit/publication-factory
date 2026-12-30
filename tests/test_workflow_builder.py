@@ -357,6 +357,23 @@ class WorkflowBuilder(unittest.TestCase):
         self.packet["routing"].update(caller="calendar", return_to="calendar")
         self.check_closed(self.packet, status="hold", reason="leaf-caller")
 
+    def test_coordinator_must_report_directly_to_user(self):
+        self.packet["routing"].update(caller="calendar", return_to="calendar")
+        self.register(self.peer())
+        rev = self.invoke(self.packet)["revision"]
+        ctx = self.call(caller="calendar", return_to="calendar")
+        self.assertEqual(self.invoke(self.packet, approval=rev, context=ctx)["status"], "match")
+        lead = self.peer(name="lead", aliases=[], intent="plan-show", output="program")
+        for caller in ("chat-to-project", "lead"):
+            with self.subTest(caller=caller):
+                self.register(lead, self.peer(caller=caller, return_to=caller))
+                expected = dict(status="hold", reason="invalid-manager")
+                system = dict(coverage="checked", names=self.packet["inventory"]["names"],
+                              registry=self.packet["routing"]["registry"])
+                self.assertEqual(self.invoke(system, system=True), expected)
+                self.check_closed(self.packet, **expected)
+                self.assertEqual(self.invoke(self.packet, approval=rev, context=ctx), expected)
+
     def test_system_conflicts(self):
         for peer, reason in (
                 (self.peer(aliases=["dot-github-release"]), "alias-collision"),

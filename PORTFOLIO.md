@@ -11,9 +11,11 @@ Choose a starting point and try a fictional case in a private chat. Each setup i
 | A project checkpoint or release on GitHub | [**Dot GitHub Release**](chat-to-project/GITHUB.md) · Optional. Check scope, visibility and the current revision before any authorized change. | [Try a read-only review](chat-to-project/TRY.md#check-a-github-request) |
 | A photo or notes about an object | [**Treasures**](README.md) · Research the item, prepare a story and adapt it into channel drafts with a publication plan. | [Investigate a brass-colored owl](examples/treasures/DEMO.md) |
 
-[Install Chat to Project and Dot Workflow Builder 2.7.0](START.md) · [Download the companion](dot-workflow-builder.zip) · [Download the main skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict) · [Check the evidence](chat-to-project/EVIDENCE.md)
+[Install Chat to Project and Dot Workflow Builder 2.7.1](START.md) · [Download the companion](dot-workflow-builder.zip) · [Download the main skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict) · [Check the evidence](chat-to-project/EVIDENCE.md)
 
 [Install Dot GitHub Release 1.1.0 separately](START.md#optional-github-add-on) · [Download the add-on](dot-github-release.zip) · [Check before work](chat-to-project/TRY.md#check-before-work)
+
+[Check a long request for omissions](chat-to-project/TRY.md#catch-a-missing-request) · [Test two worker calls](tests/test_project_integration.py)
 
 [Check who can call a new skill](chat-to-project/TRY.md#check-who-can-call-the-skill) · [Review a run privately or start a journal midway](chat-to-project/QUALITY.md)
 

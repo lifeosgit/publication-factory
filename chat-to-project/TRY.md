@@ -289,3 +289,11 @@ Expect 35 minutes ending at 6:35 pm and a project-only proposal. The caller rece
 | One installation has two scheduled checks. | Reconcile both before creating or updating a task. Do not run either as a test. |
 
 Reproduce the offline examples in [Intake](../skills/chat-to-project/references/Intake.md), [Dispatch](../skills/dot-workflow-builder/references/Dispatch.md) and [Maintenance](../skills/chat-to-project/references/Maintenance.md). The helpers check reviewed input only. Compare with actual sources and live controls separately.
+
+## Catch a missing request
+
+> Sort my notes using only these facts. Review update choices later. Garden, also called Plants, needs a sign for the free Saturday seed exchange in Cedar Room, no signup. The time was noon, corrected to 11, repeated 11. The published guide needs the same time. Badges is paused. Another idea for the guide is seed stories. Draft the sign and the editor request only. No writes.
+
+Expect a single corrected time on both drafts. Confirm AM or PM before use. No new project, no activation, no settings changes. Badges stays paused and the idea stays separate. Remove the venue and check that the assistant marks only the affected output incomplete. Give the opener alone to a fresh reader and check both outputs.
+
+For [the offline example](../skills/chat-to-project/references/Intake.md#check-a-rough-request-against-the-source), remove the last item from both plan tables but keep its independently reviewed range. Expect a unit mismatch. Restore it and remove just the book destination from the proposed plan. Expect a target mismatch. Restore that as well. Repeat unchanged and expect the same result with execution still unverified.

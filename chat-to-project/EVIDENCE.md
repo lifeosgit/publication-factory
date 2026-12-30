@@ -1,4 +1,17 @@
-# What we checked in 2.7.0
+# What we checked in 2.7.1
+
+[2.7.0](https://github.com/lifeosgit/publication-factory/pull/21) validated two prepared lists. Removing the final item from both lists or omitting one destination from an unapplied decision produced no warning. The [new check](../skills/chat-to-project/references/Intake.md#check-a-rough-request-against-the-source) compares a separately reviewed map against the original extent, revision and proposed routes. A mismatch holds that packet. Matching labels cannot prove that two readings captured the same meaning.
+
+| Maintainer check with fictional inputs | Outcome |
+| --- | --- |
+| [Intake](../tests/test_project_intake.py) | A missing tail, a dropped recipient or mismatched revision holds the checked plan. An idea for a released guide stays in the backlog. Paused and completed projects stay closed without blocking independent work. |
+| [Builder](../tests/test_workflow_builder.py) and [dispatch](../tests/test_dispatch.py) | The old registry accepted a nested coordinator that dispatch rejected. Both now reject it. A successful second worker no longer hides an earlier partial result. |
+| [Isolated package calls](../tests/test_project_integration.py) | A temporary manager ran the actual builder and review scripts from verified ZIP contents and checked both returns. Tests also covered a missing package, a timeout, an unrelated reply and a failed review. No account, live worker service or background delivery was tested. |
+| Standalone file and fresh handoff | The first reader kept the repeated correction to 11, flagged the missing time designation and returned a sign plus an unsent editor request. A separate reader reproduced both from the opener. Removing the location held only the affected work. A paused job, a proposed feature and a deferred settings check remained separate. |
+
+These are maintainer tests. A real host must supply the permitted source, invoke workers, store results and verify each write. No independent use is inferred.
+
+## Earlier checks in 2.7.0
 
 The old version could split work by output, but it lacked a per-decision record of every intended project and verified revision. Run [one thread, several projects](TRY.md#one-thread-several-projects).
 

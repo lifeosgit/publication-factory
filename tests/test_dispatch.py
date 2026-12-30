@@ -100,6 +100,9 @@ class Dispatch(unittest.TestCase):
         self.check("hold", "route-mismatch")
         self.key["return_to"] = "studio-lead"
         self.check("waiting")
+        parent.update(caller="chat-to-project", return_to="chat-to-project")
+        self.check("hold", "invalid-manager")
+        parent.update(caller="user", return_to="user")
         self.key["project"] = self.packet["project"] = "elsewhere"
         self.check("hold", "invalid-manager")
 
@@ -132,6 +135,43 @@ class Dispatch(unittest.TestCase):
         self.check("resume")
         self.events.append(dict(op="call", key=dict(self.key, call="ninth")))
         self.check("hold", "call-limit")
+
+    def test_independent_success_preserves_prior_gaps(self):
+        self.packet["system"]["names"].append("writer")
+        self.packet["system"]["registry"].append(
+            dict(self.route, name="writer", intent="write-notice", output="notice"))
+        self.packet["versions"]["writer"] = self.packet["versions"]["sign-maker"]
+        second = dict(self.key, call="second", child="writer", intent="write-notice",
+                      output="notice", resume="check-notice")
+        self.events.append(dict(self.reply, status="partial", gap="room"))
+        current = self.check("resume")
+        self.assertEqual(current["gap"], "room")
+        self.assertEqual(current.get("prior_gaps", []), [])
+        self.events.append(dict(op="call", key=second))
+        earlier = [dict(call="first", child="sign-maker", outcome="partial", gap="room")]
+        self.assertEqual(self.check("waiting").get("prior_gaps"), earlier)
+        self.events.append(dict(op="timeout", key=second))
+        self.assertEqual(self.check("reconcile").get("prior_gaps"), earlier)
+        self.events.append(dict(self.reply, op="reconcile", key=second,
+                                result="notice-draft", evidence="notice-checked"))
+        receipt = self.check("resume")
+        self.assertEqual((receipt["outcome"], receipt["gap"]), ("done", None))
+        self.assertEqual(receipt.get("prior_gaps"), earlier)
+        self.assertEqual(self.check("resume"), receipt)
+        self.events.append(self.events[-1])
+        self.check("hold", "duplicate-return")
+
+    def test_prior_gaps_keep_distinct_calls_in_order(self):
+        self.events.append(dict(self.reply, status="blocked", result=None, gap="missing"))
+        second = dict(self.key, call="second")
+        self.events.extend([dict(op="call", key=second), dict(op="timeout", key=second),
+                            dict(self.reply, op="reconcile", key=second, status="absent",
+                                 result=None, gap="unsent")])
+        third = dict(self.key, call="third")
+        self.events.extend([dict(op="call", key=third), dict(self.reply, key=third)])
+        self.assertEqual(self.check("resume").get("prior_gaps"), [
+            dict(call="first", child="sign-maker", outcome="blocked", gap="missing"),
+            dict(call="second", child="sign-maker", outcome="absent", gap="unsent")])
 
     def test_invalid_input(self):
         for raw in (b'{"job":null,"job":"fictional-marker"}', b"x" * 65537, b"\xff",

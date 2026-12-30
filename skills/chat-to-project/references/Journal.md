@@ -13,7 +13,7 @@ When storage is unavailable or unapproved, keep rows in the private response onl
 From the skill directory run `python3 -I scripts/journal.py record DIR` for each checkpoint. Replace DIR with the chosen directory. Pass one JSON object on standard input. Never enter transcripts, identifiers, paths, credentials, links, timestamps or notes in a row. These examples are fictional.
 
 ```json
-{"seq":1,"version":"2.7.0","start":"live","stage":"intake","status":"ok","evidence":"observed","code":"setup"}
+{"seq":1,"version":"2.7.1","start":"live","stage":"intake","status":"ok","evidence":"observed","code":"setup"}
 ```
 
 ```json
@@ -24,7 +24,7 @@ From the skill directory run `python3 -I scripts/journal.py record DIR` for each
 {"seq":3,"stage":"result","status":"partial","evidence":"observed","code":"independent","requested":2,"ready":1}
 ```
 
-- Only row one has `version` and `start`. Use the observed version, one of `2.3.0`, `2.4.0`, `2.4.1`, `2.5.0`, `2.6.0`, `2.7.0` or `unknown`. Use `live` only from intake on 2.4.0, 2.4.1, 2.5.0, 2.6.0 or 2.7.0. Use `late` for 2.3.0, unknown versions or an already started run. Never invent earlier events.
+- Only row one has `version` and `start`. Use the observed version, one of `2.3.0`, `2.4.0`, `2.4.1`, `2.5.0`, `2.6.0`, `2.7.0`, `2.7.1` or `unknown`. Use `live` only from intake on 2.4.0, 2.4.1, 2.5.0, 2.6.0, 2.7.0 or 2.7.1. Use `late` for 2.3.0, unknown versions or an already started run. Never invent earlier events.
 - Use consecutive integer `seq` values from 1 to 512. For multiple work items use an optional run-local `unit` from 1 to 99. Use the same number for the attempt and its outcome. Never use source IDs. Optional `requested` and `ready` are paired output counts from 0 to 100. Ready cannot exceed requested. Extra fields, duplicate keys and free text are rejected.
 - Use `status` of `attempt`, `ok`, `partial`, `hold`, `failed`, `recovered` or `skip`. Before a consequential step record an attempt. Close it only with the same stage, unit and code and a confirmed ok, failed or recovered outcome. Observations and readbacks go together. Simulated, reported and unknown events each stay separate. A timeout, hold or partial result leaves the attempt open. After checking the actual destination, record the resolved outcome against the original operation before retrying. Use requested and ready for total run coverage. Use recovered only after a new check. Evidence is `observed`, `readback`, `reported`, `simulated` or `unknown`. A rehearsal stays simulated. A journal readback verifies only the checkpoint.
 - Select one code per row. Every stage also accepts `gap`, `timeout`, `interrupted`, `unavailable` or `unknown`. Omit irrelevant stages. Record separate rows for separate findings.
