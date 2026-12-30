@@ -1,19 +1,21 @@
 # Grant Radar — private decision workflow
 
-**0.1.0-beta.1 · experimental · MIT**
+**0.1.0-beta.2 · experimental · MIT**
 
-Turn a funding call and a small project portfolio into a private, evidence-based decision. Compare work against what the sponsor actually seeks; keep one authoritative intake instead of repeating applications across projects. Run with ChatGPT, dot or Codex using tools available in the user's subscription. No extra server or paid API is required for the offline beta.
+Turn a funding call and a small project portfolio into a private, evidence-based decision. Compare work against what the sponsor actually seeks; keep one authoritative intake instead of repeating applications across projects. Candidate manual workflow for ChatGPT, dot or Codex; host compatibility is not yet certified. No extra server or paid API is required for the offline beta.
 
 Grant Radar is an independent Dot Ecosystem beta, not affiliated with a funding provider. It does **not** promise eligibility or funding.
 
 ## Try it before installation
+
+Experimental preview: independent review found defects in beta.1 and beta.2 addresses them. See BETA.md for outstanding host trials.
 
 1. Open the [fictional beta exercise](TRY.md) and use the supplied facts only.
 2. Read the [skill](../skills/dot-grant-radar/SKILL.md) and [workflow](../skills/dot-grant-radar/references/WORKFLOW.md).
 3. Ask: "Use Grant Radar on the fictional exercise. Compare the options, handle the correction, and return a private decision. No actions or saves."
 4. If your environment permits Python, follow the commands in TRY. Otherwise use the manual checks and report the limitation.
 
-For an existing project, use [Chat to Project](../chat-to-project/README.md) (2.5.0 baseline) to resolve project identity, current records, aliases and coverage. Use its Project Repair process for stale derived views and duplicate registers. Do not duplicate the private workspace or replace its active workflow.
+For an existing project, use [Chat to Project](../chat-to-project/README.md) (2.6.0 baseline) to resolve project identity, current records, aliases and coverage. Use its Project Repair process for stale derived views and duplicate registers. Do not duplicate the private workspace or replace its active workflow.
 
 ## Project binding
 
