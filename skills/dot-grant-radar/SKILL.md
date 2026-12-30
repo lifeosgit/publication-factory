@@ -3,11 +3,11 @@ name: dot-grant-radar
 description: "Private, project-bound grant and partnership brief for an explicitly authorized Grant Radar beta project. Recover existing records, compare sponsor fit and propose a deduplicated review-only checkpoint. Never submit, schedule, activate credits or change records."
 ---
 
-# Grant Radar · 0.1.0-beta.1
+# Grant Radar · 0.1.0-beta.2
 
 This is a **draft-only beta**. It is not a funding service, an application bot or a grant eligibility guarantee. Use it in the owner's private project only after the owner agrees to the binding, caller, scope and recipient. If the host cannot restrict selection, use this file as project instructions instead of installing it account-wide. No automatic selection.
 
-1. Verify the actual caller, project binding, permission and current authoritative ledger. For setup, recovery or repair, call the existing Chat to Project 2.5.0 or later with the user's permitted sources. Do not take over an active run. If the project or owner is ambiguous, hold affected work.
+1. Verify the actual caller, project binding, permission and current authoritative ledger. If the immediate caller is Chat to Project, consume its existing binding and return once; never recursively invoke it. For direct setup, recovery or repair, recommend a handoff to Chat to Project 2.6.0 or later rather than invoking it recursively. Do not take over an active run. If the project or owner is ambiguous, hold affected work.
 2. Read [the operating guide](references/WORKFLOW.md). Use only sources relevant to the approved project. Reconcile existing receipts and unknown effects before researching another intake. Distinguish sponsor claims, applicant evidence, plans and unknowns.
 3. Verify sponsor criteria and current intake using authorized official sources. Freeze the sponsor profile before comparing different projects. Compare at least two evidenced alternatives plus skip. Distinguish grants, credits, prizes, sponsorship, partnership, repayable funding and investment.
 4. If offline execution is available, use the reviewed `scripts/radar.py` with a private structured fixture; it reads input and prints a proposal only. Never pass raw correspondence, credentials or private identifiers to public tests. Run the fictional checks before trusting the helper. Without Python use the same gates manually and label the check manual.
