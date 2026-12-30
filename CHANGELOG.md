@@ -1,5 +1,10 @@
 # Change history
 
+## 2.2.1 · Chat to Project
+
+- A completed draft sometimes ended without the optional feedback question. Added an explicit final response check and an offline decision for when to ask or skip. A declined invitation, repeated correction or missing input should never trigger a follow-up request.
+- Kept the question outside the deliverable and separate from approval to post. [Reproduce the case](chat-to-project/TRY.md#give-feedback-without-sending-a-real-review).
+
 ## 2.2.0 · Chat to Project
 
 - [Install from one link](START.md). A host with installation support can verify an existing copy or add the reviewed package. The same guide provides a single-file route. A [release record](chat-to-project/release.json) identifies the exact folder, version and checksums.
