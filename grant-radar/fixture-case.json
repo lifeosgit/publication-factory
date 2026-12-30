@@ -1,0 +1,115 @@
+{
+  "mode": "draft",
+  "project": "example",
+  "owner": "example group",
+  "profile": {
+    "intake": {
+      "sponsor": "Example Foundation",
+      "program": "Garden Learning",
+      "cycle": "2030",
+      "applicant": "Example Group"
+    },
+    "goal": [
+      "education"
+    ],
+    "deliverable": [
+      "guide"
+    ],
+    "audience": [
+      "beginner"
+    ],
+    "method": [
+      "practice"
+    ],
+    "evidence": "Fictional call v1"
+  },
+  "profile_digest": "ce7dae24de7d8ae38d962fd066ec4a9a2b08bea8c8ecbd684280bc1dff4074d2",
+  "options": [
+    {
+      "id": "guide",
+      "work": "garden guide",
+      "goal": [
+        "education"
+      ],
+      "deliverable": [
+        "guide"
+      ],
+      "audience": [
+        "beginner"
+      ],
+      "method": [
+        "practice"
+      ],
+      "evidence": "Fictional guide"
+    },
+    {
+      "id": "sale",
+      "work": "plant sale",
+      "goal": [
+        "sales"
+      ],
+      "deliverable": [
+        "poster"
+      ],
+      "audience": [
+        "buyer"
+      ],
+      "method": [
+        "offers"
+      ],
+      "evidence": "Fictional sale"
+    }
+  ],
+  "aliases": [],
+  "ledger": [],
+  "coverage": "checked",
+  "ledger_revision": "r1",
+  "conflicting_records": false,
+  "active_run": false,
+  "gates": {
+    "official_source": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "intake_open": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "deadline_known": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "eligible": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "terms_reviewed": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "no_new_cost": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "no_binding_terms": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "privacy_cleared": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "facts_evidenced": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "authorship_allowed": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    },
+    "no_overlap": {
+      "pass": true,
+      "evidence": "Fictional check only"
+    }
+  }
+}
