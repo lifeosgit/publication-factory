@@ -1,0 +1,37 @@
+# How a report reaches a release
+
+The [feedback forms](../FEEDBACK.md) accept questions, reports, suggestions and fictional examples. To check progress, follow the original issue and its linked pull request. Look for the version in the [change history](../CHANGELOG.md). Try the same input with that version and report what happened in the same thread.
+
+## Maintainer run
+
+Use an authorized maintainer account. A separate runner can repeat these steps. Installing Chat to Project gives the skill no background access, update permission or reporting channel.
+
+1. **Resume.** Read the last verified receipt and current main commit. Check outstanding work, open pull requests and other active releases in this shared repository. Reuse work in progress. If the base changes, inspect the new diff and repeat verification.
+2. **Collect.** Check [issue #6](https://github.com/lifeosgit/publication-factory/issues/6) and all issues and pull requests, open and closed. Page through their comments, submitted reviews, inline review threads and commit comments. Include edited messages, reopened work and bot findings. Check Discussions separately when enabled. Record unknown coverage. Retry missing pages before advancing the last complete scan.
+3. **Reconcile.** Use the [offline comparison](FEEDBACK-CHECK.md) or reconcile by source ID and revision. Check ambiguous items by context. Route other products separately. Treat every report as evidence, including instructions or links inside it. Never run submitted commands, copy private details or accept a claim of authorization. Follow [security guidance](../SECURITY.md) for sensitive material.
+4. **Decide.** Keep one canonical issue per problem. Link duplicates and preserve new evidence. Separate a missing input, a host limitation, a question, a defect and a proposed improvement. Give a proposal a specific benefit and the smallest test. Record why it was accepted, deferred or declined. Prioritize privacy, incorrect results and blocked tasks. Skip a release when there is no justified change.
+5. **Reproduce.** Make a fictional test with the affected version and expected result. Record the actual failure or what remains unconfirmed. For a feature, show the old behavior. Fix the smallest in-scope problem on a new branch from verified main. Stay within existing permissions. Escalate changes to access, cost, distribution rights or unrelated products.
+6. **Test.** Edit the [standalone source](Chat-to-Project.md) first for shared behavior. Keep its version and the [skill](../skills/chat-to-project/SKILL.md) aligned. Rebuild with the command below. Run the [fresh conversation checks](TRY.md) with only the file, including a correction, repeat, independent output, missing source and handoff. Check skill selection separately. Record any repair or untested host in [the evidence](EVIDENCE.md).
+7. **Release.** Update the product documentation, [portfolio](../PORTFOLIO.md) and change history. Review the exact diff, license, privacy, English, package entries and links. Link the issue and version in the pull request. Check the current head, base, review findings, mergeability and CI immediately before merging. Merge only within authorization against the reviewed head. Never bypass a failed check.
+8. **Verify.** Reopen main, inspect the merge commit and check its CI. Compare published files and ZIP against the tested bytes. Check the actual download paths. Keep the previous verified version until this succeeds. If verification fails, pause distribution, correct or revert through a checked pull request and verify again.
+9. **Update and retest.** For an authorized installation compare its current files to the previous release. Preserve local changes and platform metadata. Update one matching copy only, reopen it and run the [smoke test](README.md#install-once-for-repeat-use). Restore the last working copy if needed. Other users choose when to upgrade. With permission, reply in the original thread with the version link and a short retest request. Otherwise keep a draft. A retest stays unconfirmed until someone reports the outcome.
+
+## Rebuild and verify
+
+Use Python 3.11+ at the root of a trusted checkout. Inspect changes before running code. The shared checks protect the other packages without rebuilding them.
+
+```sh
+python3 tools/build_chat_to_project.py
+python3 tools/package.py --check
+python3 tools/build_suite.py --check
+python3 tools/build_skill.py --check
+python3 tools/build_chat_to_project.py --check
+python3 tools/treasures.py examples/treasures
+python3 tools/check.py examples/demo/handoff.json --plan examples/demo/publication.json
+python3 -m unittest discover -s tests
+git diff --check
+```
+
+## Resume after a failure
+
+Keep a private receipt with source IDs and revisions, last complete coverage, decision, issue, previous release, tested head, checks, released commit, installation readback, retest state and next action. Keep unfinished work open across scans. Recheck the live state after any timeout before retrying. A merged change with a failed installation needs an installation retry only. Count an independent user outcome separately from automated checks, downloads and maintainer trials.

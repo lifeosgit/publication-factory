@@ -1,5 +1,11 @@
 # Change history
 
+## 2.1.0 · Chat to Project
+
+- Expanded the requests that can select the skill. A thread review, a comparison with an existing brief and a full project setup now have different outputs. Selection depends on the host.
+- Fixed a lost dependency in the offline planner. With a previous snapshot, removing a required input now holds that output for review and keeps the old baseline. Other work stays available.
+- Added [before and after examples](chat-to-project/README.md), [reproducible checks](chat-to-project/EVIDENCE.md) and a [maintainer workflow](chat-to-project/MAINTENANCE.md) for new and edited feedback. The standalone file still works without Python.
+
 ## 2.0.0 · Chat to Project
 
 - Added an installable skill for dot, ChatGPT and Codex, with a portable one-file edition and a fresh-chat exercise.

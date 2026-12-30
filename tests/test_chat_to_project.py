@@ -51,3 +51,26 @@ class ChatToProject(unittest.TestCase):
                     target = (path.parent / parsed.path).resolve()
                     self.assertTrue(target.is_relative_to(ROOT))
                     self.assertTrue(target.is_file(), (path, link))
+
+    def test_selection_and_scope_in_the_uploaded_skill(self):
+        from zipfile import ZipFile
+        with ZipFile(ROOT / "chat-to-project.zip") as archive:
+            entry = archive.read("chat-to-project/SKILL.md").decode()
+            policy = archive.read("chat-to-project/agents/openai.yaml").decode()
+        description = entry.split("description: ", 1)[1].splitlines()[0]
+        self.assertLessEqual(len(description), 1024)
+        for cue in ("chat or thread", "existing project", "CTP", "quoted requests",
+                    "translations", "Git branches", "standalone specialist tasks"):
+            self.assertIn(cue, description)
+        self.assertRegex(policy, r"(?m)^policy:\n  allow_implicit_invocation: true$")
+
+    def test_entry_point_version_and_examples(self):
+        version = FILE.read_text().splitlines()[0].split()[-1]
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        for path in (KIT / "README.md", KIT / "EVIDENCE.md",
+                     ROOT / "PORTFOLIO.md", ROOT / "CHANGELOG.md"):
+            self.assertIn(version, path.read_text(), path)
+        root = ROOT / "README.md"
+        for target in ("README.md", "TRY.md", "EVIDENCE.md", FILE.name):
+            self.assertIn("chat-to-project/" + target, links(root))
+        self.assertIn("MAINTENANCE.md", links(KIT / "README.md"))

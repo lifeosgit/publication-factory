@@ -1,4 +1,24 @@
-# Treasures · From a photo to a publication plan
+# Chat to Project & Treasures
+
+[Turn a conversation into a project](chat-to-project/README.md) · [Work from a photo with Treasures](#treasures--from-a-photo-to-a-publication-plan) · [All setups](PORTFOLIO.md)
+
+## Chat to Project
+
+Turn a long chat into a first draft, a short brief and instructions someone else can use. Or ask for just the decisions that changed.
+
+**Before.** You agreed on a free Saturday book swap at 10 am at Oak Hall with no sign-up. Later you changed the time to 11 and moved to Pine Hall. A volunteer suggested registration. Which details belong on the sign?
+
+**After.** Ask **“What should we add to the project from this conversation?”** If the brief already has the correct time, you get one venue change. The registration idea stays out. Ask for the sign and the result is ready to use.
+
+> **FREE BOOK SWAP**\
+> Saturday at 11 am · Pine Hall\
+> Families welcome · No sign-up needed
+
+Repeating the correction leaves one current sign. If two organizers confirm different prices, work on the room layout can continue while the price waits for a decision.
+
+[**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md)
+
+## Treasures · From a photo to a publication plan
 
 [**All setups**](PORTFOLIO.md) · [Chat to Project](chat-to-project/README.md) · [Feedback and examples](FEEDBACK.md)
 
