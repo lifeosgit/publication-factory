@@ -19,6 +19,8 @@ Keep the issue link. When a fix lands, try the same case on the linked version. 
 
 ## Chat to Project
 
+Use the [private review guide](chat-to-project/QUALITY.md) to find the first unexpected step. Keep all checkpoints and summaries private. On request, the journal helper can prepare a separate unsent draft with broad categories and evidence types. Review it for privacy, add one fictional reproduction and state whether the outcome was observed or simulated. Use the approval procedure below before sharing.
+
 For Dot Workflow Builder, include the companion version and say whether the issue involved recognizing a repeat, drafting, testing or installation. A fictional example with two short tasks is enough. Never attach a real skill draft or conversation. The parent handles the invitation once.
 
 You may get a short question after a useful result. You can ignore it, decline, ask for a fix or suggest a change. If you want to share, your assistant prepares a public draft. A simple “yes, it worked” never publishes a review.

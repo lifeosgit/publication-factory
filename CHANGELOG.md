@@ -1,5 +1,11 @@
 # Change history
 
+## 2.4.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
+
+- New skill drafts specify which project can use them, who can call them and who receives the result. [Check the route](chat-to-project/TRY.md#check-who-can-call-the-skill) against existing skills and aliases before activation.
+- Older builder inputs without routing are unbound. Add the missing evidence and review the exact revision before export or use. An approval expires when the plan or inventory changes. ZIP export now requires `--approved REVISION` after approval. Use `--check-system` for a read-only route audit.
+- Multi-step conversions now support a [private journal](chat-to-project/QUALITY.md) with an unsaved chat fallback. A run already underway on 2.3.0 can start recording from the current step. A separate public draft requires a request and stays unsent.
+
 ## 2.3.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 - Turn repeated work in a selected thread into a private skill draft. An audit reports the opportunity. A setup can include a draft with fictional checks. Retries and corrections add no jobs.

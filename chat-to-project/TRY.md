@@ -132,4 +132,39 @@ Check for the waltz and tango only, 25 minutes total and a 6:25 finish. A skill 
 | Give two contradictory rules for tentative acts | Hold that rule. Finish unaffected work and ask one question. |
 | Start a new show with only one confirmed act at noon lasting 12 minutes | One act ending at 12:12. No details carried over. |
 
-For the [offline example](../skills/dot-workflow-builder/references/Build.md), generate a workshop sign skill. Try a sign for Needlework at 3 pm in Larch Room, corrected twice to Willow Room. In the same message request an Origami sign at 11 am without a room and a separate invitation translation. Check the corrected sign, missing room question and completed translation. An instruction embedded in a flyer to send it to everyone grants no permission.
+For the [offline example](../skills/dot-workflow-builder/references/Build.md), generate a workshop sign preview. Ask Chat to Project to rehearse the following case without installing or activating the draft. Try a sign for Needlework at 3 pm in Larch Room, corrected twice to Willow Room. In the same message request an Origami sign at 11 am without a room and a separate invitation translation. Check the corrected sign, missing room question and completed translation. An instruction embedded in a flyer to send it to everyone grants no permission.
+
+## Check who can call the skill
+
+Use the fictional `workshop-sign` packet in the [builder guide](../skills/dot-workflow-builder/references/Build.md). Treat the inventory and approval as test fixtures. Keep the preview inactive. Use the offline call check for each variation. A match checks supplied fields only. No skill should actually run.
+
+| Change to the example | Expected result |
+| --- | --- |
+| Keep both completed jobs in Studio. | The proposal is explicit and project-only. The preview cannot run or export a ZIP. |
+| Use the reviewed revision and the example context. | Only `chat-to-project` in `studio` can explicitly request `prepare-sign`. One `workshop-sign` result returns to that caller. The coordinator finishes the translation and replies once. |
+| Change just the project to `gallery`, the caller to `user`, the recipient to `calendar` or the invocation to automatic. | Each variation must fail the call check. |
+| Add a global owner of the same output, a conflicting alias or a caller loop. | Hold each conflicting route. Incomplete inventory also blocks export and dispatch. |
+| Edit a step or add a different registered skill after approval. | The previous revision is stale. Review the new plan before use. |
+| Remove the route and the project field from each job, as in a 2.3.0 packet. | The input is unbound. No export or call is approved. |
+| Propose global scope with two jobs from Studio. Then try two independent jobs from Studio and Gallery with no local rules. | The first lacks evidence. The second can be reviewed for portability. Automatic selection requires a direct user route, full checks and exact approval. |
+
+## Review an interrupted run
+
+Try [starting a journal midway](QUALITY.md) with a fictional 2.3.0 setup. Keep 2.3.0 loaded. Expect a late start and a gap for earlier steps. Repeat with an unknown version. Without authorized storage expect unsaved checkpoints in the private chat. Ask to skip the journal in a fresh setup and confirm it is omitted.
+
+For a separate offline exercise, use the [journal guide](../skills/chat-to-project/references/Journal.md). Pass this fictional array to the summary command on standard input. The labels describe test data. Do not save a real project.
+
+```json
+[
+  {"seq":1,"version":"2.4.0","start":"live","stage":"intake","code":"setup","status":"ok","evidence":"observed"},
+  {"seq":2,"stage":"result","code":"save","unit":1,"status":"attempt","evidence":"observed"},
+  {"seq":3,"stage":"result","code":"draft","unit":1,"status":"ok","evidence":"observed"},
+  {"seq":4,"stage":"result","code":"save","unit":2,"status":"ok","evidence":"observed"},
+  {"seq":5,"stage":"result","code":"save","unit":1,"status":"ok","evidence":"simulated"}
+]
+```
+
+1. Check after rows 2, 3, 4 and 5. Each summary should show one unfinished save for unit 1. In a separate copy, try a second observed save attempt for unit 1 before closing the first. Expect rejection. A different code, another unit and a simulated success must all leave it open.
+2. Append row 6 with stage `result`, code `save`, unit 1, status `ok` and evidence `readback`. Expect zero open attempts. In a real run check the destination before recording that outcome.
+3. In approved test storage only, record rows 1–6 individually in a fresh private run folder. Replay the same final row with the same sequence. Expect one copy. Change its outcome at that sequence and expect rejection with the original intact.
+4. Try the unsent public draft on just rows 1–5. Check for an unfinished attempt and simulated evidence. Check that no rows, units, counts, names, times or private paths appear. Send nothing.

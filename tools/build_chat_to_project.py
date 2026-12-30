@@ -13,7 +13,8 @@ COPY = SKILL / "references/Chat-to-Project.md"
 ARCHIVE = ROOT / "chat-to-project.zip"
 RECORD = FILE.parent / "release.json"
 SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
-           "references/Retest.md", "references/Routes.md", "scripts/plan.py", "scripts/feedback.py")
+           "references/Retest.md", "references/Routes.md", "references/Journal.md", "scripts/journal.py",
+           "scripts/plan.py", "scripts/feedback.py")
 
 
 BUILDER = ROOT / "skills/dot-workflow-builder"
@@ -50,6 +51,7 @@ def release_record(sources):
         "install": "START.md", "skill": "skills/chat-to-project",
         "single_file": "chat-to-project/Chat-to-Project.md",
         "checks": "chat-to-project/TRY.md", "evidence": "chat-to-project/EVIDENCE.md",
+        "journal": "skills/chat-to-project/references/Journal.md",
         "feedback": "FEEDBACK.md", "archive": ARCHIVE.name,
         "companion": {
             "name": BUILDER.name, "version": version[1], "skill": "skills/" + BUILDER.name,

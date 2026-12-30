@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "chat-to-project.zip"
 ENTRIES = ("SKILL.md", "agents/openai.yaml", "references/Chat-to-Project.md",
            "references/Decisions.md", "references/Retest.md", "references/Routes.md",
+           "references/Journal.md", "scripts/journal.py",
            "scripts/plan.py", "scripts/feedback.py")
 
 
