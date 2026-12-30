@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Offline tests
         working-directory: skills/dot-grant-radar/scripts
         run: python3 -B -m unittest -v test_radar.py
@@ -36,3 +38,9 @@ jobs:
           assert r['state']=='DRAFT' and r['selected']=='guide'
           assert not r['write'] and not r['submit'] and r['effects']==0
           PY
+      - name: Upload fictional beta bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: dot-grant-radar-beta
+          path: grant-radar/dot-grant-radar-beta.zip
+          if-no-files-found: error
