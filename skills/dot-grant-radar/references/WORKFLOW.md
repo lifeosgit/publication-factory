@@ -1,6 +1,6 @@
 # Private grant discovery and application preparation
 
-Version 0.1.0-beta.1. No live actions in beta.
+Version 0.1.0-beta.2. No live actions in beta.
 
 ## Project binding and ownership
 
@@ -22,3 +22,5 @@ One editable intake record per normalized sponsor, program family, intake cycle 
 Inputs are structured user-approved facts, private ledger snapshot and verified source metadata. The offline helper validates structure, freezes profile with SHA-256, returns comparisons and a draft/hold/skip proposal. It does not verify external facts, detect all semantic duplicates, prove independent review, or grant consent. Its output is not an application. In the real world recheck the original sources and current revision. Never claim a tool invocation that did not happen.
 
 Acceptance: a correction is reflected once, an exact repeat creates no new intake, an unknown prior effect holds, competing authoritative copies hold, weak match skips, unrelated intake is unaffected, and all outputs remain private with no external effects.
+
+All profile tags within an axis are required for that axis to score. Preserve exact project/owner IDs. Gate attestations must bind to the selected option and complete input snapshot (excluding gates); any revision, option, aliases or profile change requires fresh evidence, not merely a recalculated hash. Hashes establish consistency, not authenticity. The host must check actual authority independently. Never route back to Chat to Project from a delegated call.
