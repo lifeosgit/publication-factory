@@ -1,0 +1,38 @@
+name: Grant Radar beta
+on:
+  pull_request:
+    paths:
+      - 'grant-radar/**'
+      - 'skills/dot-grant-radar/**'
+      - '.github/workflows/grant-radar-beta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline tests
+        working-directory: skills/dot-grant-radar/scripts
+        run: python3 -B -m unittest -v test_radar.py
+      - name: Build and verify package
+        run: |
+          python3 -B grant-radar/build.py
+          python3 -B - <<'PY'
+          import json, hashlib, pathlib
+          r=json.loads(pathlib.Path('grant-radar/release.json').read_text())
+          for p, h in r['files_sha256'].items():
+              assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h, p
+          assert hashlib.sha256(pathlib.Path('grant-radar/dot-grant-radar-beta.zip').read_bytes()).hexdigest()==r['local_zip_sha256']
+          PY
+      - name: Fictional CLI example
+        run: |
+          python3 -B skills/dot-grant-radar/scripts/radar.py propose < grant-radar/fixture-case.json > /tmp/grant-radar-result.json
+          python3 -B - <<'PY'
+          import json
+          r=json.load(open('/tmp/grant-radar-result.json'))
+          assert r['state']=='DRAFT' and r['selected']=='guide'
+          assert not r['write'] and not r['submit'] and r['effects']==0
+          PY
