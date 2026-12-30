@@ -58,7 +58,8 @@ def replay(packet):
     for event in events:
         op, key = event["op"], event["key"]
         require(op in ("call", "timeout", "return", "reconcile"))
-        keys(key, BINDING)
+        delegated = "delegation" in key
+        keys(key, BINDING + (" delegation" if delegated else ""))
         call = label(key["call"])
         check(all(key[k] == v for k, v in root.items()), "foreign-job")
         if op == "call":
@@ -71,13 +72,21 @@ def replay(packet):
             label(key["resume"])
             check(not direct or direct["named"] == child, "direct-denied")
             route = routes.get(child)
-            context = dict(project=project, intent=key["intent"], caller=owner,
+            caller = label(key["return_to"]) if delegated else owner
+            context = dict(project=project, intent=key["intent"], caller=caller,
                            return_to=key["return_to"], invocation="explicit")
+            if delegated:
+                check(not direct, "direct-denied")
+                context.update(work_id=call, delegation=key["delegation"])
             # Only reviewed user-facing packages also accept explicit assignments.
             if route and child in build["COMPANIONS"]:
-                route = dict(route, caller=owner, return_to=owner, invocation="explicit")
-            check(route and route["role"] == "specialist" and key["output"] == route["output"]
-                  and build["can_dispatch"](route, context), "route-mismatch")
+                route = dict(route, caller=caller, return_to=caller, invocation="explicit")
+            check(route and key["output"] == route["output"]
+                  and build["can_dispatch"](route, context, child, routes), "route-mismatch")
+            if delegated:
+                check(key["delegation"]["root_work_id"] == root["job"], "foreign-job")
+                for parent in key["delegation"]["lineage"][1:]:
+                    version(versions, parent)
             check(key["child_version"] == version(versions, child), "stale-version")
             if not direct and child in build["COMPANIONS"]:
                 # Earlier packages treated Chat to Project as the manager.

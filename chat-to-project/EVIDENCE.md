@@ -2,6 +2,14 @@
 
 ## Candidate 2.8.0
 
+### Service delegation
+
+The initial preview rejected an intermediate service as a caller. [The revised checks](../tests/test_delegated_workers.py) trace a worker through two services to the same Controller and return a draft to the immediate parent. [The package test](../tests/test_project_integration.py) sends a service request from the local Controller preview to the extracted Chat to Project bridge, verifies the result and rejects a swapped recipient.
+
+[The local batch](../controller/example.py) runs eight fictional draft calls, including a brief before a layout and two peer references for the Facebook editor. The [wake-up tests](../tests/test_beacon.py) cover an empty cursor, 1,200 nested jobs, version and parent failures, disputed claims, an interrupted batch and accepted replay. After review, missing ancestors block descendants, a missing dependency leaves independent branches eligible and oversized joins require smaller groups. No platform call, installed background process or measured production savings.
+
+An isolated AI reader with only Dot Start created a sale sign and a Facebook draft, separated a shop item and kept the corrected 16 cm measurement once. The destination was ambiguous. The reader assumed the Facebook draft belonged to the sale. The entry now asks readers to disclose such assumptions. [Offline unpacking checks](../tests/test_dot_unpack.py) cover a first use, exact reuse and conflicting files. No persistent activation was tested.
+
 | Check | Observation |
 | --- | --- |
 | [Controller boundary](../tests/test_project_bridge.py) | The offline check reuses accepted work across manual requests, hooks, events and schedules. It holds conflicting revisions, stale versions, wrong recipients, active work and unknown effects. Replay and recovery use fictional host observations. |

@@ -3,7 +3,9 @@ import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
+from pathlib import Path
 import re
+import runpy
 import sys
 from zipfile import ZipFile, ZipInfo
 
@@ -83,7 +85,7 @@ def routing(data):
     return check_system(data["inventory"], r["registry"], name, r)
 
 
-# Reserved roots are not inventory rows. The Controller alone may assign work.
+# Reserved roots are not inventory rows. Only a service can own a subchain.
 CONTROLLER = "dot-project-controller"
 ROOTS = {"user", CONTROLLER}
 COMPANIONS = {"chat-to-project": ("analyze-thread", "project-proposal"),
@@ -94,7 +96,8 @@ RESERVED = ROOTS | {"skill-creator", "skill-installer"}
 
 def reserved_alias(name):
     return name.replace("-", "") in {"ctp", "chat2project", "chattoproject",
-                                      "dotprojectcontroller", "controller"}
+                                      "dotprojectcontroller", "controller", "user",
+                                      "dotworkflowbuilder", "dotgithubrelease"}
 
 
 def check_system(inventory, registry, name=None, candidate=None):
@@ -108,7 +111,7 @@ def check_system(inventory, registry, name=None, candidate=None):
     identifiers = RESERVED | {name}
     for item in registry:
         keys(item, "name aliases scope project intent output caller return_to role invocation implicit")
-        require(item["role"] in ("specialist", "coordinator"))
+        require(item["role"] in ("specialist", "service", "coordinator"))
         require(item["invocation"] in ("explicit", "automatic"))
         require(type(item["implicit"]) is bool)
         if item["implicit"] != (item["invocation"] == "automatic"):
@@ -119,7 +122,7 @@ def check_system(inventory, registry, name=None, candidate=None):
         names = labels([label(item["name"]), *labels(item["aliases"])])
         if identifiers.intersection(names) or set(COMPANIONS).intersection(item["aliases"]):
             return None, "alias-collision"
-        if ((item["name"] != "chat-to-project" and reserved_alias(item["name"]))
+        if ((item["name"] not in COMPANIONS and reserved_alias(item["name"]))
                 or any(reserved_alias(alias) for alias in item["aliases"])):
             return None, "alias-collision"
         if item["name"] in COMPANIONS and not (
@@ -130,6 +133,10 @@ def check_system(inventory, registry, name=None, candidate=None):
             return None, "companion-boundary"
         if item["role"] == "coordinator":
             return None, "invalid-manager"
+        if item["role"] == "service" and (
+                item["caller"] == "user" or item["invocation"] != "explicit" or
+                any(n.replace("-", "") in {"grantradar", "dotgrantradar"} for n in names)):
+            return None, "service-boundary"
         identifiers.update(names)
     routes = {row["name"]: row for row in registry}
     if set(listed) != set(routes):
@@ -162,8 +169,9 @@ def check_system(inventory, registry, name=None, candidate=None):
                 return None, "caller-boundary"
             path.add(caller)
             node = parent
-    # Preserve detailed errors for old graphs, but never approve leaf-to-leaf calls.
-    if any(row["caller"] not in ROOTS for row in routes.values()):
+    # Inspect all paths before classifying a caller, so a cycle stays visible.
+    if any(row["caller"] not in ROOTS and routes[row["caller"]].get("role") != "service"
+           for row in routes.values()):
         return None, "leaf-caller"
     if candidate is None:
         return None, None if inventory["coverage"] == "checked" else "partial-inventory"
@@ -176,11 +184,38 @@ def revision(data, files):
     return sha256(snapshot.encode()).hexdigest()
 
 
-def can_dispatch(route, context):
-    keys(context, "project intent caller return_to invocation")
+def valid_delegation(delegation, caller, executor, work_id, project, routes):
+    """Verify the host projection against the reviewed inventory. No dispatch."""
+    try:
+        helper = Path(__file__).resolve().with_name("delegation.py")
+        if not runpy.run_path(str(helper))["authorized"](delegation, caller, executor, work_id):
+            return False
+        if delegation["project_id"] != project:
+            return False
+        parent = CONTROLLER
+        for service in delegation["lineage"][1:]:
+            route = routes[service]
+            if (route["role"] != "service" or route["caller"] != parent or
+                    (route["scope"] == "project" and route["project"] != project)):
+                return False
+            parent = service
+        return parent == caller
+    except (KeyError, TypeError, ValueError, OSError):
+        return False
+
+
+def can_dispatch(route, context, executor=None, routes=None):
+    delegated = "delegation" in context
+    keys(context, "project intent caller return_to invocation" +
+         (" work_id delegation" if delegated else ""))
     if context["project"] is not None:
         label(context["project"])
     if route["scope"] == "project" and context["project"] != route["project"]:
+        return False
+    if delegated != (route["caller"] not in ROOTS):
+        return False
+    if delegated and not valid_delegation(context["delegation"], route["caller"], executor,
+                                          context["work_id"], context["project"], routes):
         return False
     return all(context[key] == route[key] for key in ("intent", "caller", "return_to", "invocation"))
 
@@ -268,6 +303,7 @@ def render(name, steps, d, route, preview=False):
 independent request separately, even when one output needs clarification. Before replying,
 account for each requested output, including tasks outside this skill."""
         prompt = f"Use ${name} to {d['trigger']}."
+        reply = "Answer the requesting user once."
         other = "Do only the requested task."
         together = "Complete the independent task and ask about the missing fact."
     else:
@@ -275,12 +311,22 @@ account for each requested output, including tasks outside this skill."""
 recipient, permissions and acceptance test against the Controller assignment.
 Keep the bindings on return. Include status, result, evidence, effects, gaps and next action.
 On replay use the accepted result. Report unknown effects for reconciliation before retry.
-For mixed requests, return only the assigned part and its gaps to the coordinator.
+"""
+        prompt = f"Use ${name} only on an assignment from {route['caller']} to {d['trigger']}."
+        if route["caller"] == CONTROLLER:
+            mixed += """For mixed requests, return only the assigned part and its gaps to the coordinator.
 The coordinator must complete unrelated work separately and account for every requested output.
 Report missing inputs to the coordinator. Never address the user directly."""
-        prompt = f"Use ${name} only on an assignment from {route['caller']} to {d['trigger']}."
-        other = "Leave that work to the coordinator."
-        together = "Report the gap to the coordinator, who must finish the independent task."
+            reply = "The receiving coordinator owns any final combined reply."
+            other = "Leave that work to the coordinator."
+            together = "Report the gap to the coordinator, who must finish the independent task."
+        else:
+            mixed += """Verify the Controller grant, parent work ID and service lineage before starting.
+For mixed requests, return only the assigned part and its gaps to the immediate caller.
+The Controller owns the final reply. Never address the user directly."""
+            reply = "Return to the calling service once. Never contact a sibling or ancestor."
+            other = "Leave that work to the calling service."
+            together = "Report the gap to the calling service. Check unrelated work separately."
     skill = f"""---
 name: {json.dumps(name)}
 description: {json.dumps(description, ensure_ascii=False)}
@@ -294,7 +340,7 @@ Work {scope}. Accept only the {route['intent']} intent from {route['caller']} by
 or mismatched binding, caller, intent or destination even on explicit invocation.
 Return one {route['output']} result, gaps and evidence to {route['return_to']} in the
 same private request only. A return ends this call. Never dispatch or call yourself.
-{("Answer the requesting user once." if direct else "The receiving coordinator owns any final combined reply.")}
+{reply}
 
 Before work check the loaded entry against its approved revision. On explicit
 invocation give the verified revision or say unverified, scope and destination to
@@ -373,7 +419,10 @@ if __name__ == "__main__":
             keys(packet, "data context")
         result = assess(packet["data"] if args.check_call else packet, args.approved)
         if args.check_call:
-            if result.get("approved") and can_dispatch(result["route"], packet["context"]):
+            data = packet["data"]
+            if result.get("approved") and can_dispatch(
+                    result["route"], packet["context"], data["name"],
+                    {row["name"]: row for row in data["routing"]["registry"]}):
                 result = {"status": "match", "return_to": result["route"]["return_to"],
                           "output": result["route"]["output"]}
             else:

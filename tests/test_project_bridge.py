@@ -161,3 +161,27 @@ class Bridge(unittest.TestCase):
         for ver in ("01.2.3", "1.2.3-..", "1.2.3-01"):
             job["version"] = p["loaded_version"] = p["required_version"] = ver
             self.assertEqual(self.call(p, "specialist")["status"], "HOLD")
+
+    def test_service_handoff_replay_and_missing_helper(self):
+        d = dict(root="dot-project-controller", project_id="garden-lab", root_work_id="root",
+                 parent_work_id="plan", work_id="design-v1", caller="development",
+                 recipient="development", executor="chat-to-project", grant="g1",
+                 observed_grant="g1", scope="draft",
+                 lineage=["dot-project-controller", "education", "development"])
+        for row in (self.job, self.p["current"]):
+            row.update(caller="development", recipient="development", delegation=deepcopy(d))
+        result = self.call()
+        self.assertEqual(result["status"], "DRAFT")
+        self.assertEqual(result["recipient"], "development")
+        self.assertEqual(result["result"]["recipient"], "development")
+        self.assertEqual(self.call(dict(packet=self.p, returned=result), "verify")["status"], "MATCH")
+        self.receipt()
+        self.job["run_id"] = "resume"
+        self.assertEqual(self.call()["status"], "SKIP")
+        for key, value in (("root_work_id", "wrong"), ("grant", "wrong"), ("project_id", "other"),
+                           ("lineage", ["dot-project-controller", "chat-to-project", "development"])):
+            other = deepcopy(self.p)
+            other["assignment"]["delegation"][key] = value
+            self.assertEqual(self.call(other)["status"], "HOLD")
+        (self.skill/"scripts/delegation.py").unlink()
+        self.assertEqual(self.call()["status"], "HOLD")

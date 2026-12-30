@@ -1,6 +1,6 @@
 # Dot Project Controller handoff
 
-A parent asks “Which projects need a change?” Chat to Project returns one private proposal. Only Dot Project Controller assigns work, verifies outcomes, keeps the existing queue and replies to the user. A direct user can still get an offline draft. A normal question needs no dispatch. There is no bundled Controller service, registry, hook or scheduler.
+A parent asks “Which projects need a change?” Chat to Project returns one private proposal. Dot Project Controller owns the root request and final answer. An authorized service may assign smaller jobs, check returns and report one outcome to its immediate caller. Keep one existing queue. A direct user can still get an offline draft. A normal question needs no dispatch. There is no bundled Controller service, registry, hook or scheduler.
 
 ## Try a handoff
 
@@ -43,9 +43,26 @@ Use one JSON object, UTF-8, exact keys, private labels of 1–96 ASCII letters, 
 4. **Check effects.** Active work stays with its owner. Unknown effects require destination and receipt inspection before any retry. A verified checkpoint identifies the exact frozen input and last completed step. Recompute only the pure proposal and reuse previously completed downstream steps. Preserve every gap. Resume a write only after confirmed absence and renewed checks. For an accepted receipt return the recorded reference without replaying work. Record one final result under the original identity. Count repeated requests, additional tasks and external effects separately. Use conditional writes, readback, a private session entry and recoverable delivery keyed to the accepted result.
 5. **Prove execution.** Verify the installed entry, launcher, package hashes, required and loaded version, active target and actual call. Compare the returned binding including run, observed output, evidence, effects, blockers and next check. Keep each worker's own result separate. A test, scheduled time or tool listing cannot prove a live return. Demonstrate a real authorized trigger, duplicate suppression and restart before claiming autonomy.
 
+## Delegation through a service
+
+The direct example keeps its original fields. To let an education service request this pilot, replace caller and recipient in both `assignment` and `current` with `education`. Add this same `delegation` object to both, with current values read separately by the host. A request must never act as its own authority.
+
+```json
+{
+  "root":"dot-project-controller","project_id":"garden-lab","root_work_id":"garden",
+  "parent_work_id":"class","work_id":"design-v1","caller":"education","recipient":"education",
+  "executor":"chat-to-project","scope":"draft","grant":"pilot-access",
+  "observed_grant":"pilot-access","lineage":["dot-project-controller","education"]
+}
+```
+
+The three work IDs must be distinct. Each hop names one parent. The lineage lists every service from the root to the caller. The host verifies the grant against the entire binding, active path, roles, current policy, source selection and return address. Keep the verified grant reference in the assignment. A changed path requires reconciliation. For a successful response, check both recipient fields for education. A route error yields a safe diagnostic for the host. No calls on return.
+
+For `--specialist`, use the worker's own binding, including its approved delegation where applicable. Compare the exact assignment and version against the trusted service request. Only service roles can have children. Chat to Project, Workflow Builder and GitHub Release are leaves. The optional Radar beta retains its own direct Controller contract. Never infer delegated support for another tool. Use checked references for permitted peer exchanges. Pass neither chat history nor a coworker's authority.
+
 ## Other specialists
 
-Only the Controller assigns them. Use `scripts/bridge.py --specialist` for one draft observation. Supply `assignment` with that executor, version, output and test, its canonical `name`, `required_version`, `loaded_version` and `observation`. Use null for missing execution or version. A returned observation contains the same assignment, status, result reference, nonempty evidence references, effects, blockers and next_action. MATCH validates the binding only. Missing calls and unexpected effects hold. Check actual permissions, aliases, role, version source, result and receipt separately. Never dispatch on a return.
+The Controller or a service with an exact grant may request a private draft. Use `scripts/bridge.py --specialist` for one draft observation. Supply `assignment` with that executor, version, output and test, its canonical `name`, `required_version`, `loaded_version` and `observation`. Use null for missing execution or version. A returned observation contains the same assignment, status, result reference, nonempty evidence references, effects, blockers and next_action. MATCH validates the binding only. Missing calls and unexpected effects hold. Check actual permissions, aliases, role, version source, result and receipt separately. Never dispatch on a return.
 
 | Need | Controller action and evidence |
 | --- | --- |

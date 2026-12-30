@@ -1,6 +1,8 @@
 """Check anonymous review receipts offline. Never grant permission or act."""
 import json
+from pathlib import Path
 import re
+import runpy
 import sys
 
 
@@ -24,7 +26,7 @@ PUBLIC = {
 }
 FIELDS = set(COMMON) | set(PUBLIC) | {
     "target", "visibility", "current_version", "loaded_version", "prior_action",
-    "reviewed_sha256", "staged_sha256", "branch", "pull_request",
+    "reviewed_sha256", "staged_sha256", "branch", "pull_request", "handoff",
 }
 
 
@@ -44,10 +46,29 @@ def result(readiness, action, holds):
     return int(readiness == "hold")
 
 
+def delegated(handoff):
+    """Only the host can establish grant provenance and the active work binding."""
+    try:
+        if not isinstance(handoff, dict) or set(handoff) != {
+                "caller", "recipient", "project_id", "work_id", "delegation"}:
+            return False
+        caller = handoff["caller"]
+        context = handoff["delegation"]
+        helper = Path(__file__).resolve().with_name("delegation.py")
+        return (caller == handoff["recipient"]
+                and runpy.run_path(str(helper))["authorized"](
+                    context, caller, "dot-github-release", handoff["work_id"])
+                and context["project_id"] == handoff["project_id"])
+    except (KeyError, ValueError, TypeError, OSError):
+        return False
+
+
 def check(data):
     if not isinstance(data, dict) or data.keys() - FIELDS:
         raise ValueError
     holds = {}
+    if "handoff" in data and not delegated(data["handoff"]):
+        holds["handoff"] = "Verify the Controller grant, service and draft return route."
     target = data.get("target")
     prior = data.get("prior_action")
     if prior not in ("clear", "verified_repeat"):
@@ -56,7 +77,8 @@ def check(data):
         holds["visibility"] = "Verify the intended and actual visibility. Never switch it."
     version = data.get("current_version")
     if (not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
-            or data.get("loaded_version") != version):
+            or data.get("loaded_version") != version
+            or ("handoff" in data and tuple(map(int, version.split("."))) < (1, 1, 1))):
         holds["version"] = "Check the current version and the version actually loaded."
     digest = data.get("reviewed_sha256")
     if (not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)
@@ -75,6 +97,8 @@ def check(data):
         return result("hold", next(iter(holds.values())), list(holds))
     if prior == "verified_repeat":
         return result("repeat", "Reuse the verified receipt. Do not repeat the action.", [])
+    if "handoff" in data:
+        return result("draft_review", "Return one private review to the calling service. No writes.", [])
     action = "Review the existing PR." if pr == "matched" else "Review the proposed PR."
     return result(target + "_review", action, [])
 

@@ -197,3 +197,33 @@ class ProjectIntegration(unittest.TestCase):
         review = self.cli(REVIEW, "check.py", case, code=1)
         self.assertEqual((review["readiness"], review["holds"]), ("hold", ["tests_passed"]))
         self.resume(self.review, "blocked", None, "review-held", gap="tests-failed")
+
+    def test_beacon_service_call_into_unpacked_analyst(self):
+        import runpy
+        self.prepare()
+        demo = runpy.run_path(str(ROOT/"controller/example.py"))
+        request = demo["batch"]()
+        request["jobs"] = {
+            "shop": dict(parent="order", executor="treasures", output="summary",
+                         source="batch", test="facts", needs=[]),
+            "plan": dict(parent="shop", executor=ANALYZE, output="pilot",
+                         source="seed-case", test="gap", needs=[])}
+        s = demo["fixture"](request)
+        s["policy"]["roles"][ANALYZE].update(version=RELEASE["version"], loaded=RELEASE["version"])
+        packet = demo["pulse"](s)["ready"][0]
+        route = demo["core"]["delegation"](packet, request, s["policy"]["grants"]["plan"]["id"])
+        fields = "project_id work_id event_id run_id source_revision owner caller recipient executor version scope expected_output acceptance_test"
+        job = {k: packet[k] for k in fields.split()}
+        job.update(delegation=route, intake_id="seed")
+        current = {k: job[k] for k in "project_id owner source_revision version caller recipient delegation".split()}
+        current.update(coverage="checked")
+        guide = self.root/ANALYZE/"references/Pilot.md"
+        case = json.loads(guide.read_text().split("```json\n")[1].split("\n```")[0])
+        payload = dict(assignment=job, current=current, trigger="manual", receipts=[], case=case)
+        result = self.cli(ANALYZE, "bridge.py", payload)
+        self.assertEqual(result["status"], "DRAFT")
+        self.assertEqual(result["recipient"], "treasures")
+        pair = dict(packet=payload, returned=result)
+        self.assertEqual(self.cli(ANALYZE, "bridge.py", pair, args=("--verify",))["status"], "MATCH")
+        result["recipient"] = "other-service"
+        self.assertEqual(self.cli(ANALYZE, "bridge.py", pair, args=("--verify",))["status"], "HOLD")

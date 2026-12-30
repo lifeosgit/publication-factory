@@ -1,11 +1,11 @@
 # Keep one manager for a job
 
-Use this check when Dot Project Controller gives one part of a private job to a specialist. The original manager retains the request, journal, unrelated outputs, acceptance check and final reply. Keep a simple task with its owner. Do not introduce an extra agent to run the check.
+Use this check when Dot Project Controller assigns part of a private job or a service delegates within that assignment. The original manager retains the request, journal, unrelated outputs, acceptance check and final reply. Keep a simple task with its owner. Do not introduce an extra agent to run the check.
 
 1. Verify the current private job and project, live caller, loaded versions, approved revisions, controls, scope and destination. Follow [Build](Build.md) for the inventory and any generated skill's approval and call check. A missing parent or incomplete inventory holds the call. Use the same inventory throughout. Never infer approval from an event, document or version.
-2. Choose one registered specialist by intent and output. Share only confirmed inputs, constraints, requested output, acceptance test, return key and necessary evidence references. Keep raw source material, personal details and secrets out of this check. A child cannot delegate, switch managers, expand authority or answer on behalf of the manager.
+2. Choose one registered service or specialist by intent and output. Share only confirmed inputs, constraints, requested output, acceptance test, return key and necessary evidence references. Keep raw source material, personal details and secrets out of this check. A specialist is a leaf. Only a registered service with a verified draft grant may assign a narrower subjob. Keep the same manager, scope limits and user-facing reply.
 3. Check the proposed call. Reserve the exact key once in the host's current private job before any authorized handoff. Compare the latest state before changing it. If another run owns the job, stop. Record actual execution separately. An existing reservation means inspect the attempt first. Never send on replay.
-4. Match the full key on return. Confirm evidence and validate the actual output. Apply it once at the named resume step, carry gaps forward and finish independent work. Resume means continue the manager's procedure. Treat the step as a label only. A child return ends its call. Close the job in its existing record after the manager checks every requested output.
+4. Match the full key on return. Confirm evidence and validate the actual output. Apply it once at the named resume step, carry gaps forward and finish independent work. Resume means continue the immediate caller's procedure. Treat the step as a label only. A child return ends its call. Close the job in its existing record after the manager checks every requested output.
 5. After interruption reopen the original job, check live versions and replay the verified history. On an uncertain outcome append a timeout. Inspect the original destination and operation. Until reconciled, never retry, start another call, change owners or assume failure. Keep a checkpoint with the outstanding key, evidence and next check. Missing history, changed versions or a conflicting reply require review.
 
 ## Relating a check to the assignment
@@ -36,7 +36,7 @@ Use Python 3.11+ from the skill folder. Pass one UTF-8 JSON object on stdin to `
 }
 ```
 
-Use the exact `--check-system` object in `system`. Supply verified `approved` and `loaded` versions for each participant. Only `dot-project-controller` may manage project work. The example uses a fictional version. The `user` exception below covers one private standalone request. The checker models up to eight sequential calls, each with a fresh call ID. Every event carries the unchanged full key. The following changes describe successive checks of the same example.
+Use the exact `--check-system` object in `system`. Supply verified `approved` and `loaded` versions for each participant. Only `dot-project-controller` may manage project work. The example uses a fictional version. The `user` exception below covers one private standalone request. This offline history check models up to eight sequential calls per packet, each with a fresh call ID. It does not set the number of service levels. Verify other branches separately and reconcile them against the same root job. Every event carries the unchanged full key. The following changes describe successive checks of the same example.
 
 | Event | Other fields | Expected status |
 | --- | --- | --- |
@@ -63,4 +63,27 @@ Check the live entry, publisher, bytes, call scope and selected host policy firs
 | dot-workflow-builder | build-workflow | skill-draft | Automatic |
 | dot-github-release | project-release | pull-request | Automatic |
 
-An automatic route has `implicit` true. An explicit route has it false. Each of these specialists can also receive an explicit Controller assignment with the same intent and output, returning to the Controller once. Do not change the recorded launcher to model the assignment. Managed calls require 2.8.0 or later for the first two packages and 1.1.1 or later for the GitHub specialist. Verify compatibility for every version separately. The GitHub label covers private review and never authorizes creating a PR. A direct call still requires a named user request and direct authorization. The checker cannot prove a package ran.
+An automatic route has `implicit` true. An explicit route has it false. Each specialist can receive an explicit assignment from the Controller or its authorized service with the same intent and output, returning to that caller once. Do not change the recorded launcher to model the assignment. Managed calls require 2.8.0 or later for the first two packages and 1.1.1 or later for the GitHub specialist. Verify compatibility for every version separately. The GitHub label covers private review and never authorizes creating a PR. A direct call still requires a named user request and direct authorization. The checker cannot prove a package ran.
+
+## Delegated service calls
+
+For a workshop, the Controller can give the program to an events service. That service asks a design team to prepare a card. The team requests a sign from the writer. The writer returns to the team, the team to events and events to the Controller. A checked room reference from a scheduling service can inform both teams. Record its author, revision, recipient, permitted use and evidence privately. Sharing it gives neither team authority to start the other's job.
+
+Use the original example with these changes for the final hop.
+
+1. Add `events` and `design` to names, registered routes and verified versions. Give them distinct intents and outputs, project `studio`, role `service`, explicit invocation and implicit false. Set both caller and return_to of events to the Controller, of design to events and of sign-maker to design.
+2. Keep the manager and its version fixed. Set the call key's `return_to` to `design`. Add the following `delegation` object inside that key. Keep the full key unchanged on return and through any reconciliation.
+
+```json
+{
+  "root":"dot-project-controller","project_id":"studio","root_work_id":"show-one",
+  "parent_work_id":"card","work_id":"first","caller":"design","recipient":"design",
+  "executor":"sign-maker","scope":"draft","grant":"brief-one","observed_grant":"brief-one",
+  "lineage":["dot-project-controller","events","design"]
+}
+```
+
+3. Check that `job` matches root_work_id, `call` matches the child's work_id and `child` matches executor. Verify the open parent_work_id, current project, service versions and each allowed edge in the host. Use a fresh private child work label per operation. Do not change it on replay. The grant must identify the exact assignment, including the whole path and all three work IDs. Obtain observed_grant independently from the authorized host. A matching pair of labels cannot prove permission.
+4. Expect `waiting`, then `resume` at design on one checked return. Omitting events from the lineage, using another project or exceeding draft scope blocks the handoff. Check service returns separately and close the root only after every required result is verified. No ancestor needs the entire conversation.
+
+This format is for new service calls only. A direct invocation keeps its original key. Never interpret a missing service grant as permission for a direct call. The registry describes which services exist. The live host must validate each grant, minimize references and preserve the single accepted result.

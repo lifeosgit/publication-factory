@@ -19,7 +19,7 @@ ENTRIES = ("SKILL.md", "agents/openai.yaml", "references/Chat-to-Project.md",
            "scripts/route.py", "scripts/preflight.py",
            "scripts/intake.py", "references/Intake.md",
            "scripts/maintenance.py", "references/Maintenance.md",
-           "scripts/bridge.py", "references/Controller.md",
+           "scripts/bridge.py", "scripts/delegation.py", "references/Controller.md",
            "scripts/pilot.py", "references/Pilot.md")
 
 

@@ -6,7 +6,7 @@ A club has a folder of notes, a member list and a finished event planner. The pu
 
 ## See what will run
 
-Select Dot GitHub Release explicitly in the host's skill picker. You can use it directly. Chat to Project proposes a project conversion. Only Dot Project Controller assigns the repository work. No specialist is needed for a normal chat summary.
+Select Dot GitHub Release explicitly in the host's skill picker. You can use it directly. Chat to Project proposes a project conversion. Dot Project Controller owns managed repository work. A service may request a private review. No specialist is needed for a normal chat summary.
 
 **First message**
 
@@ -38,7 +38,7 @@ Use a fictional planner with one stale time in a flyer, two copies of a member r
 
 ## What changed in 1.1.1
 
-Only Dot Project Controller assigns managed repository work. Chat to Project may recommend it. Keep prior jobs pinned and review their receipts before switching callers. The readiness check, direct user route and permission requirements remain unchanged.
+An authorized service can request a draft review. Only the separately authorized release path can make changes on GitHub. Chat to Project may recommend it. Keep prior jobs pinned and review their receipts before switching callers. The readiness check, direct user route and permission requirements remain unchanged.
 
 ## What changed in 1.1.0
 

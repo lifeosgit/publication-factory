@@ -1,6 +1,6 @@
 # Design a pilot for a confirmed gap
 
-**One private decision for Dot Project Controller.** Grants & Partnerships (01) owns the single funding intake, eligibility, correspondence and receipts. Business & Product Ideas (02) owns feasibility and its backlog. Chat to Project proposes a change or a design. It never creates a project, dispatches a worker or submits an application. The Controller alone decides whether to request the next check.
+**One private decision for Dot Project Controller.** Grants & Partnerships (01) owns the single funding intake, eligibility, correspondence and receipts. Business & Product Ideas (02) owns feasibility and its backlog. Chat to Project proposes a change or a design. It never creates a project, dispatches a worker or submits an application. The review goes back to the immediate caller. The Controller oversees the next check.
 
 ## Start with the funder
 

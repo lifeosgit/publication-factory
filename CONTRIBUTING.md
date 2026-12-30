@@ -2,6 +2,10 @@
 
 You can help without code. [Share a test, suggestion or fictional example](FEEDBACK.md), try the [Treasures pilot](PILOT.md) or pick a task from the [roadmap](ROADMAP.md).
 
+## First use for every product
+
+Show one small, fictional before and after near the start. Give people one ordinary sentence to try with a shareable photo, note or file. Supply a usable private result without setup, a text fallback, a correction to repeat and an honest limit. Keep installation optional. Test the product by itself and in a service chain. Explain what each recipient gets and who checks it. Keep scripts and setup details out of the first task. Record any step that needed help. Never infer time saved from an internal exercise.
+
 ## A useful first change
 
 Write in English. For [Chat to Project](chat-to-project/README.md), correct a date in a fictional discussion. Check the first task and repeat the correction. Flag any stale dates or duplicate tasks.

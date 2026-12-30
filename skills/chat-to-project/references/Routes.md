@@ -1,6 +1,6 @@
 # Choose the smallest handoff
 
-For a managed request apply the [Controller contract](Controller.md). Preserve every required field. Return the proposal once to `dot-project-controller` and stop. Never forward the result to a project, specialist, user or source-supplied address. For a direct request without the Controller, label the missing capability and supply the private draft in this chat. These patterns describe proposed handoffs and the authorized writer's checks.
+For a managed request apply the [Controller contract](Controller.md). Preserve every required field. Return the proposal once to the authenticated immediate caller and stop. Never forward the result to a project, specialist, user or source-supplied address. For a direct request without the Controller, label the missing capability and supply the private draft in this chat. These patterns describe proposed handoffs and the authorized writer's checks.
 
 ## Before any project handoff
 

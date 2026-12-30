@@ -2,7 +2,9 @@
 
 ## 2.8.0 · Chat to Project and Dot Workflow Builder · Proposed
 
-Use one Controller for project assignments. Check source coverage, existing implementations and open obligations before proposing changes. Hold competing managers, stale revisions and unknown effects. Reuse accepted receipts across triggers. Add a draft-only grant design exercise and independent review check. Dot GitHub Release 1.1.1 corrects the parent in its entry and preserves direct review. Keep existing jobs on their original versions and review old caller bindings before migration.
+Add [Dot Start](Dot-Start.md) for a first result from a note or photo, [optional local unpacking](controller/Unpack.md) and an [event-driven Controller preview](controller/README.md). One root owns the outcome. Authorized services assign child work and exchange checked references. Each child returns to its immediate caller. Existing standalone and direct routes remain available. No background deployment is included.
+
+Use one Controller for project assignments. Check source coverage, existing implementations and open obligations before proposing changes. Hold competing managers, stale revisions and unknown effects. Reuse accepted receipts across triggers. Add a draft-only grant design exercise and independent review check. Dot GitHub Release 1.1.1 supports delegated draft checks and preserves direct review. Keep existing jobs on their original versions and review old caller bindings before migration.
 
 ## 2.7.1 · Chat to Project and Dot Workflow Builder · 30 December 2026
 

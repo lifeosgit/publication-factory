@@ -44,12 +44,19 @@ def digest(value):
 
 
 def binding(job, worker=MODULE):
-    fields(job, BINDING)
+    delegated = type(job) is dict and "delegation" in job
+    fields(job, BINDING + (" delegation" if delegated else ""))
     for name, value in job.items():
-        if name != "intake_id" or value is not None:
+        if name != "delegation" and (name != "intake_id" or value is not None):
             token(value)
-    check(job["caller"] == job["recipient"] == PARENT and job["executor"] == worker,
-          "wrong-route")
+    check(job["caller"] == job["recipient"] and job["executor"] == worker, "wrong-route")
+    if delegated:
+        authorized = runpy.run_path(str(Path(__file__).with_name("delegation.py")))["authorized"]
+        d = job["delegation"]
+        check(authorized(d, job["caller"], worker, job["work_id"]) and
+              d["project_id"] == job["project_id"], "wrong-route")
+    else:
+        check(job["caller"] == PARENT, "wrong-route")
     check(job["scope"] == "draft", "scope")
     if worker == MODULE:
         check(job["expected_output"] in ("changes", "pilot"), "output")
@@ -90,14 +97,15 @@ def review(packet):
     job, case, current = packet["assignment"], packet["case"], packet["current"]
     binding(job)
     check(packet["trigger"] in ("manual", "event", "hook", "schedule"), "trigger")
-    fields(current, "project_id owner source_revision version coverage caller recipient")
+    fields(current, "project_id owner source_revision version coverage caller recipient" +
+           (" delegation" if "delegation" in job else ""))
     check(all(current[k] == job[k] for k in current if k not in ("coverage", "source_revision")),
           "host-mismatch")
     check(current["coverage"] == "checked", "receipt-coverage")
     check(type(case) is dict, "invalid-case")
     body = fingerprint(job, case)
     state, ref = prior(job, body, packet["receipts"])
-    result = dict(assignment=job, fingerprint=body, effects=[], recipient=PARENT,
+    result = dict(assignment=job, fingerprint=body, effects=[], recipient=job["recipient"],
                   status="SKIP", result=None, evidence=[], blockers=[], next_action="reuse-receipt")
     if state == "accepted":
         # The immutable historical reference confers no right to reapply the old result.
@@ -120,6 +128,7 @@ def review(packet):
     if grant:
         check(proposal["recipient"] == PARENT and proposal["intake_id"] == job["intake_id"],
               "wrong-intake")
+        proposal["recipient"] = job["recipient"]
     result.update(status=proposal["status"], result=proposal, next_action=proposal["next_action"])
     result["evidence"].append(digest(proposal))
     if result["status"] == "HOLD":
@@ -187,6 +196,9 @@ def run(args, raw):
     answer = dict(status="HOLD", effects=[], blockers=[reason], recipient=PARENT,
                   next_action="reconcile", result=None, evidence=[])
     if not args and type(data) is dict:
+        if type(data.get("assignment")) is dict and "delegation" in data["assignment"]:
+            # Do not re-open a missing helper or echo an untrusted route.
+            return answer
         try:
             binding(data.get("assignment"))
         except Hold:
