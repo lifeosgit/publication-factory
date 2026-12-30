@@ -1,8 +1,20 @@
-# What we checked in 2.2.1
+# What we checked in 2.3.0
 
 All scenarios below use invented details. These are maintainer tests. We have no independent user result to report for these examples.
 
-## A missed invitation after a completed draft
+## Repeating a job or correcting one job
+
+[2.2.1](https://github.com/lifeosgit/publication-factory/pull/14) could suggest automation. It shipped no separate builder. In 2.3.0 a fresh assistant given the two skill folders and [two completed programs](TRY.md#turn-repeated-work-into-a-skill) returned the two confirmed acts, 25 minutes, a 6:25 finish and a three-file skill draft. It marked the wider skill inventory unknown. We supplied the skill locations. This checks the handoff, not how often a host will choose either skill.
+
+A standalone trial kept one corrected book swap sign and no skill draft. It asked for an excerpt for an unreadable link. A separate assistant given only the opener asked for the missing date and time of day. After confirmation it kept Pine Hall and no sign-up. The original chat stayed in place.
+
+## A missing translation
+
+On the [mixed request](TRY.md#turn-repeated-work-into-a-skill), an unaided assistant delivered the translation. The first generated workshop skill produced the corrected sign and asked for the second room but missed the translation. We added an explicit check for independent tasks to the generator and the text fallback. A new assistant given the revised output returned the corrected sign, the room question and the translation. No test sent a message or installed a generated skill. This small comparison identifies a failure and a successful retry. It cannot establish an overall improvement rate.
+
+[Offline tests](../tests/test_workflow_builder.py) run the packaged helper in isolation, compare the exact files and exercise duplicates, missing evidence, name collisions, conflicting steps, refusal, export and malformed input. The assistant must still judge meaning, privacy and whether the jobs were independent. A generated ZIP proves neither installation nor acceptance by another account. We have no independent adoption evidence from these trials.
+
+## A missed invitation after a completed draft in 2.2.1
 
 In [2.2.0](https://github.com/lifeosgit/publication-factory/pull/13), an assistant loaded the skill and produced a correct clothes exchange sign but omitted the feedback question. Another request did include it. We added a final response check and an [offline decision](../skills/chat-to-project/references/Retest.md#check-the-ending) that takes task status and invitation history without reading the conversation.
 

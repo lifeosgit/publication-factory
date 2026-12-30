@@ -19,6 +19,8 @@ Keep the issue link. When a fix lands, try the same case on the linked version. 
 
 ## Chat to Project
 
+For Dot Workflow Builder, include the companion version and say whether the issue involved recognizing a repeat, drafting, testing or installation. A fictional example with two short tasks is enough. Never attach a real skill draft or conversation. The parent handles the invitation once.
+
 You may get a short question after a useful result. You can ignore it, decline, ask for a fix or suggest a change. If you want to share, your assistant prepares a public draft. A simple “yes, it worked” never publishes a review.
 
 ## Shared feedback procedure

@@ -1,4 +1,12 @@
-# Chat to Project & Treasures
+# Dot Ecosystem
+
+Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenAI.
+
+| What do you have? | What can you leave with? |
+| --- | --- |
+| A long discussion full of corrections | [Chat to Project](chat-to-project/README.md) gives you a current brief, first draft and next action. |
+| The same multi-step job completed twice | [Dot Workflow Builder](chat-to-project/README.md#turn-repeated-work-into-a-skill) turns the method into a private skill draft with fictional checks. |
+| A photo of an object | [Treasures](KEEP.md) separates what you can see from what needs research and drafts a publication plan. Use [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md) separately. |
 
 [Turn a conversation into a project](chat-to-project/README.md) · [Work from a photo with Treasures](#treasures--from-a-photo-to-a-publication-plan) · [All setups](PORTFOLIO.md)
 
@@ -9,7 +17,7 @@ Turn a conversation into a project brief, decision log, next actions and a first
 **Paste this into your assistant** or [open the installation guide](START.md).
 
 ```text
-Install Chat to Project for me and check it. If you cannot install it, use it here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
 ```
 
 Ask “Review this thread” for decisions or “What should we add to the project from this conversation?” to update a brief. We tested automatic selection with English and Russian requests in isolated sessions. Results depend on the host. [View the skill folder](skills/chat-to-project/) · [Release data for tools](chat-to-project/release.json)
@@ -25,6 +33,14 @@ Ask “Review this thread” for decisions or “What should we add to the proje
 Repeating the correction leaves one current sign. If two organizers confirm different prices, work on the room layout can continue while the price waits for a decision.
 
 [**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md)
+
+## Dot Workflow Builder
+
+**Before.** For each show a club organizer filters unconfirmed performances, puts confirmed ones in time order, checks durations and rewrites the program.
+
+**After.** Chat to Project spots two completed editions. Give it a 15-minute waltz at 6 pm, a 10-minute tango at 6:15 and a tentative samba. You get a 25-minute program ending at 6:25, plus a skill draft that can check the next set of notes. Changing the time twice on one show still counts as one job.
+
+[Run the example](chat-to-project/TRY.md#turn-repeated-work-into-a-skill) · [Inspect the builder](skills/dot-workflow-builder/SKILL.md) · [Compare six source projects](chat-to-project/RESEARCH.md) · [Installation](START.md)
 
 ## Treasures · From a photo to a publication plan
 

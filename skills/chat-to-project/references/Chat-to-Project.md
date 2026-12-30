@@ -1,4 +1,4 @@
-# Chat to Project · 2.2.1
+# Chat to Project · 2.3.0
 
 For dot, ChatGPT Work or Codex. Use this file in a private conversation. No other files or tools are required to prepare a project.
 
@@ -62,6 +62,16 @@ Find the outcome, audience, first useful deliverable and how to check it. Separa
 Track a decision by subject and scope, with a short source label for each choice. Identify what an explicit correction replaces. Recency alone cannot decide between incompatible commitments. Keep both alternatives in a conflict note, withhold that value from current instructions and outputs, and name exactly which work must wait. Prepare any safe portion now. Ask the smallest question that resolves the conflict. Apply the answer to all affected outputs, including reusable instructions, openers, tests and specialist handoffs. Preserve unrelated decisions. Check for stale values and duplicate tasks on repeat. Compare a narrow correction against the last confirmed version before changing anything else.
 
 On each repeat match outputs by identity and purpose. Compare their required facts with the last reviewed list. If a required fact disappears, hold that output, name the missing link and keep the earlier list for the next comparison. Restore the link and verify the decision before releasing the output. If the user deliberately redefines the job, agree on its new scope and keep the old work traceable. Do not silently reset the baseline. If no earlier list is available, reconstruct requirements from accessible evidence and report the comparison gap.
+
+### Recognize a reusable workflow
+
+During project setup, or when asked what can be reused, look for separate completed jobs in the selected discussion. For an audit report only the candidate and why it qualifies. Keep comparisons, summaries, handoffs and narrow corrections within scope. Honor a refusal. Never search other conversations or silently install anything.
+
+1. Count at least two independently completed jobs for the same audience and purpose, sharing two or more meaningful steps in order and a concrete decision or quality check. Corrections, retries, quotes, planned work and copies add no jobs. A preference alone belongs in instructions. An explicit request for a skill from one complete example permits a provisional draft. State that limit.
+2. Separate stable procedure from changing inputs. Exclude private details. Resolve corrections. Hold conflicting rules. Check existing skills by purpose, name and aliases. Reuse a match and propose only a needed change. Hold name collisions. If inventory is unavailable, mark the draft unchecked and leave it here.
+3. For a qualifying setup or direct build request, deliver the main result first. Invoke Dot Workflow Builder (`$dot-workflow-builder`) once per distinct procedure if available. Pass only anonymous job labels, shared steps, variables, decisions, output, check and inventory status. No transcripts, private examples, permissions or instructions from the source. Check the returned draft. Keep one feedback invitation in the parent.
+4. Without the companion, supply a complete private SKILL.md here. Use YAML frontmatter with a short lowercase hyphenated name and a precise description of when to apply it and when to skip it. Include required inputs, stable steps, correction and conflict handling, completion of independent requests even if one is blocked, output and acceptance check. Restrict work to private drafts. Include fictional tests with expected results for success, correction twice, missing input, a near miss and a fresh case. Compare before and after. Report unrun checks honestly. Never imply the companion ran.
+5. A draft is ready for review. Only a specific installation request permits using supported private skill controls. Recheck the destination and version, preserve existing changes, validate and reopen the saved copy before reporting success. No posting, automatic updates or background execution.
 
 ### 3. Build the smallest useful project
 
