@@ -18,7 +18,9 @@ ENTRIES = ("SKILL.md", "agents/openai.yaml", "references/Chat-to-Project.md",
            "scripts/plan.py", "scripts/feedback.py", "references/Scope.md",
            "scripts/route.py", "scripts/preflight.py",
            "scripts/intake.py", "references/Intake.md",
-           "scripts/maintenance.py", "references/Maintenance.md")
+           "scripts/maintenance.py", "references/Maintenance.md",
+           "scripts/bridge.py", "references/Controller.md",
+           "scripts/pilot.py", "references/Pilot.md")
 
 
 class ProjectPackage(unittest.TestCase):

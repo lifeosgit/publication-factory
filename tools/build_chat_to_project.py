@@ -19,7 +19,9 @@ SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
            "scripts/plan.py", "scripts/feedback.py", "references/Scope.md",
            "scripts/route.py", "scripts/preflight.py",
            "scripts/intake.py", "references/Intake.md",
-           "scripts/maintenance.py", "references/Maintenance.md")
+           "scripts/maintenance.py", "references/Maintenance.md",
+           "scripts/bridge.py", "references/Controller.md",
+           "scripts/pilot.py", "references/Pilot.md")
 
 
 BUILDER = ROOT / "skills/dot-workflow-builder"
@@ -68,6 +70,8 @@ def release_record(sources):
         "name": "chat-to-project", "version": version[1], "license": "MIT",
         "repository": "https://github.com/lifeosgit/publication-factory",
         "summary": "Sort a conversation across projects, reuse prior work and repair existing workflows.",
+        "controller": "skills/chat-to-project/references/Controller.md",
+        "pilot": "skills/chat-to-project/references/Pilot.md",
         "intake": "skills/chat-to-project/references/Intake.md",
         "maintenance": "skills/chat-to-project/references/Maintenance.md",
         "examples": ["Review this thread", "What changed in the project?",

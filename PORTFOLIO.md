@@ -2,6 +2,8 @@
 
 Choose a starting point and try a fictional case in a private chat. Each setup is free under the MIT license.
 
+Dot Project Controller is the coordinating role for project work. Chat to Project returns proposals. These files also work as private drafts without a Controller installation. [Check the handoff and recovery rules](skills/chat-to-project/references/Controller.md).
+
 | Start with | Pick a setup | Test it with an example |
 | --- | --- | --- |
 | An idea, an old conversation or a missing transcript | [**Chat to Project**](chat-to-project/README.md) · Check relevant, permitted sources for decisions and open work. Get a private brief, instructions and a first result. | [Recover a volunteer rota](chat-to-project/TRY.md#recover-a-volunteer-rota) or [correct a book swap sign](chat-to-project/TRY.md) |
@@ -11,9 +13,9 @@ Choose a starting point and try a fictional case in a private chat. Each setup i
 | A project checkpoint or release on GitHub | [**Dot GitHub Release**](chat-to-project/GITHUB.md) · Optional. Check scope, visibility and the current revision before any authorized change. | [Try a read-only review](chat-to-project/TRY.md#check-a-github-request) |
 | A photo or notes about an object | [**Treasures**](README.md) · Research the item, prepare a story and adapt it into channel drafts with a publication plan. | [Investigate a brass-colored owl](examples/treasures/DEMO.md) |
 
-[Install Chat to Project and Dot Workflow Builder 2.7.1](START.md) · [Download the companion](dot-workflow-builder.zip) · [Download the main skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict) · [Check the evidence](chat-to-project/EVIDENCE.md)
+[Install Chat to Project and Dot Workflow Builder 2.8.0](START.md) · [Download the companion](dot-workflow-builder.zip) · [Download the main skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict) · [Check the evidence](chat-to-project/EVIDENCE.md)
 
-[Install Dot GitHub Release 1.1.0 separately](START.md#optional-github-add-on) · [Download the add-on](dot-github-release.zip) · [Check before work](chat-to-project/TRY.md#check-before-work)
+[Install Dot GitHub Release 1.1.1 separately](START.md#optional-github-add-on) · [Download the add-on](dot-github-release.zip) · [Check before work](chat-to-project/TRY.md#check-before-work)
 
 [Check a long request for omissions](chat-to-project/TRY.md#catch-a-missing-request) · [Test two worker calls](tests/test_project_integration.py)
 

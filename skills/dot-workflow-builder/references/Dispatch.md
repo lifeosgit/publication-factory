@@ -1,12 +1,18 @@
 # Keep one manager for a job
 
-Use this check when an approved coordinator gives one part of a private job to a specialist. The original manager retains the request, journal, unrelated outputs, acceptance check and final reply. Keep a simple task with its owner. Do not introduce an extra agent to run the check.
+Use this check when Dot Project Controller gives one part of a private job to a specialist. The original manager retains the request, journal, unrelated outputs, acceptance check and final reply. Keep a simple task with its owner. Do not introduce an extra agent to run the check.
 
 1. Verify the current private job and project, live caller, loaded versions, approved revisions, controls, scope and destination. Follow [Build](Build.md) for the inventory and any generated skill's approval and call check. A missing parent or incomplete inventory holds the call. Use the same inventory throughout. Never infer approval from an event, document or version.
 2. Choose one registered specialist by intent and output. Share only confirmed inputs, constraints, requested output, acceptance test, return key and necessary evidence references. Keep raw source material, personal details and secrets out of this check. A child cannot delegate, switch managers, expand authority or answer on behalf of the manager.
 3. Check the proposed call. Reserve the exact key once in the host's current private job before any authorized handoff. Compare the latest state before changing it. If another run owns the job, stop. Record actual execution separately. An existing reservation means inspect the attempt first. Never send on replay.
 4. Match the full key on return. Confirm evidence and validate the actual output. Apply it once at the named resume step, carry gaps forward and finish independent work. Resume means continue the manager's procedure. Treat the step as a label only. A child return ends its call. Close the job in its existing record after the manager checks every requested output.
 5. After interruption reopen the original job, check live versions and replay the verified history. On an uncertain outcome append a timeout. Inspect the original destination and operation. Until reconciled, never retry, start another call, change owners or assume failure. Keep a checkpoint with the outstanding key, evidence and next check. Missing history, changed versions or a conflicting reply require review.
+
+## Relating a check to the assignment
+
+The Controller keeps the full assignment and return in the project’s existing private record. Treat `project`, `job` and `call` below as private labels bound to project_id, work_id and one specific assignment. Verify event_id, run_id, source_revision, owner, caller, recipient, permissions, requested result and acceptance test there. Check event and business-operation receipts across runs before each reservation. Verify returned status, evidence, effects, gaps and next action against that same record. A fresh call label cannot override a prior effect.
+
+Older packets keep their original keys. A Chat to Project manager produces `hold` with `legacy-manager`. Other competing managers produce `invalid-manager`. Review the last accepted result and reconcile any uncertain effect with the original writer. Never rename the manager on an old packet or replay its calls as new work. Recheck unfinished work at a verified boundary before proposing a new assignment. No migration of the original history is required.
 
 ## Offline rehearsal
 
@@ -16,21 +22,21 @@ Use Python 3.11+ from the skill folder. Pass one UTF-8 JSON object on stdin to `
 {
   "system": {"coverage":"checked","names":["sign-maker"],"registry":[
     {"name":"sign-maker","aliases":[],"scope":"project","project":"studio",
-     "intent":"prepare-sign","output":"sign","caller":"chat-to-project",
-     "return_to":"chat-to-project","role":"specialist","invocation":"explicit","implicit":false}
+     "intent":"prepare-sign","output":"sign","caller":"dot-project-controller",
+     "return_to":"dot-project-controller","role":"specialist","invocation":"explicit","implicit":false}
   ]},
-  "job":"show-one","project":"studio","manager":"chat-to-project","direct":null,
-  "versions":{"chat-to-project":{"approved":"2.7.0","loaded":"2.7.0"},
+  "job":"show-one","project":"studio","manager":"dot-project-controller","direct":null,
+  "versions":{"dot-project-controller":{"approved":"0.0.1","loaded":"0.0.1"},
               "sign-maker":{"approved":"1.0.0","loaded":"1.0.0"}},
   "events":[{"op":"call","key":{
-    "job":"show-one","project":"studio","manager":"chat-to-project","manager_version":"2.7.0",
+    "job":"show-one","project":"studio","manager":"dot-project-controller","manager_version":"0.0.1",
     "call":"first","child":"sign-maker","child_version":"1.0.0","intent":"prepare-sign",
-    "output":"sign","return_to":"chat-to-project","resume":"check-sign"
+    "output":"sign","return_to":"dot-project-controller","resume":"check-sign"
   }}]
 }
 ```
 
-Use the exact `--check-system` object in `system`. Supply verified `approved` and `loaded` versions for each participant. Use Chat to Project or a registered coordinator reporting directly to the user. The checker models up to eight sequential calls, each with a fresh call ID. Every event carries the unchanged full key. The following changes describe successive checks of the same example.
+Use the exact `--check-system` object in `system`. Supply verified `approved` and `loaded` versions for each participant. Only `dot-project-controller` may manage project work. The example uses a fictional version. The `user` exception below covers one private standalone request. The checker models up to eight sequential calls, each with a fresh call ID. Every event carries the unchanged full key. The following changes describe successive checks of the same example.
 
 | Event | Other fields | Expected status |
 | --- | --- | --- |
@@ -49,6 +55,12 @@ This is a stateless check of supplied facts. It cannot authenticate a caller, de
 
 ## Packaged specialists
 
-Check the live entry, publisher, bytes, call scope and selected host policy first. If verified, include each installed companion once as a global user-facing specialist with user as caller and recipient, automatic invocation and implicit true. Use normalized pairs `build-workflow` and `skill-draft` for dot-workflow-builder, `project-release` and `pull-request` for dot-github-release. The latter label covers a private review of a proposed change and never authorizes creating a PR.
+Check the live entry, publisher, bytes, call scope and selected host policy first. Include each verified package once as a global specialist with user as caller and recipient for its standalone route. Normalize former names first. Reserve CTP, Chat2Project and Controller spellings. The launcher describes the user route only. Check actual policy separately. If a package is missing or uncertain, hold its assignment.
 
-Only these two published entries also accept an explicit handoff from chat-to-project with the matching intent and output and a return to that same parent. The validator binds that specific call without changing inventory. A direct call still requires a named user request and direct authorization. A missing entry, different launch policy, changed version or uncertain provenance holds the handoff. An offline alias cannot establish that a package was actually invoked.
+| Package | Intent | Output | Standalone launcher |
+| --- | --- | --- | --- |
+| chat-to-project | analyze-thread | project-proposal | Use the verified explicit or automatic policy |
+| dot-workflow-builder | build-workflow | skill-draft | Automatic |
+| dot-github-release | project-release | pull-request | Automatic |
+
+An automatic route has `implicit` true. An explicit route has it false. Each of these specialists can also receive an explicit Controller assignment with the same intent and output, returning to the Controller once. Do not change the recorded launcher to model the assignment. Managed calls require 2.8.0 or later for the first two packages and 1.1.1 or later for the GitHub specialist. Verify compatibility for every version separately. The GitHub label covers private review and never authorizes creating a PR. A direct call still requires a named user request and direct authorization. The checker cannot prove a package ran.

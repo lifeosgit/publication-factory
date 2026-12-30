@@ -1,4 +1,4 @@
-"""Exercise two real child CLIs with fictional data and an in-memory manager."""
+"""Exercise three packaged CLIs with fictional data. No host or live Controller."""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -12,13 +12,14 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = json.loads((ROOT / "chat-to-project/release.json").read_bytes())
 BUILDER, REVIEWER = RELEASE["companion"], RELEASE["github_release"]
-MANAGER, BUILD, REVIEW = RELEASE["name"], BUILDER["name"], REVIEWER["name"]
+ANALYZE, BUILD, REVIEW = RELEASE["name"], BUILDER["name"], REVIEWER["name"]
+MANAGER = "dot-project-controller"
 
 
 class ProjectIntegration(unittest.TestCase):
-    def cli(self, name, script, packet, code=0):
+    def cli(self, name, script, packet, code=0, args=()):
         # Only fixed script names from this test. Never execute a route or a return label.
-        run = subprocess.run([sys.executable, "-I", "-B", "scripts/" + script],
+        run = subprocess.run([sys.executable, "-I", "-B", "scripts/" + script, *args],
                              cwd=self.root / name, input=json.dumps(packet).encode(),
                              capture_output=True, timeout=5)
         self.assertEqual((run.returncode, run.stderr), (code, b""), run.stdout)
@@ -42,7 +43,12 @@ class ProjectIntegration(unittest.TestCase):
                 with target.open("xb") as file:
                     file.write(data)
         launcher = (self.root / name / "agents/openai.yaml").read_text("utf-8")
-        self.assertIn("  allow_implicit_invocation: true", launcher.splitlines())
+        flags = [line for line in launcher.splitlines() if "allow_implicit_invocation:" in line]
+        self.assertEqual(len(flags), 1)
+        self.assertIn(flags[0], ("  allow_implicit_invocation: true", "  allow_implicit_invocation: false"))
+        self.implicit[name] = flags[0].endswith("true")
+        if name != ANALYZE:
+            self.assertTrue(self.implicit[name])
         receipt = self.cli(name, "preflight.py", RELEASE)
         self.assertEqual(receipt, dict(package=name, comparison="workflow-match",
                                        local=record["version"], reference=record["version"],
@@ -50,23 +56,28 @@ class ProjectIntegration(unittest.TestCase):
         return dict(approved=record["version"], loaded=receipt["local"])
 
     def prepare(self, include_review=True):
-        self.assertEqual((MANAGER, BUILD, REVIEW),
+        self.assertEqual((ANALYZE, BUILD, REVIEW),
                          ("chat-to-project", "dot-workflow-builder", "dot-github-release"))
-        self.assertEqual(REVIEWER["version"], "1.1.0")
+        self.assertEqual(REVIEWER["version"], "1.1.1")
         self.assertEqual(BUILDER["version"], RELEASE["version"])
         self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.implicit = {}
         packages = [RELEASE, BUILDER] + ([REVIEWER] if include_review else [])
         versions = {row["name"]: self.package(row) for row in packages}
+        versions[MANAGER] = dict(approved="0.0.1", loaded="0.0.1")  # Fictional test harness only.
         job = dict(job="workshop", project="studio", manager=MANAGER)
         binding = dict(job, manager_version=versions[MANAGER]["loaded"], return_to=MANAGER)
-        self.build = dict(binding, call="first", child=BUILD, child_version=BUILDER["version"],
+        self.analyze = dict(binding, call="first", child=ANALYZE, child_version=RELEASE["version"],
+                            intent="analyze-thread", output="project-proposal", resume="inspect-proposal")
+        self.build = dict(binding, call="second", child=BUILD, child_version=BUILDER["version"],
                           intent="build-workflow", output="skill-draft", resume="inspect-draft")
-        self.review = dict(binding, call="second", child=REVIEW, child_version=REVIEWER["version"],
+        self.review = dict(binding, call="third", child=REVIEW, child_version=REVIEWER["version"],
                            intent="project-release", output="pull-request", resume="inspect-review")
         routes = [dict(name=k["child"], intent=k["intent"], output=k["output"], aliases=[],
                        role="specialist", scope="global", project=None, caller="user",
-                       return_to="user", invocation="automatic", implicit=True)
-                  for k in (self.build, self.review) if k["child"] in versions]
+                       return_to="user", implicit=self.implicit[k["child"]],
+                       invocation="automatic" if self.implicit[k["child"]] else "explicit")
+                  for k in (self.analyze, self.build, self.review) if k["child"] in versions]
         system = dict(coverage="checked", names=[r["name"] for r in routes], registry=routes)
         self.packet = dict(job, system=system, versions=versions, direct=None, events=[])
 
@@ -86,11 +97,44 @@ class ProjectIntegration(unittest.TestCase):
         self.dispatch(dict(fields, op="return", status=outcome),
                       dict(fields, status="resume", outcome=outcome))
 
-    def test_two_verified_returns_to_one_manager(self):
+    def check_observation(self, key, artifact):
+        worker = key["child"]
+        versions = self.packet["versions"][worker]
+        job = dict(project_id=key["project"], work_id=key["job"] + "-" + key["call"],
+                   event_id=key["call"], run_id="sample", source_revision="first",
+                   owner="club", caller=MANAGER, recipient=MANAGER, executor=worker,
+                   version=key["child_version"], scope="draft", expected_output=key["output"],
+                   acceptance_test=key["resume"], intake_id=None)
+        proof = sha256(json.dumps(artifact, sort_keys=True).encode()).hexdigest()
+        row = dict(assignment=job, status="DRAFT", result=key["output"], evidence=[proof],
+                   effects=[], blockers=[], next_action=key["resume"])
+        packet = dict(assignment=job, name=worker, required_version=versions["approved"],
+                      loaded_version=versions["loaded"], observation=row)
+        receipt = self.cli(ANALYZE, "bridge.py", packet, args=("--specialist",))
+        self.assertEqual((receipt["status"], receipt["effects"]), ("MATCH", []))
+
+    def test_three_local_returns_to_one_fictional_controller(self):
         self.prepare()
+        self.reserve(self.analyze)
+        packet = self.example(ANALYZE, "Controller.md")
+        packet["current"].update(project_id="studio", owner="club", source_revision="first")
+        packet["assignment"].update(project_id="studio", owner="club", work_id="workshop-first",
+                                    source_revision="first", expected_output="changes",
+                                    intake_id=None, run_id="sample", event_id="first",
+                                    acceptance_test="inspect-proposal")
+        case = self.example(ANALYZE, "Intake.md", 2)
+        case["audit"] = self.example(ANALYZE, "Intake.md", 1)
+        case["audit"]["plan"] = self.example(ANALYZE, "Intake.md")
+        packet["case"] = case
+        returned = self.cli(ANALYZE, "bridge.py", packet)
+        self.assertEqual((returned["status"], returned["effects"]), ("DRAFT", []))
+        self.assertEqual(returned["result"]["plan"]["drafts"], {"class": ["outline", "survey"]})
+        pair = dict(packet=packet, returned=returned)
+        self.assertEqual(self.cli(ANALYZE, "bridge.py", pair, args=("--verify",))["status"], "MATCH")
         for index, action in enumerate((self.build["output"], "local-python")):
-            advice = self.cli(MANAGER, "route.py", self.example(MANAGER, "Scope.md", index))
+            advice = self.cli(ANALYZE, "route.py", self.example(ANALYZE, "Scope.md", index))
             self.assertEqual(advice, dict(action=action, blockers=[], advisory_only=True))
+        self.resume(self.analyze, "done", "scope-advice", "advice-checked")
 
         self.reserve(self.build)
         case = self.example(BUILD, "Build.md")
@@ -109,13 +153,23 @@ class ProjectIntegration(unittest.TestCase):
         self.assertIn("Unapproved preview", files["workshop-sign/SKILL.md"])
         self.assertIn("allow_implicit_invocation: false", files["workshop-sign/agents/openai.yaml"])
         self.assertIn("Weaving at noon in Oak Hall.", files["workshop-sign/references/checks.md"])
+        self.check_observation(self.build, draft)
         self.resume(self.build, "done", draft["route"]["output"], "preview-checked")
 
         self.reserve(self.review)
         review = self.cli(REVIEW, "check.py", self.example(REVIEW, "Checks.md"))
         self.assertEqual(review, dict(readiness="public_review", holds=[],
                                       next_action="Review the proposed PR."))
+        self.check_observation(self.review, review)
         self.resume(self.review, "done", review["readiness"].replace("_", "-"), "receipt-checked")
+
+    def test_proposal_cannot_become_a_manager(self):
+        self.prepare()
+        self.reserve(self.analyze)
+        self.resume(self.analyze, "done", "scope-advice", "advice-checked")
+        foreign = dict(self.build, manager=ANALYZE, return_to=ANALYZE,
+                       manager_version=RELEASE["version"])
+        self.dispatch(dict(op="call", key=foreign), dict(status="hold", reason="foreign-job"))
 
     def test_missing_specialist_cannot_be_reserved(self):
         self.prepare(include_review=False)

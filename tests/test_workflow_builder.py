@@ -137,8 +137,12 @@ class WorkflowBuilder(unittest.TestCase):
         files = self.invoke(self.packet)["files"]
         skill = files["workshop-sign/SKILL.md"]
         self.assertIn("return only the assigned part", skill)
+        self.assertIn("source_revision", skill)
+        self.assertIn("effects, gaps and next action", skill)
         self.assertNotIn("Complete every other", skill)
-        self.assertIn("Ask $chat-to-project", files["workshop-sign/agents/openai.yaml"])
+        self.assertIn("only on an assignment from dot-project-controller",
+                      files["workshop-sign/agents/openai.yaml"])
+        self.assertNotIn("Ask $", files["workshop-sign/agents/openai.yaml"])
         self.register(self.peer(caller="workshop-sign", return_to="workshop-sign"))
         self.check_closed(self.packet, status="hold", reason="leaf-caller")
 
@@ -236,7 +240,7 @@ class WorkflowBuilder(unittest.TestCase):
                 self.assertEqual(json.loads(field), name)
 
     def test_reject_reserved_and_unsafe_names(self):
-        for name in (NAME, "chat-to-project", "dot-github-release", "skill-creator", "skill-installer",
+        for name in (NAME, "ctp", "chat2project", "dot-project-controller", "chat-to-project", "dot-github-release", "skill-creator", "skill-installer",
                      "../outside", "two--parts", "a" * 65, ""):
             with self.subTest(name=name):
                 self.invoke(dict(self.packet, name=name), valid=False)
@@ -279,7 +283,7 @@ class WorkflowBuilder(unittest.TestCase):
     def peer(**changes):
         item = dict(name="calendar", aliases=["agenda"], scope="project", project="studio",
                     intent="plan-dates", output="schedule", caller="user", return_to="user",
-                    role="coordinator", invocation="explicit", implicit=False)
+                    role="specialist", invocation="explicit", implicit=False)
         return dict(item, **changes)
 
     def register(self, *items):
@@ -287,8 +291,8 @@ class WorkflowBuilder(unittest.TestCase):
         self.packet["inventory"]["names"] = [item["name"] for item in items]
 
     def call(self, **changes):
-        ctx = dict(project="studio", intent="prepare-sign", caller="chat-to-project",
-                   return_to="chat-to-project", invocation="explicit")
+        ctx = dict(project="studio", intent="prepare-sign", caller="dot-project-controller",
+                   return_to="dot-project-controller", invocation="explicit")
         return dict(ctx, **changes)
 
     def test_project_stays_explicit_after_approval(self):
@@ -306,7 +310,7 @@ class WorkflowBuilder(unittest.TestCase):
     def test_dispatch_requires_exact_context(self):
         rev = self.invoke(self.packet)["revision"]
         self.assertEqual(self.invoke(self.packet, context=self.call(), approval=rev),
-                         dict(status="match", return_to="chat-to-project", output="workshop-sign"))
+                         dict(status="match", return_to="dot-project-controller", output="workshop-sign"))
         self.assertEqual(self.invoke(self.packet, context=self.call())["status"], "hold")
         for changes in (dict(project="other"), dict(project=None), dict(caller="user"),
                         dict(return_to="other"), dict(intent="translate"), dict(invocation="automatic")):
@@ -357,26 +361,39 @@ class WorkflowBuilder(unittest.TestCase):
         self.packet["routing"].update(caller="calendar", return_to="calendar")
         self.check_closed(self.packet, status="hold", reason="leaf-caller")
 
-    def test_coordinator_must_report_directly_to_user(self):
-        self.packet["routing"].update(caller="calendar", return_to="calendar")
-        self.register(self.peer())
+    def test_no_second_coordinator_even_under_user(self):
         rev = self.invoke(self.packet)["revision"]
-        ctx = self.call(caller="calendar", return_to="calendar")
-        self.assertEqual(self.invoke(self.packet, approval=rev, context=ctx)["status"], "match")
-        lead = self.peer(name="lead", aliases=[], intent="plan-show", output="program")
-        for caller in ("chat-to-project", "lead"):
+        for caller in ("user", "dot-project-controller", "chat-to-project", "lead"):
             with self.subTest(caller=caller):
-                self.register(lead, self.peer(caller=caller, return_to=caller))
+                self.register(self.peer(role="coordinator", caller=caller, return_to=caller))
                 expected = dict(status="hold", reason="invalid-manager")
                 system = dict(coverage="checked", names=self.packet["inventory"]["names"],
                               registry=self.packet["routing"]["registry"])
                 self.assertEqual(self.invoke(system, system=True), expected)
                 self.check_closed(self.packet, **expected)
-                self.assertEqual(self.invoke(self.packet, approval=rev, context=ctx), expected)
+                self.assertEqual(self.invoke(self.packet, approval=rev, context=self.call()), expected)
+
+    def test_legacy_parent_requires_review_before_rebinding(self):
+        rev = self.invoke(self.packet)["revision"]
+        legacy = dict(caller="chat-to-project", return_to="chat-to-project")
+        self.assertEqual(self.invoke(self.packet, approval=rev, context=self.call(**legacy))["status"],
+                         "hold")
+        self.packet["routing"].update(legacy)
+        self.check_closed(self.packet, status="hold", reason="leaf-caller")
+        self.assertEqual(self.invoke(self.packet, approval=rev, context=self.call())["status"], "hold")
+        self.register(self.peer(name="chat-to-project", scope="global", project=None,
+                                intent="analyze-thread", output="project-proposal"))
+        self.check_closed(self.packet, status="hold", reason="leaf-caller")
 
     def test_system_conflicts(self):
         for peer, reason in (
                 (self.peer(aliases=["dot-github-release"]), "alias-collision"),
+                (self.peer(aliases=["ctp"]), "alias-collision"),
+                (self.peer(name="chat2project"), "alias-collision"),
+                (self.peer(aliases=["dotprojectcontroller"]), "alias-collision"),
+                (self.peer(aliases=["chat-to-project"]), "alias-collision"),
+                (self.peer(aliases=["dot-project-controller"]), "alias-collision"),
+                (self.peer(name="dot-project-controller"), "alias-collision"),
                 (self.peer(aliases=["workshop-sign"]), "alias-collision"),
                 (self.peer(intent="prepare-sign"), "trigger-collision"),
                 (self.peer(output="workshop-sign", scope="global", project=None), "output-collision"),
@@ -400,7 +417,7 @@ class WorkflowBuilder(unittest.TestCase):
         self.packet["routing"].update(caller="calendar", return_to="calendar")
         self.check_closed(self.packet, status="hold", reason="caller-boundary")
         self.register(self.peer())
-        self.assertEqual(self.invoke(self.packet)["status"], "draft")
+        self.check_closed(self.packet, status="hold", reason="leaf-caller")
         self.register(self.peer(caller="workshop-sign", return_to="workshop-sign"))
         self.check_closed(self.packet, status="hold", reason="cycle")
 

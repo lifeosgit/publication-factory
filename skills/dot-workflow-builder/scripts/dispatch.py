@@ -1,4 +1,4 @@
-"""Replay one private manager's bounded call history. No execution or storage."""
+"""Check one Controller history or one direct private request. No execution or storage."""
 import json
 from pathlib import Path
 import re
@@ -33,13 +33,16 @@ def version(versions, name):
 
 def replay(packet):
     keys(packet, "system job project manager versions direct events")
+    owner, project = label(packet["manager"]), label(packet["project"])
+    # Preserve old keys as historical evidence. Never rebind a job in flight.
+    check(owner != "chat-to-project", "legacy-manager")
+    check(owner in build["ROOTS"], "invalid-manager")
     system = packet["system"]
     keys(system, "coverage names registry")
     inventory = dict(coverage=system["coverage"], names=system["names"], matches=[])
     _, reason = build["check_system"](inventory, system["registry"])
     check(not reason, reason)
     routes = {row["name"]: row for row in system["registry"]}
-    owner, project = label(packet["manager"]), label(packet["project"])
     direct, versions, events = packet["direct"], packet["versions"], packet["events"]
     require(isinstance(versions, dict) and isinstance(events, list) and 1 <= len(events) <= 25)
     if owner == "user":
@@ -49,10 +52,6 @@ def replay(packet):
         label(direct["named"])
     else:
         check(direct is None, "direct-denied")
-        if owner != "chat-to-project":
-            parent = routes.get(owner)
-            check(parent and parent["role"] == "coordinator" and parent["caller"] == "user"
-                  and parent["project"] in (None, project), "invalid-manager")
     root = dict(job=label(packet["job"]), project=project, manager=owner,
                 manager_version=version(versions, owner))
     closed, waiting, uncertain = {}, None, False
@@ -74,13 +73,17 @@ def replay(packet):
             route = routes.get(child)
             context = dict(project=project, intent=key["intent"], caller=owner,
                            return_to=key["return_to"], invocation="explicit")
-            # Only the two reviewed packages also accept an explicit parent handoff.
+            # Only reviewed user-facing packages also accept explicit assignments.
             if route and child in build["COMPANIONS"]:
-                check(owner in ("chat-to-project", "user"), "route-mismatch")
                 route = dict(route, caller=owner, return_to=owner, invocation="explicit")
             check(route and route["role"] == "specialist" and key["output"] == route["output"]
                   and build["can_dispatch"](route, context), "route-mismatch")
             check(key["child_version"] == version(versions, child), "stale-version")
+            if not direct and child in build["COMPANIONS"]:
+                # Earlier packages treated Chat to Project as the manager.
+                parts = tuple(map(int, key["child_version"].split(".")))
+                minimum = (1, 1, 1) if child == "dot-github-release" else (2, 8, 0)
+                check(parts >= minimum, "legacy-specialist")
             waiting = key
             continue
         if call in closed:

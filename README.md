@@ -2,6 +2,8 @@
 
 Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenAI.
 
+Dot Project Controller is the coordinating role for project work. Chat to Project returns proposals. These files also work as private drafts without a Controller installation. [Check the handoff and recovery rules](skills/chat-to-project/references/Controller.md).
+
 | What do you have? | What can you leave with? |
 | --- | --- |
 | A long discussion full of corrections | [Chat to Project](chat-to-project/README.md) gives you a current brief, first draft and next action. |
@@ -22,7 +24,7 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 > Saturday at 11 am · Pine Hall\
 > Families welcome · No sign-up needed
 
-**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.7.1.
+**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.8.0.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md

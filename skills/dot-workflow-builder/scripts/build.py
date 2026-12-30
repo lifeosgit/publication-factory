@@ -83,9 +83,18 @@ def routing(data):
     return check_system(data["inventory"], r["registry"], name, r)
 
 
-# Normalize the user-facing routes for the two distributed specialists.
-COMPANIONS = {"dot-workflow-builder": ("build-workflow", "skill-draft"),
+# Reserved roots are not inventory rows. The Controller alone may assign work.
+CONTROLLER = "dot-project-controller"
+ROOTS = {"user", CONTROLLER}
+COMPANIONS = {"chat-to-project": ("analyze-thread", "project-proposal"),
+              "dot-workflow-builder": ("build-workflow", "skill-draft"),
               "dot-github-release": ("project-release", "pull-request")}
+RESERVED = ROOTS | {"skill-creator", "skill-installer"}
+
+
+def reserved_alias(name):
+    return name.replace("-", "") in {"ctp", "chat2project", "chattoproject",
+                                      "dotprojectcontroller", "controller"}
 
 
 def check_system(inventory, registry, name=None, candidate=None):
@@ -96,8 +105,7 @@ def check_system(inventory, registry, name=None, candidate=None):
     require(inventory["matches"] == [])
 
     require(isinstance(registry, list) and len(registry) <= 100)
-    roots = {"user", "chat-to-project"}
-    identifiers = roots | {name, "skill-creator", "skill-installer"}
+    identifiers = RESERVED | {name}
     for item in registry:
         keys(item, "name aliases scope project intent output caller return_to role invocation implicit")
         require(item["role"] in ("specialist", "coordinator"))
@@ -109,12 +117,19 @@ def check_system(inventory, registry, name=None, candidate=None):
             return None, "automatic-boundary"
         check_route(item)
         names = labels([label(item["name"]), *labels(item["aliases"])])
-        if identifiers.intersection(names) or {"dot-workflow-builder", "dot-github-release"}.intersection(item["aliases"]):
+        if identifiers.intersection(names) or set(COMPANIONS).intersection(item["aliases"]):
+            return None, "alias-collision"
+        if ((item["name"] != "chat-to-project" and reserved_alias(item["name"]))
+                or any(reserved_alias(alias) for alias in item["aliases"])):
             return None, "alias-collision"
         if item["name"] in COMPANIONS and not (
-                item["role"] == "specialist" and item["caller"] == "user" and
-                item["implicit"] and (item["intent"], item["output"]) == COMPANIONS[item["name"]]):
+                item["role"] == "specialist" and item["scope"] == "global"
+                and item["caller"] == "user"
+                and (item["implicit"] or item["name"] == "chat-to-project")
+                and (item["intent"], item["output"]) == COMPANIONS[item["name"]]):
             return None, "companion-boundary"
+        if item["role"] == "coordinator":
+            return None, "invalid-manager"
         identifiers.update(names)
     routes = {row["name"]: row for row in registry}
     if set(listed) != set(routes):
@@ -134,8 +149,10 @@ def check_system(inventory, registry, name=None, candidate=None):
         seen.append(row)
         path = {origin}
         node = row
-        while node["caller"] not in roots:
+        while node["caller"] not in ROOTS:
             caller = node["caller"]
+            if caller in COMPANIONS:
+                return None, "leaf-caller"
             if caller in path:
                 return None, "cycle"
             if caller not in routes:
@@ -145,13 +162,9 @@ def check_system(inventory, registry, name=None, candidate=None):
                 return None, "caller-boundary"
             path.add(caller)
             node = parent
-    for row in routes.values():
-        parent = routes.get(row["caller"])
-        if parent is not None and parent.get("role") != "coordinator":
-            return None, "leaf-caller"
-    # Dispatch supports one manager. Preserve more specific graph errors above.
-    if any(row["role"] == "coordinator" and row["caller"] != "user" for row in registry):
-        return None, "invalid-manager"
+    # Preserve detailed errors for old graphs, but never approve leaf-to-leaf calls.
+    if any(row["caller"] not in ROOTS for row in routes.values()):
+        return None, "leaf-caller"
     if candidate is None:
         return None, None if inventory["coverage"] == "checked" else "partial-inventory"
     return {key: val for key, val in candidate.items() if key != "registry"}, None
@@ -184,7 +197,7 @@ def assess(data, approved=None):
     if data["privacy"] != "reviewed" or data["decisions"] != "settled":
         return {"status": "hold", "reason": "review"}
     name = label(data["name"])
-    require(name not in {"user", "dot-github-release", "dot-workflow-builder", "chat-to-project", "skill-creator", "skill-installer"})
+    require(name not in RESERVED and name not in COMPANIONS and not reserved_alias(name))
     steps = data["steps"]
     require(isinstance(steps, dict) and 2 <= len(steps) <= 12)
     order = labels(list(steps))
@@ -258,10 +271,14 @@ account for each requested output, including tasks outside this skill."""
         other = "Do only the requested task."
         together = "Complete the independent task and ask about the missing fact."
     else:
-        mixed = """For mixed requests, return only the assigned part and its gaps to the coordinator.
+        mixed = """Verify project_id, work_id, event_id, run_id, source_revision, owner, caller,
+recipient, permissions and acceptance test against the Controller assignment.
+Keep the bindings on return. Include status, result, evidence, effects, gaps and next action.
+On replay use the accepted result. Report unknown effects for reconciliation before retry.
+For mixed requests, return only the assigned part and its gaps to the coordinator.
 The coordinator must complete unrelated work separately and account for every requested output.
 Report missing inputs to the coordinator. Never address the user directly."""
-        prompt = f"Ask ${route['caller']} to review the route for ${name} to {d['trigger']}."
+        prompt = f"Use ${name} only on an assignment from {route['caller']} to {d['trigger']}."
         other = "Leave that work to the coordinator."
         together = "Report the gap to the coordinator, who must finish the independent task."
     skill = f"""---

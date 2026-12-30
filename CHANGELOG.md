@@ -1,5 +1,9 @@
 # Change history
 
+## 2.8.0 · Chat to Project and Dot Workflow Builder · Proposed
+
+Use one Controller for project assignments. Check source coverage, existing implementations and open obligations before proposing changes. Hold competing managers, stale revisions and unknown effects. Reuse accepted receipts across triggers. Add a draft-only grant design exercise and independent review check. Dot GitHub Release 1.1.1 corrects the parent in its entry and preserves direct review. Keep existing jobs on their original versions and review old caller bindings before migration.
+
 ## 2.7.1 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 Check every part of a long request against the original and each intended project. Keep simple ideas in the backlog and isolate paused or completed work. Reject unsupported reporting lines before dispatch. Preserve unresolved returns when independent work succeeds. The optional GitHub component stays at 1.1.0.

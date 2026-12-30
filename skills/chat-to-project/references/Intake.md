@@ -78,3 +78,26 @@ Use local revision aliases, independently measured lengths and zero-based ranges
 Expect consistent mapping, three units and four links. Dropping the last range or the book destination causes a hold. Repair the affected plan first. Continue separately verified work. Recheck source freshness. This checks only the supplied map. It cannot detect two identical misunderstandings, verify source access or prove completion. Check individual holds and index gaps separately.
 
 Keep an evidence row per outcome with source range, unit, destination, owner, required call, observed return, result and remaining gap. Separate rules, drafts, local tests, simulations and live readbacks. Verify the actual entry, job, output and return before closing. A reserved call is pending.
+
+## Return one evidence review to Dot Project Controller
+
+For a Controller assignment use `python3 -I scripts/intake.py --evidence`. Keep the whole packet and outcome private to that assignment. Use the same checks manually if necessary. The earlier two commands remain available for planning and range checks. Neither checks the current implementation.
+
+Insert the complete second example, including its plan, in place of the null audit below.
+
+```json
+{
+  "source_revision":"first",
+  "audit":null,
+  "records":{
+    "garden":{"revision":"r3","reviewed":"r3","implementations":["rota"],"decisions":["hours-agreed"],"obligations":["check-sign"],"active":[]},
+    "guide":{"revision":"r8","reviewed":"r8","implementations":["handbook"],"decisions":["print-approved"],"obligations":["notify-editor"],"active":[]}
+  }
+}
+```
+
+1. Bind the Controller's source revision to both source passes using the same private label. For each indexed project open the current authoritative record, including earlier names, writer, purpose, audience and stage. Check the actual implementation and last receipts, confirmed decisions and outstanding obligations. Resolve conflicts against originals. Mark the project unverified if identity or stage is uncertain. Mark a disputed unit unverified even when the project identity is clear.
+2. Supply one record per indexed project. Use the project's reviewed revision for `reviewed` and its fresh readback for `revision`. List local references to implementations, decisions, outstanding commitments and active work. An empty list means checked and none found. Use null for an unknown field. Keep evidence in the existing store. Never paste records, platform IDs, source excerpts or private values into these fields.
+3. A changed thread requires another review. A stale or incomplete project review holds that project, new projects and matches relying only on names. For a released project identify the existing release in the implementation references. Independently verified IDs can proceed. An active run holds its own project. Reuse its checkpoint through the Controller. Never create a second run. Choose a new draft key distinct from every indexed project ID and alias. Ideas stay in the backlog.
+4. Expect `DRAFT` in this example. Keep the rota and its open check. Propose one handbook correction for the editor. Only the new training proposal groups into a project draft. For each existing project return only the missing change, authoritative writer, implementation and decision references, preserved commitments, acceptance test and next check. Before considering any new project verify complete source and index coverage, a distinct ongoing outcome, accountable owner and test. A proposal creates nothing.
+5. `HOLD` marks a discrepancy. Keep unblocked routes visible in the returned plan. `SKIP` means all covered routes already have matching readbacks. The private evidence map includes only projects with a verified match and at least one unblocked route. Preserve obligations for held work in the source record. Never forward the map or the mixed plan to a specialist. Let the Controller check the binding, select the minimum permitted evidence for each destination and verify any subsequent effect. This helper does no dispatch, persistence or authorization.
