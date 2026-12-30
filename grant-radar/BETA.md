@@ -1,6 +1,6 @@
 # Beta acceptance and release gate
 
-Version 0.1.0-beta.1. Scope: public, fictional and draft-only. The live private project is not a test fixture.
+Version 0.1.0-beta.2. Scope: public, fictional and draft-only. The live private project is not a test fixture.
 
 | Requirement | Local evidence | Field acceptance |
 |---|---|---|
@@ -22,6 +22,8 @@ python3 grant-radar/build.py
 cd skills/dot-grant-radar/scripts && python3 -B -m unittest -v test_radar.py
 ```
 
-The build creates a local ZIP and printed SHA-256; it does not upload, install or activate. Beta promotion requires a reviewed branch/PR, hosted check, and at least one real independent fictional-use trial in each claimed supported host. Separate host failures from product defects. No live submission experiments in this beta.
+The build creates a local ZIP and printed SHA-256; CI can upload the fictional bundle as a workflow artifact. Neither installs or activates the skill. Beta promotion requires a reviewed branch/PR, hosted check, and at least one real independent fictional-use trial in each claimed supported host. Separate host failures from product defects. No live submission experiments in this beta.
 
 Known limits: supplied evidence and aliases are not verified by code; semantic duplicates beyond supplied normalized aliases require manual discovery; no database, live scanner, scheduler, connector write path, independent reviewer or hosted behavior is implemented. These are deliberate scope limits, not promises of automatic funding. A public beta issue never grants permission to access real data.
+
+Independent pre-release review of beta.1 found stale gate attestations, invalid ledger acceptance, one evidenced alternative, ID normalization, recursion and package omissions; beta.2 adds fixes and adversarial regression tests. Host runs remain independent of CI. Report exact version and revision, host, fixture, observed decision, correction, repeat, and zero external effects. Do not publish private traces.
