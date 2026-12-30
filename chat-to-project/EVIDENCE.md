@@ -1,4 +1,19 @@
-# What we checked in 2.5.0
+# What we checked in 2.6.0
+
+The previous version handled a direct closure request. The new [end check](TRY.md#decide-what-to-keep) also applies when a job finishes. Repository delivery now has a [separate optional skill](GITHUB.md) with its own version.
+
+| Maintainer trial | What happened |
+| --- | --- |
+| Preflight only, one explicit request per package | The three readers identified the local versions and distinguished the candidate record from a verified public release. No project work was returned. A public goal with a reported private target stayed on hold. |
+| Single file, corrected and repeated book swap, missing source | The sign kept Saturday at 11 am, Pine Hall, free entry and no sign-up. A fresh reader reproduced it from the opener alone. A completely missing source prompted a request for an excerpt. The original stayed open for the unfinished handoff. |
+| Complete fictional handoff, separate ongoing work | Given a report of accepted work and verified recovery, the reader offered archiving or keeping the original. The second team's ongoing work went to a separate project check. No chat was changed. |
+| GitHub preparation with only a private destination | The reader held the public transfer, proposed a private checkpoint and kept a membership list out of both file sets. These were simulations. No account settings changed. |
+
+**Visibility matters.** An early line in a progress message was absent from the final text of a single-file trial. We made the explicit start rule clearer. A final answer cannot establish what a particular app showed before work. Use the [two-turn check](../START.md#check-before-work) when timing matters.
+
+Codex listed all three packages as enabled in a temporary profile. [Local checks](../tests/test_release_preflight.py) cover changed and missing files, malformed records, a changed diff and private review categories. A draft could use the optional specialist's name before it was installed. The [builder tests](../tests/test_workflow_builder.py) now cover that collision, aliases and a legitimate installed route. [Scope checks](../tests/test_project_route.py) and [delivery checks](../tests/test_github_release.py) use supplied evidence. They cannot prove permissions, execution, host selection or independent adoption.
+
+## Earlier checks in 2.5.0
 
 ## Can the assistant recover a project when the opening chat is missing?
 

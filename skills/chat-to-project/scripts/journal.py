@@ -57,10 +57,10 @@ def validate(row):
     fields = {"seq", "stage", "status", "evidence", "code"}
     if seq == 1:
         fields.update(("version", "start"))
-        require(row.get("version") in ("2.3.0", "2.4.0", "2.4.1", "2.5.0", "unknown"))
+        require(row.get("version") in ("2.3.0", "2.4.0", "2.4.1", "2.5.0", "2.6.0", "unknown"))
         require(row.get("start") in ("live", "late"))
         if row["start"] == "live":
-            require(row["version"] in ("2.4.0", "2.4.1", "2.5.0") and row.get("stage") == "intake")
+            require(row["version"] in ("2.4.0", "2.4.1", "2.5.0", "2.6.0") and row.get("stage") == "intake")
     if "unit" in row:
         fields.add("unit")
         require(type(row["unit"]) is int and 1 <= row["unit"] <= 99)

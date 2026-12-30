@@ -13,7 +13,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "dot-workflow-builder"
 ARCHIVE = ROOT / (NAME + ".zip")
-PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py")
+PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py",
+         "scripts/preflight.py")
 PRIVATE = r"(?i)(?:docs|drive)\.google\.com/|chatgpt\.com/(?:c|g)/|/workspace/|/mnt/data/|@gmail\.com"
 
 
@@ -234,7 +235,7 @@ class WorkflowBuilder(unittest.TestCase):
                 self.assertEqual(json.loads(field), name)
 
     def test_reject_reserved_and_unsafe_names(self):
-        for name in (NAME, "chat-to-project", "skill-creator", "skill-installer",
+        for name in (NAME, "chat-to-project", "dot-github-release", "skill-creator", "skill-installer",
                      "../outside", "two--parts", "a" * 65, ""):
             with self.subTest(name=name):
                 self.invoke(dict(self.packet, name=name), valid=False)
@@ -357,6 +358,7 @@ class WorkflowBuilder(unittest.TestCase):
 
     def test_system_conflicts(self):
         for peer, reason in (
+                (self.peer(aliases=["dot-github-release"]), "alias-collision"),
                 (self.peer(aliases=["workshop-sign"]), "alias-collision"),
                 (self.peer(intent="prepare-sign"), "trigger-collision"),
                 (self.peer(output="workshop-sign", scope="global", project=None), "output-collision"),
@@ -366,6 +368,14 @@ class WorkflowBuilder(unittest.TestCase):
             with self.subTest(reason=reason):
                 self.register(peer)
                 self.check_closed(self.packet, status="hold", reason=reason)
+
+    def test_existing_release_specialist_stays_in_the_inventory(self):
+        self.register(self.peer(name="dot-github-release", aliases=[], scope="global",
+                                project=None, role="specialist", intent="project-release",
+                                output="pull-request", invocation="automatic", implicit=True))
+        self.assertEqual(self.invoke(self.packet)["status"], "draft")
+        self.packet["routing"]["output"] = "pull-request"
+        self.check_closed(self.packet, status="hold", reason="output-collision")
 
     def test_project_parent_cannot_receive_another_projects_work(self):
         self.register(self.peer(project="another"))
