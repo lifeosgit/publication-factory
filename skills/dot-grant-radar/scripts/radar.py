@@ -1,11 +1,11 @@
-"""Grant Radar 0.1.0-beta.1. Pure proposal engine: no network, writes or submits."""
+"""Grant Radar 0.1.0-beta.2. Pure proposal engine: no network, writes or submits."""
 import hashlib
 import json
 import re
 import sys
 import unicodedata
 
-VERSION = "0.1.0-beta.1"
+VERSION = "0.1.0-beta.2"
 AXES = {"goal": 35, "deliverable": 30, "audience": 20, "method": 15}
 GATES = ("official_source", "intake_open", "deadline_known", "eligible",
          "terms_reviewed", "no_new_cost", "no_binding_terms", "privacy_cleared",
@@ -61,24 +61,43 @@ def freeze(profile):
                         ("sponsor", "program", "cycle", "applicant")}
     return digest(fixed), fixed
 
+def opaque(value):
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise ValueError("nonblank exact identifier required")
+    return value
+
+def context(doc, selected):
+    """Fingerprint of the entire supplied decision context except gate attestations.
+    This binds evidence to a snapshot; it does not authenticate a real ledger."""
+    return digest({"input": {k: v for k, v in doc.items() if k != "gates"},
+                   "selected": selected})
+
 def propose(doc):
-    ident = {k: norm(doc[k]) for k in ("project", "owner")}
+    ident = {k: opaque(doc[k]) for k in ("project", "owner")}
+    if doc.get("scope") != "project-only" or doc.get("caller") not in (
+            "owner", "coordinator", "chat-to-project") or doc.get("recipient") != doc.get("caller"):
+        raise ValueError("explicit private caller binding required")
+    revision = opaque(doc["ledger_revision"])
+    if not isinstance(doc["ledger"], list) or not isinstance(doc.get("aliases", []), list):
+        raise ValueError("ledger and aliases must be arrays")
     if doc.get("mode") != "draft":
         raise ValueError("beta supports draft mode only")
     result = dict(version=VERSION, **ident, state="HOLD", effects=0,
-                  write=False, submit=False, comparisons=[], prior=None, reasons=[])
+                  write=False, submit=False, comparisons=[], prior=None, reasons=[],
+                  ledger_revision=revision, coverage=doc.get("coverage"),
+                  input_digest=digest(doc), next_action="resolve-hold")
     aliases = alias_map(doc.get("aliases", []))
     candidate_key = key(doc["profile"]["intake"], aliases)
     result["intake"] = candidate_key
     rows = [r for r in doc["ledger"] if key(r, aliases) == candidate_key]
     if any(r.get("state") not in STATES or not isinstance(r.get("revision"), str)
-           or not r["revision"].strip() for r in rows):
+           or not r["revision"].strip() for r in doc["ledger"]):
         raise ValueError("invalid intake state or revision")
     if len(rows) > 1:
         result["reasons"].append("competing-intake-records")
         return result
     result["prior"] = rows[0]["state"] if rows else None
-    if doc.get("coverage") != "checked" or not doc.get("ledger_revision"):
+    if doc.get("coverage") != "checked":
         result["reasons"].append("incomplete-source-or-revision")
         return result
     if doc.get("conflicting_records") is not False:
@@ -96,9 +115,15 @@ def propose(doc):
         result["reasons"].append("profile-not-frozen-or-changed")
         return result
     options = doc["options"]
+    if not isinstance(options, list):
+        raise ValueError("options must be an array")
     names = [norm(o["id"]) for o in options]
     if len(options) < 2 or len(set(names)) != len(names) or "skip" in names:
         result["reasons"].append("distinct-alternatives-required")
+        return result
+    if sum(isinstance(o.get("evidence"), str) and bool(o["evidence"].strip())
+           for o in options) < 2:
+        result["reasons"].append("two-evidenced-alternatives-required")
         return result
     # Distinct names alone do not prove distinct work.
     work = [norm(o["work"]) for o in options]
@@ -107,7 +132,7 @@ def propose(doc):
         return result
     for option in options:
         eligible = isinstance(option.get("evidence"), str) and bool(option["evidence"].strip())
-        matched = {k: bool(set(tags(option[k])) & set(fixed[k])) for k in AXES}
+        matched = {k: set(fixed[k]).issubset(set(tags(option[k]))) for k in AXES}
         score = sum(AXES[k] for k in AXES if matched[k])
         good = eligible and matched["goal"] and matched["deliverable"] and score >= 80
         result["comparisons"].append({"id": norm(option["id"]), "score": score,
@@ -117,6 +142,7 @@ def propose(doc):
                        key=lambda x: (-x["score"], x["id"]))
     if not shortlist:
         result["state"] = "SKIP"
+        result["next_action"] = "leave-intake-unchanged"
         result["reasons"].append("no-evidenced-fit")
         return result
     if len(shortlist) > 1 and shortlist[0]["score"] == shortlist[1]["score"]:
@@ -124,8 +150,10 @@ def propose(doc):
         return result
     result["selected"] = shortlist[0]["id"]
     gates = doc.get("gates", {})
+    expected_context = context(doc, result["selected"])
+    result["gate_context"] = expected_context
     missing = [g for g in GATES if not isinstance(gates.get(g), dict)
-               or gates[g].get("pass") is not True or
+               or gates[g].get("pass") is not True or gates[g].get("context") != expected_context or
                not isinstance(gates[g].get("evidence"), str) or not gates[g]["evidence"].strip()]
     if missing:
         result["reasons"].append("required-gates-not-demonstrated")
@@ -133,15 +161,28 @@ def propose(doc):
         return result
     result["state"] = "DRAFT"
     result["proposed_action"] = "review-existing-intake" if rows else "review-new-intake"
+    result["next_action"] = result["proposed_action"]
     result["reasons"].append("beta-draft-only")
     return result
+
+def strict_json(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            if k in out:
+                raise ValueError("duplicate JSON key")
+            out[k] = v
+        return out
+    def reject(value):
+        raise ValueError("nonfinite JSON value")
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject)
 
 def main():
     try:
         raw = sys.stdin.buffer.read(1_048_577)
         if len(raw) > 1_048_576:
             raise ValueError("input too large")
-        doc = json.loads(raw)
+        doc = strict_json(raw)
         if len(sys.argv) == 2 and sys.argv[1] == "freeze":
             h, profile = freeze(doc)
             response = {"profile_digest": h, "profile": profile}
