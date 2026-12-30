@@ -1,6 +1,16 @@
 # Chat to Project
 
-**Find the decision you need, update the work it affects and pick up where you left off.** Start in the conversation you want to use. Keep the original. You can get a draft without installing anything.
+Turn a long conversation into a project brief, reusable instructions and a useful first result. Keep the original chat. Continue later with the corrected decisions intact.
+
+**Paste one line into ChatGPT, dot or Codex.**
+
+```text
+Install Chat to Project for me and check it. If you cannot install it, use it here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+```
+
+[Installation help](../START.md) · [Try without installing](Chat-to-Project.md) · [Examples and checks](TRY.md) · [Release data for agents](release.json)
+
+## Which job do you need?
 
 | Before | Ask in the chat | What you get |
 | --- | --- | --- |
@@ -15,17 +25,19 @@ These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or
 
 **[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
 
-Free · MIT · Version 2.1.0 · No code, extra server or GitHub account needed to try it
+Free · MIT · Version 2.2.0 · No code, extra server or GitHub account needed to try it
 
 ## Ask in your own words
 
+We tested automatic selection in **English and Russian** for reviewing a conversation and updating a project. See [the test record](EVIDENCE.md).
+
 After installation, try **“Review this thread”** to list decisions and unfinished work. Ask **“What from this chat belongs in the existing project?”** for just the changes. Ask **“Turn this into a project”** for the full setup. A direct **CTP** command in a work conversation requests an audit. Use the same intent in your own language.
 
-The host chooses whether to load the skill. If you need certainty, select Chat to Project explicitly or name it in your request. In Codex use `$chat-to-project`. A quoted example, a Git branch question or a request to translate a sentence should stay with that task. The skill cannot monitor other chats or recover inaccessible history.
+The host chooses whether to load the skill. If it misses your request, select Chat to Project with `@` where available. In Codex use `$chat-to-project`. Some CLI versions see only the skill name and location during initial selection. [How selection works](https://learn.chatgpt.com/docs/build-skills). A quoted example, a Git branch question or a request to translate a sentence should stay with that task. The skill cannot monitor other chats or recover inaccessible history.
 
 ## Install once for repeat use
 
-Review the contents first. Choose one route per host. Availability depends on the account, workspace and computer. Installing a workflow does not give it your history or project permissions.
+Try [the one-link guide](../START.md) first. If your assistant cannot finish installation, use the matching route below. Review the contents first. Choose one route per host. Availability depends on the account, workspace and computer. Installing a workflow does not give it your history or project permissions.
 
 | Where you work | Setup | Check in a new conversation |
 | --- | --- | --- |
@@ -41,7 +53,13 @@ Review the contents first. Choose one route per host. Availability depends on th
 
 > Use Chat to Project. Process this thread. Recover the decisions and open work, check what we can reuse and give me the first useful result. Leave the source in place.
 
-The skill includes the complete single-file workflow. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. For a fresh start bring the latest private handoff. A saved skill does not retain your work.
+### If you want to give feedback
+
+After a successful task, your assistant can ask what worked or what to change. You can skip it. A positive answer does not post anything. If you want to share, review the exact English comment, public destination and account. Only an explicit approval of that preview allows one post. A connected assistant with GitHub write access can submit and verify the link. Otherwise you get text to paste. [Privacy, feedback and retests](../FEEDBACK.md#chat-to-project).
+
+### Included tools
+
+The skill includes the complete single-file workflow. An optional [feedback check](../skills/chat-to-project/scripts/feedback.py) compares a proposed public post with the approved version offline. It never contacts GitHub. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. For a fresh start bring the latest private handoff. A saved skill does not retain your work.
 
 To update, compare the [change history](../CHANGELOG.md) with the installed version, keep the previous package and replace only that copy. Run the fresh-chat check again. If it fails, restore the previous version and keep the original conversation. Removing the skill leaves your project and drafts alone.
 
