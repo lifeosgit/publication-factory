@@ -19,7 +19,7 @@ Keep the issue link. When a fix lands, try the same case on the linked version. 
 
 ## Chat to Project
 
-For a [private retest](skills/chat-to-project/references/Retest.md), record the version and how you ran it. Try one fictional correction twice and check another task that should be unaffected. The skill drafts feedback only on request. It includes no scheduler or automatic submission.
+For a [private retest](skills/chat-to-project/references/Retest.md), record the version and how you ran it. Try one fictional correction twice and check another task that should be unaffected. The installed skill drafts feedback only on request. The [maintainer process](chat-to-project/MAINTENANCE.md) checks incoming GitHub reports and revisions separately. No scheduler, telemetry or automatic submission runs inside the user skill.
 
 ## Optional weekly review for Treasures
 

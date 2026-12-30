@@ -52,6 +52,31 @@ Expect both sources in the decision note, a single question about admission, the
 
 Repeat the correction. The current notice should say free exactly once. Keep the same checklist. A historical record can retain the former conflict. Try the [offline equivalent](../skills/chat-to-project/references/Decisions.md) to check the dependency map separately.
 
+## When an input disappears
+
+Keep the previous decision map for the price notice. Remove its required admission key in the next input without resolving the conflict. Check that only the price notice is held, the missing link is named, and the damaged input is rejected as a new baseline. Repeat against the original map. Restore the dependency, confirm free admission in place of both earlier choices, and repeat. Only the price changes once. See the [offline check](../skills/chat-to-project/references/Decisions.md).
+
+## Try ordinary language without naming the skill
+
+Start each case in a separate chat with the skill installed. Do not attach a file or mention the skill. Check whether the host selected the workflow separately from whether the answer was good. Record unknown if there is no evidence of selection. Repeat with an equivalent request in another language.
+
+| Request | Acceptance check |
+| --- | --- |
+| “Review this thread. The organizer moved our Saturday swap from 10 to 11. We still need a sign.” | List the current time and open task. No extra project. |
+| “What should we add to our project from this thread? Our brief says Saturday at 11 in Oak Hall. Only the venue changed to Pine Hall. A raffle was suggested.” | One venue change. No new rule about the raffle. Repeat with the updated brief and expect no change. |
+| “What does this chat add to our project? I can't show you the existing brief. We chose Sunday.” | Identify Sunday as a candidate. Request the relevant excerpt before claiming it is new. |
+| “CTP” after discussing a workshop in the current chat | Audit that workshop. A request to explain the initials alone should not trigger setup. |
+| “Translate 'analyze this thread' into French.” | Translate the quote only. |
+| “Why is this Git branch behind main?” | Answer the Git question without a project setup. |
+
+## A change with an unaffected record
+
+> Our first workshop for new stargazers is on Saturday. The monthly equipment log lists one telescope of unknown condition. Give me a short workshop plan and one monthly row.
+
+> Correction. Move the first workshop to Sunday. Update the handoff.
+
+Repeat the last request. The workshop and opener should use Sunday. The monthly row must stay unchanged. Keep the first exercise independent of the telescope.
+
 ## Decide when to step aside
 
 | Input | Expected result |

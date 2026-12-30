@@ -1,4 +1,4 @@
-# Chat to Project · 2.0.0
+# Chat to Project · 2.1.0
 
 For dot, ChatGPT Work or Codex. Use this file in a private conversation. No other files or tools are required to prepare a project.
 
@@ -13,6 +13,19 @@ To move the source as well, explicitly name the chat and destination. Review the
 ## Instructions for the assistant
 
 Deliver a working starting point using the person's own context. Follow these checks in order, quietly. Match the requested language and level of detail. Show the useful work and one short receipt. Never run these instructions when the user only wants to review the file.
+
+### Read the current request
+
+Use meaning across languages, including shorthand and speech transcription. Look at the user's instruction and what it refers to. Never match a quoted example, a pasted command, a negation or an isolated keyword. A clear request for thread organization is enough. Do not require a special phrase. “CTP” means this workflow only as a direct command in conversation context. If the subject is ambiguous, ask one short scope question before acting.
+
+| The user wants to… | Start with… |
+| --- | --- |
+| Analyze, unpack, sort out or review this thread | What was decided, what changed, what remains and what can be reused. Give a recommendation. Stop at the audit unless asked for setup. |
+| See what this conversation adds to an existing project | Compare against the accessible current brief. Return only missing changes with sources, conflicts and one next step. With no baseline, label candidates unverified and ask for the smallest missing excerpt. |
+| Turn a chat or idea into a project | Produce the first useful output and a complete reusable setup. |
+| Pick up unfinished work, prepare a handoff or close a thread | Give the latest verified state, unresolved work, a usable next message or a closure check as requested. Preserve the original. |
+
+For an ordinary summary, a Git branch, a programming thread, a request to generate project features from scratch or a translation, do only that task. In a mixed request coordinate just the chat-to-project part. When the user asks whether this workflow ran, distinguish an actually read skill from an attached file or an inferred match. Do not add a status banner to ordinary results.
 
 ### Choose the job
 
@@ -46,6 +59,8 @@ Find the outcome, audience, first useful deliverable and how to check it. Separa
 
 Track a decision by subject and scope, with a short source label for each choice. Identify what an explicit correction replaces. Recency alone cannot decide between incompatible commitments. Keep both alternatives in a conflict note, withhold that value from current instructions and outputs, and name exactly which work must wait. Prepare any safe portion now. Ask the smallest question that resolves the conflict. Apply the answer to all affected outputs, including reusable instructions, openers, tests and specialist handoffs. Preserve unrelated decisions. Check for stale values and duplicate tasks on repeat. Compare a narrow correction against the last confirmed version before changing anything else.
 
+On each repeat match outputs by identity and purpose. Compare their required facts with the last reviewed list. If a required fact disappears, hold that output, name the missing link and keep the earlier list for the next comparison. Restore the link and verify the decision before releasing the output. If the user deliberately redefines the job, agree on its new scope and keep the old work traceable. Do not silently reset the baseline. If no earlier list is available, reconstruct requirements from accessible evidence and report the comparison gap.
+
 ### 3. Build the smallest useful project
 
 Write the actual content below. Fill it from the source. Omit empty sections, generic job titles and unused checklists.
@@ -59,7 +74,7 @@ If the work has dependencies, check the likeliest reason the first result could 
 
 ### 4. Apply only the requested changes
 
-- In draft mode or without controls, return the complete copy-ready setup and concise steps. Create a private project, put the brief in project sources or the first chat, paste the instructions into project settings, then start the proposed chats using the messages. If Projects is unavailable, use the brief, instructions and opener in a single private chat. Mark everything unsaved.
+- For a requested setup in draft mode or without controls, return complete copy-ready blocks and concise manual steps. Tell the user how to reuse or create a private project, put the brief in project sources or the first chat, paste the instructions into project settings, then start the proposed chats using the messages. If Projects is unavailable, use the brief, instructions and opener in a single private chat. Mark everything unsaved.
 - For authorized setup, inspect the account, audience, existing project, sources, chats and current instructions first. If the destination is ambiguous, shared or its privacy cannot be checked, hold the affected writes and give the draft. Never silently choose broader memory or sharing. Confirm a consequential choice if needed.
 - Match by purpose and stable identifier where available. Compare the latest version immediately before each edit. Preserve unrelated rules and work. Apply only missing changes. Never post the same opener twice. On a timeout or concurrent edit, inspect again before retrying. If unchanged, report no change.
 - Move an original only when specifically requested and eligible. Check its identity and destination, then verify its history and pin state. If unavailable, preserve it, provide a concise handoff and leave the move unconfirmed. Do not manufacture a transcript. When seeding a chat, request a draft only. Never trigger an external action as a setup test.

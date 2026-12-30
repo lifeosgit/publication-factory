@@ -86,11 +86,16 @@ def plan(data):
             raise ValueError("An earlier output is missing. Reconcile the scope first.")
 
     held, ready, missing, changed, unchanged = {}, [], set(), [], []
+    removed = {}
     for ref, inputs in sorted(signatures.items()):
-        blocked = sorted(inputs.keys() - current.keys())
+        lost = old_signatures.get(ref, {}).keys() - inputs.keys()
+        if lost:
+            removed[ref] = sorted(lost)
+        unresolved = inputs.keys() - current.keys()
+        blocked = sorted(unresolved | lost)
         if blocked:
             held[ref] = blocked
-            missing.update(key for key in blocked if key not in conflicts)
+            missing.update(unresolved - conflicts.keys())
         else:
             ready.append(ref)
         if old_signatures.get(ref) == inputs:
@@ -98,7 +103,8 @@ def plan(data):
         else:
             changed.append(ref)
     return dict(current=current, conflicts=conflicts, missing=sorted(missing),
-                ready=ready, held=held, changed=changed, unchanged=unchanged)
+                ready=ready, held=held, changed=changed, unchanged=unchanged,
+                removed_needs=removed, accept_baseline=not removed)
 
 
 def unique_fields(pairs):
