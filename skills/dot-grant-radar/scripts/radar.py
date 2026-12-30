@@ -1,0 +1,160 @@
+"""Grant Radar 0.1.0-beta.1. Pure proposal engine: no network, writes or submits."""
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+
+VERSION = "0.1.0-beta.1"
+AXES = {"goal": 35, "deliverable": 30, "audience": 20, "method": 15}
+GATES = ("official_source", "intake_open", "deadline_known", "eligible",
+         "terms_reviewed", "no_new_cost", "no_binding_terms", "privacy_cleared",
+         "facts_evidenced", "authorship_allowed", "no_overlap")
+BLOCKING = {"SENT", "INQUIRY_SENT", "SUBMITTING", "UNKNOWN_EFFECT", "RECEIPT",
+            "REJECTED", "AWARDED", "DECISION_PENDING", "OVERLAP_HOLD", "RECONCILE_REQUIRED"}
+STATES = BLOCKING | {"DISCOVERED", "HOLD", "DRAFT", "SKIP"}
+
+def norm(value):
+    if not isinstance(value, str):
+        raise ValueError("expected string")
+    v = " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold()))
+    if not v:
+        raise ValueError("empty identity or tag")
+    return v
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+def key(record, aliases):
+    sponsor, family, cycle, applicant = (norm(record[k]) for k in
+                                          ("sponsor", "program", "cycle", "applicant"))
+    family = aliases.get((sponsor, family), family)
+    return "::".join((sponsor, family, cycle, applicant))
+
+def alias_map(rows):
+    aliases = {}
+    for row in rows:
+        a = norm(row["sponsor"]), norm(row["alias"])
+        target = norm(row["canonical"])
+        if not isinstance(row.get("evidence"), str) or not row["evidence"].strip():
+            raise ValueError("alias evidence required")
+        if a in aliases and aliases[a] != target:
+            raise ValueError("conflicting alias")
+        aliases[a] = target
+    for (sp, a), target in aliases.items():
+        if (sp, target) in aliases and aliases[(sp, target)] != target:
+            raise ValueError("alias chain or cycle must be reconciled")
+    return aliases
+
+def tags(value):
+    if not isinstance(value, list) or not value:
+        raise ValueError("nonempty tag array required")
+    return sorted({norm(x) for x in value})
+
+def freeze(profile):
+    if not isinstance(profile.get("evidence"), str) or not profile["evidence"].strip():
+        raise ValueError("sponsor profile evidence required")
+    fixed = {k: tags(profile[k]) for k in AXES}
+    fixed["evidence"] = profile["evidence"].strip()
+    fixed["intake"] = {k: norm(profile["intake"][k]) for k in
+                        ("sponsor", "program", "cycle", "applicant")}
+    return digest(fixed), fixed
+
+def propose(doc):
+    ident = {k: norm(doc[k]) for k in ("project", "owner")}
+    if doc.get("mode") != "draft":
+        raise ValueError("beta supports draft mode only")
+    result = dict(version=VERSION, **ident, state="HOLD", effects=0,
+                  write=False, submit=False, comparisons=[], prior=None, reasons=[])
+    aliases = alias_map(doc.get("aliases", []))
+    candidate_key = key(doc["profile"]["intake"], aliases)
+    result["intake"] = candidate_key
+    rows = [r for r in doc["ledger"] if key(r, aliases) == candidate_key]
+    if any(r.get("state") not in STATES or not isinstance(r.get("revision"), str)
+           or not r["revision"].strip() for r in rows):
+        raise ValueError("invalid intake state or revision")
+    if len(rows) > 1:
+        result["reasons"].append("competing-intake-records")
+        return result
+    result["prior"] = rows[0]["state"] if rows else None
+    if doc.get("coverage") != "checked" or not doc.get("ledger_revision"):
+        result["reasons"].append("incomplete-source-or-revision")
+        return result
+    if doc.get("conflicting_records") is not False:
+        result["reasons"].append("authority-unresolved")
+        return result
+    if doc.get("active_run") is not False:
+        result["reasons"].append("active-or-unknown-run")
+        return result
+    if rows and (rows[0]["state"] in BLOCKING or rows[0].get("unknown_effect") is not False):
+        result["reasons"].append("reconcile-prior-effect")
+        return result
+    frozen, fixed = freeze(doc["profile"])
+    result["profile_digest"] = frozen
+    if doc.get("profile_digest") != frozen:
+        result["reasons"].append("profile-not-frozen-or-changed")
+        return result
+    options = doc["options"]
+    names = [norm(o["id"]) for o in options]
+    if len(options) < 2 or len(set(names)) != len(names) or "skip" in names:
+        result["reasons"].append("distinct-alternatives-required")
+        return result
+    # Distinct names alone do not prove distinct work.
+    work = [norm(o["work"]) for o in options]
+    if len(set(work)) != len(work):
+        result["reasons"].append("duplicate-work-alternatives")
+        return result
+    for option in options:
+        eligible = isinstance(option.get("evidence"), str) and bool(option["evidence"].strip())
+        matched = {k: bool(set(tags(option[k])) & set(fixed[k])) for k in AXES}
+        score = sum(AXES[k] for k in AXES if matched[k])
+        good = eligible and matched["goal"] and matched["deliverable"] and score >= 80
+        result["comparisons"].append({"id": norm(option["id"]), "score": score,
+                                       "candidate": good, "matches": matched})
+    result["comparisons"].append({"id": "skip", "score": 0, "candidate": False})
+    shortlist = sorted((x for x in result["comparisons"] if x["candidate"]),
+                       key=lambda x: (-x["score"], x["id"]))
+    if not shortlist:
+        result["state"] = "SKIP"
+        result["reasons"].append("no-evidenced-fit")
+        return result
+    if len(shortlist) > 1 and shortlist[0]["score"] == shortlist[1]["score"]:
+        result["reasons"].append("unresolved-tie")
+        return result
+    result["selected"] = shortlist[0]["id"]
+    gates = doc.get("gates", {})
+    missing = [g for g in GATES if not isinstance(gates.get(g), dict)
+               or gates[g].get("pass") is not True or
+               not isinstance(gates[g].get("evidence"), str) or not gates[g]["evidence"].strip()]
+    if missing:
+        result["reasons"].append("required-gates-not-demonstrated")
+        result["missing_gates"] = missing
+        return result
+    result["state"] = "DRAFT"
+    result["proposed_action"] = "review-existing-intake" if rows else "review-new-intake"
+    result["reasons"].append("beta-draft-only")
+    return result
+
+def main():
+    try:
+        raw = sys.stdin.buffer.read(1_048_577)
+        if len(raw) > 1_048_576:
+            raise ValueError("input too large")
+        doc = json.loads(raw)
+        if len(sys.argv) == 2 and sys.argv[1] == "freeze":
+            h, profile = freeze(doc)
+            response = {"profile_digest": h, "profile": profile}
+        elif len(sys.argv) == 2 and sys.argv[1] == "propose":
+            response = propose(doc)
+        else:
+            raise ValueError("usage: radar.py freeze|propose < input.json")
+        print(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2))
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        # Do not echo potentially private input in an error message.
+        print(json.dumps({"state": "INVALID", "reason": type(exc).__name__,
+                          "write": False, "submit": False, "effects": 0}))
+        raise SystemExit(2)
+
+if __name__ == "__main__":
+    main()
