@@ -1,8 +1,16 @@
-# What we checked in 2.2.0
+# What we checked in 2.2.1
 
 All scenarios below use invented details. These are maintainer tests. We have no independent user result to report for these examples.
 
-## Selection and feedback
+## A missed invitation after a completed draft
+
+In [2.2.0](https://github.com/lifeosgit/publication-factory/pull/13), an assistant loaded the skill and produced a correct clothes exchange sign but omitted the feedback question. Another request did include it. We added a final response check and an [offline decision](../skills/chat-to-project/references/Retest.md#check-the-ending) that takes task status and invitation history without reading the conversation.
+
+With the updated standalone file, a new assistant gave the corrected book swap sign and asked once outside the copy. We declined, changed the venue and repeated the change. No further invitation appeared. A fresh conversation that received only the handoff returned the Pine Hall sign without a feedback question. An inaccessible source prompted a request for the missing facts.
+
+A separate run never selected a skill. Hosts still control selection and final wording. These trials cannot establish that every chat will load the skill or ask the question. [Select the skill directly](README.md#ask-in-your-own-words) if needed.
+
+## Selection and feedback in 2.2.0
 
 Two pairs of requests used the same intent in different languages. We did not name the skill. Each assistant reported loading 2.2.0. These separate Work sessions tell us how those examples behaved. Other accounts may differ.
 

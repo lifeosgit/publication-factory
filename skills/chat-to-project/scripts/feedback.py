@@ -45,6 +45,26 @@ def validate(draft, allow_missing=False):
     require(all(c.isprintable() or c == "\n" for c in body))
 
 
+FINISH = {
+    "stage": {"finish"},
+    "result": {"completed", "requested_draft", "incomplete", "failed"},
+    "invitation": {"new", "asked", "declined"},
+    "context": {"ordinary", "test", "repeat", "sensitive", "strict", "no_extras"},
+}
+QUESTION = "Did this work for you, or would you change something? I can draft a GitHub review for your approval."
+
+
+def finish(data):
+    """Suggest one local question without taking feedback or granting approval."""
+    require(isinstance(data, dict) and set(data) == set(FINISH))
+    for key, allowed in FINISH.items():
+        require(data[key] in allowed)
+    if (data["result"] in {"completed", "requested_draft"}
+            and data["invitation"] == "new" and data["context"] == "ordinary"):
+        return {"result": "ask_once", "question": QUESTION}
+    return {"result": "skip"}
+
+
 def compare(data):
     require(isinstance(data, dict) and set(data) <= OPTIONS.keys() | {"draft", "approved"})
     for key, allowed in OPTIONS.items():
@@ -74,7 +94,10 @@ if __name__ == "__main__":
         raw = sys.stdin.buffer.read(65_537)
         require(len(raw) <= 65_536)
         packet = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
-        print(json.dumps({"result": compare(packet)}))
+        if isinstance(packet, dict) and packet.get("stage") == "finish":
+            print(json.dumps(finish(packet)))
+        else:
+            print(json.dumps({"result": compare(packet)}))
     except (ValueError, KeyError, TypeError, RecursionError):
         print("Invalid feedback input. Keep the draft private.", file=sys.stderr)
         sys.exit(2)

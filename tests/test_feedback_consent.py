@@ -77,3 +77,31 @@ class FeedbackConsent(unittest.TestCase):
                        dict(self.once, authorized=True), b"\xff", b"x" * 65_537,
                        json.dumps(self.once).replace('"issue": 0', '"issue": 2, "issue": 0').encode()):
             self.check(packet)
+
+    def test_completed_draft_gets_one_private_question(self):
+        packet = dict(stage="finish", result="requested_draft", invitation="new",
+                      context="ordinary")
+        proc = subprocess.run([sys.executable, "-I", HELPER], input=json.dumps(packet),
+                              text=True, capture_output=True, timeout=5, check=True)
+        reply = json.loads(proc.stdout)
+        self.assertEqual(reply["result"], "ask_once")
+        self.assertIn("GitHub", reply["question"])
+        self.assertEqual(reply["question"].count("?"), 1)
+        for key, values in (("result", ["incomplete", "failed"]),
+                            ("invitation", ["asked", "declined"]),
+                            ("context", ["test", "repeat", "sensitive", "strict", "no_extras"])):
+            for value in values:
+                self.check(dict(packet, **{key: value}), "skip")
+        self.check(dict(packet, result="unknown"))
+        self.check(dict(packet, draft=self.draft, consent="post_once"))
+
+    def test_other_completed_work_uses_the_same_invitation(self):
+        record = dict(stage="finish", result="completed", invitation="new",
+                      context="ordinary")
+        response = subprocess.run([sys.executable, "-I", HELPER], input=json.dumps(record),
+                                  text=True, capture_output=True, timeout=5, check=True)
+        question = json.loads(response.stdout)["question"]
+        entry = HELPER.parents[1] / "SKILL.md"
+        core = entry.parent / "references/Chat-to-Project.md"
+        self.assertIn(question, entry.read_text())
+        self.assertIn(question, core.read_text())

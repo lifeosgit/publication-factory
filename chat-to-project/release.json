@@ -1,6 +1,6 @@
 {
   "name": "chat-to-project",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "license": "MIT",
   "repository": "https://github.com/lifeosgit/publication-factory",
   "summary": "Turn a conversation into a project brief, decisions, tasks and a handoff.",
@@ -21,15 +21,15 @@
   "evidence": "chat-to-project/EVIDENCE.md",
   "feedback": "FEEDBACK.md",
   "archive": "chat-to-project.zip",
-  "archive_sha256": "554b0874391b1041ac43abb0c249707b18c0a793269d696fd946ad2c1bb954d0",
+  "archive_sha256": "eb2f2dc3232e32f03bf3d2d957cc1002977e903c560624a91925f11060dec55f",
   "files_sha256": {
-    "chat-to-project/SKILL.md": "ac1682a1678de37d75fa217f14c5a0e3cff67d7524df885e0c821c80d74857c5",
+    "chat-to-project/SKILL.md": "9f2f6b4ffb06fff289882f4af97bde3bad957178b6bf11de0df736fab4636575",
     "chat-to-project/agents/openai.yaml": "ab32a8c8c2f9601c1cf55b83e2eedf6d35a7031d02f89e2509d14a02b237f6f1",
-    "chat-to-project/references/Chat-to-Project.md": "114f7362297bcb7091e5a447c16b18564c6309fbb0694734b972bcd8d515cb26",
+    "chat-to-project/references/Chat-to-Project.md": "18161880ec641021f1bbcdf72ee98fc351de80596524ed1e8247b8b2b7b835a1",
     "chat-to-project/references/Decisions.md": "f605240fb2c8e6f494a07de5f84ccee62edcb37002ed68a4332634deb25a104f",
-    "chat-to-project/references/Retest.md": "5a313bc1697b30a6d625945a0b4ad55e22d75edb852e142b9d3229e21500b38e",
+    "chat-to-project/references/Retest.md": "90db24c3bb9b07afc3dfade71f12521ab65d33a221d28449dc4fc26c77b70b04",
     "chat-to-project/references/Routes.md": "0c96f07e7210eed281426e00a91b34855e8d167ba31b898cb0e937d4b25a547d",
-    "chat-to-project/scripts/feedback.py": "8654dc0324af6b4391329c84b6d0b47893d2df79ba36560e2e7454c789e2b8f5",
+    "chat-to-project/scripts/feedback.py": "f1ecb3ef30717b5e1880b51d306a47f14bd2ba3229678678722df936921d1bbb",
     "chat-to-project/scripts/plan.py": "abfad25b74602db177114ffd272b546e9aa3a3e291639015a56191020181627e"
   }
 }
