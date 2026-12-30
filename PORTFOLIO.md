@@ -17,6 +17,10 @@ Bring something you already have. Pick one file and use it in a private chat. Ea
 
 **Just need one stage of Treasures 0.4.0?** Download [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md). Try [reserving one copy shared by two bundles](examples/treasures/DEMO.md#two-bundles-one-shared-copy).
 
+## Experimental beta candidate
+
+[**Grant Radar 0.1.0-beta.2**](grant-radar/README.md) — private sponsor-fit analysis, intake reconciliation and draft decisions. [Try a fictional case](grant-radar/TRY.md). Review-only preview; no hosting certification or live submissions. See [the beta gate](grant-radar/BETA.md) and [PR #20](https://github.com/lifeosgit/publication-factory/pull/20) for evidence and outstanding trials.
+
 ## Help shape the next version
 
 A useful report can be as short as “I changed the place. The brief changed but the sign kept the old address.” Use fictional details only. Search for a matching issue and add a comment, or start with one of the forms.
