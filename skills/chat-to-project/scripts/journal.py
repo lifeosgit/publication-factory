@@ -9,6 +9,8 @@ import sys
 
 CODES = {
     "intake": "audit compare setup resume closure mixed",
+    "discovery": "search lead identified ambiguous read partial-source exhausted",
+    "repair": "audit owner competing-copy stale-view active-run fix rollback retest",
     "decisions": "settled conflict missing superseded",
     "scope": "draft approved denied project global collision partial-inventory checked-inventory",
     "dispatch": "parent builder specialist fallback reuse route-mismatch",
@@ -20,7 +22,8 @@ CODES = {
 }
 GAPS = {"gap", "timeout", "interrupted", "unavailable", "unknown"}
 PROBLEMS = GAPS | {"route-mismatch", "duplicate", "mismatch", "stale", "conflict",
-                   "collision", "partial-inventory", "blocked", "missing"}
+                   "collision", "partial-inventory", "blocked", "missing", "ambiguous", "partial-source",
+                   "competing-copy", "stale-view", "active-run"}
 STATUSES = {"attempt", "ok", "hold", "failed", "partial", "recovered", "skip"}
 EVIDENCE = {"observed", "readback", "simulated", "reported", "unknown"}
 DIGEST_PREFIX = b'{"sha256":"'
@@ -54,10 +57,10 @@ def validate(row):
     fields = {"seq", "stage", "status", "evidence", "code"}
     if seq == 1:
         fields.update(("version", "start"))
-        require(row.get("version") in ("2.3.0", "2.4.0", "2.4.1", "unknown"))
+        require(row.get("version") in ("2.3.0", "2.4.0", "2.4.1", "2.5.0", "unknown"))
         require(row.get("start") in ("live", "late"))
         if row["start"] == "live":
-            require(row["version"] in ("2.4.0", "2.4.1") and row.get("stage") == "intake")
+            require(row["version"] in ("2.4.0", "2.4.1", "2.5.0") and row.get("stage") == "intake")
     if "unit" in row:
         fields.add("unit")
         require(type(row["unit"]) is int and 1 <= row["unit"] <= 99)
@@ -208,7 +211,7 @@ def summary(rows, interrupted=False):
         f"{value} {sum(row[key] == value for row in rows)}"
         for key, value in (("status", "hold"), ("status", "failed"), ("status", "recovered"),
                            ("stage", "correction"), ("code", "duplicate"), ("code", "route-mismatch"))))
-    missing = [key for key in CODES if key not in latest and key not in ("repeat", "correction")]
+    missing = [key for key in CODES if key not in latest and key not in ("repeat", "correction", "repair")]
     if missing:
         lines.append("Unrecorded stages (may be inapplicable) — " + ", ".join(missing))
     if interrupted:

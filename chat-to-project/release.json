@@ -1,13 +1,14 @@
 {
   "name": "chat-to-project",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "license": "MIT",
   "repository": "https://github.com/lifeosgit/publication-factory",
-  "summary": "Turn a conversation into a project brief, decisions, tasks and a handoff.",
+  "summary": "Recover project context, assemble a private project or repair an existing workflow.",
   "examples": [
     "Review this thread",
     "What changed in the project?",
-    "Turn this conversation into a project"
+    "Turn this conversation into a project",
+    "Repair this existing project"
   ],
   "hosts": [
     "dot in ChatGPT",
@@ -19,34 +20,40 @@
   "single_file": "chat-to-project/Chat-to-Project.md",
   "checks": "chat-to-project/TRY.md",
   "evidence": "chat-to-project/EVIDENCE.md",
+  "discovery": "skills/chat-to-project/references/Discovery.md",
+  "repair": "skills/chat-to-project/references/Project-Repair.md",
   "journal": "skills/chat-to-project/references/Journal.md",
   "feedback": "FEEDBACK.md",
   "archive": "chat-to-project.zip",
   "companion": {
     "name": "dot-workflow-builder",
-    "version": "2.4.1",
+    "version": "2.5.0",
     "skill": "skills/dot-workflow-builder",
     "summary": "Create a private skill draft from a recurring process with fictional tests.",
     "archive": "dot-workflow-builder.zip",
-    "archive_sha256": "87c90d833ac5a1eb1b128f2fbde6a0d7c4b7ec414b172daf740f60578ec92eda",
+    "archive_sha256": "3a139514be5aaa0b0038508bfc7ef7d24e515ab0b11d85e89df13c484d0bf18c",
     "files_sha256": {
-      "dot-workflow-builder/SKILL.md": "29c49440ba8ea41024c59cdc56684b4623853717e5d36ab20d9378365595d727",
+      "dot-workflow-builder/SKILL.md": "6e2ffa0f15829bf048c7caecc73c362f7da8cd237b1992504c57f39fedd8774c",
       "dot-workflow-builder/agents/openai.yaml": "bf4ab4cb3b9723795a55ff31c98edc7afd19cc74e5409f52cb67991f3fb82f6a",
       "dot-workflow-builder/references/Build.md": "892de8943a6a714d274232f3bf96cdd530f65d4cea51a0225d8857058d239db7",
       "dot-workflow-builder/scripts/build.py": "b554b6864141082958e3f09b914e1c7c89957552ff775ce768f6b2c7b5645733"
     }
   },
-  "archive_sha256": "8c41879db9e54770f9f055f120e4ba01c2187f57d835518701a5cd599b950862",
+  "archive_sha256": "62166291d8a94dcf90100c85f01ca55d458e6f543211aaa349682ff5bd5846a5",
   "files_sha256": {
-    "chat-to-project/SKILL.md": "939d3fcf1ad5f07779dff1f0d7aca4913ed2cae84f6106679fc5c66fa27d8a0d",
+    "chat-to-project/SKILL.md": "975fd04b73e43fadc3d4025ad6d94a9ccd7b6599f800b0f5fd8b2db6f551395d",
     "chat-to-project/agents/openai.yaml": "ab32a8c8c2f9601c1cf55b83e2eedf6d35a7031d02f89e2509d14a02b237f6f1",
-    "chat-to-project/references/Chat-to-Project.md": "4bed6b992328449d30d3e53eecc686f98f863f29f69e07a4b1ea1acdca2e08c5",
+    "chat-to-project/references/Chat-to-Project.md": "56c3d282763d48220e184ec44504d00e09dabb374bcbbb72f5a94fdfdb813991",
     "chat-to-project/references/Decisions.md": "f605240fb2c8e6f494a07de5f84ccee62edcb37002ed68a4332634deb25a104f",
-    "chat-to-project/references/Journal.md": "9a72f8ed1d95a51b276ea439488a1d1e6a5dde3f01ff9e86c62696d8216a9546",
+    "chat-to-project/references/Discovery.md": "fa1d7cc149902817cf0430e00f0aae82da6177fca798290894c88a14fe28205e",
+    "chat-to-project/references/Journal.md": "339f9c526a71b03bfe6348fac3e6f46852300c53740f7843a69d6bd5ed2f2d01",
+    "chat-to-project/references/Project-Repair.md": "2f6c6460f75f534d04c51e97dddd15f0fc923a83eff6606284918b66db64cd67",
     "chat-to-project/references/Retest.md": "90db24c3bb9b07afc3dfade71f12521ab65d33a221d28449dc4fc26c77b70b04",
-    "chat-to-project/references/Routes.md": "0c96f07e7210eed281426e00a91b34855e8d167ba31b898cb0e937d4b25a547d",
+    "chat-to-project/references/Routes.md": "69f7c13f499878bb72a83512c62f3b561e15ca16b2ec279b676a05c7a59cd6ae",
+    "chat-to-project/scripts/discover.py": "1dedf6b9378a64c1d54255dfdceb0b9ba1d0247e556c9233f9845f69a73e5c62",
     "chat-to-project/scripts/feedback.py": "f1ecb3ef30717b5e1880b51d306a47f14bd2ba3229678678722df936921d1bbb",
-    "chat-to-project/scripts/journal.py": "69192ea8f8d16171d5147c4cfebe8a4ba7c28650d33cc89748f88b21a37b7697",
-    "chat-to-project/scripts/plan.py": "abfad25b74602db177114ffd272b546e9aa3a3e291639015a56191020181627e"
+    "chat-to-project/scripts/journal.py": "3bf8025655f85c18373c3ae65d92d6e8cf11c3765301bea0f4a715ce7fce3749",
+    "chat-to-project/scripts/plan.py": "abfad25b74602db177114ffd272b546e9aa3a3e291639015a56191020181627e",
+    "chat-to-project/scripts/repair.py": "b837f4cbf6d5b4e81d233be78a16cfb35b3fb56870a4b21b9ec5ae4ed9a0bfcd"
   }
 }

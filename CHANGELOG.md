@@ -1,5 +1,11 @@
 # Change history
 
+## 2.5.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
+
+- Before any project setup, conversion, repair or upgrade, the assistant must [check relevant sources](skills/chat-to-project/references/Discovery.md) within the user's limits. It checks IDs, aliases and purpose, reconciles corrections and dependencies, and reports gaps before asking for missing details. [Try a missing transcript](chat-to-project/TRY.md#recover-a-volunteer-rota).
+- [Project Repair](skills/chat-to-project/references/Project-Repair.md) is built into Chat to Project, including the standalone workflow. It identifies one editable source per object, traces derived copies back to it and protects active work and pending actions. [Try an older catalog](chat-to-project/TRY.md#repair-a-handmade-catalog).
+- The [installation request](START.md) still covers two ZIPs. Source checks are read-only. Installing the pair adds no account access or monitoring.
+
 ## 2.4.1 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 - A short project handoff on 2.4.0 omitted the in-chat journal. Check for numbered checkpoints or a verified private save before replying. A no-save request keeps the record in chat. An opt-out still skips it. [Repeat the exercise](chat-to-project/TRY.md#keep-a-short-handoff-checkable).

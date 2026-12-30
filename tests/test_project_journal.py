@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/chat-to-project"
-FIRST = dict(seq=1, version="2.4.1", start="live", stage="intake",
+FIRST = dict(seq=1, version="2.5.0", start="live", stage="intake",
              status="ok", evidence="observed", code="setup")
 
 
@@ -44,6 +44,14 @@ class JournalCase(unittest.TestCase):
 
 
 class Reports(JournalCase):
+    def test_source_and_repair_events(self):
+        rows = [FIRST, row(2, "discovery", "partial-source", "partial"),
+                row(3, "repair", "stale-view", "hold"), row(4, "repair", "retest", "ok")]
+        report = self.invoke("summary", rows)
+        for code in ("partial-source", "stale-view"):
+            self.assertIn(code, report)
+        self.assertEqual(list(self.folder.iterdir()), [])
+
     def test_documented_rows_and_no_write_fallback(self):
         guide = (SKILL / "references/Journal.md").read_text(encoding="utf-8")
         rows = [json.loads(s) for s in re.findall(r"\x60{3}json\n(.*?)\n\x60{3}", guide, re.S)]
@@ -62,7 +70,7 @@ class Reports(JournalCase):
         self.assertIn("2.4.0", self.invoke("summary", [dict(FIRST, version="2.4.0")]))
 
     def test_old_or_unknown_versions_always_mark_missing_history(self):
-        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1"):
+        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1", "2.5.0"):
             late = dict(FIRST, version=version, start="late", stage="verify", code="readback")
             for action in ("summary", "public"):
                 self.assertIn("Late start", self.invoke(action, [late]))

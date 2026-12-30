@@ -6,7 +6,7 @@
 Continue the current task without restarting or changing versions. Start a private quality journal now. Mark this as a late start. Leave earlier steps unobserved. Use the version you can verify, otherwise say unknown. Read the checkpoint guide at https://github.com/lifeosgit/publication-factory/blob/main/skills/chat-to-project/references/Journal.md if accessible. Use only an already approved private run folder. Otherwise keep the journal here and give me a copy-ready report. Record the sequence, stage, issue category, result and evidence for each decision, delegation, correction, repeat and readback. Keep separate work items distinct using temporary numbers. Never include names, source content, links, private paths or credentials. At the end give me the problems, recoveries, missing checks and next check. Send nothing.
 ```
 
-**Starting a new job?** A multi-step setup in 2.4.0 tracks the stages as the assistant works. You can ask to skip this. The assistant cannot watch other conversations, inspect hidden activity or capture actions it did not observe. Closing a chat without a saved checkpoint can lose progress.
+**Starting a new job?** A multi-step setup in 2.5.0 tracks the stages as the assistant works. New categories cover source gaps, ambiguous identity, competing copies and stale outputs. You can ask to skip this. The assistant cannot watch other conversations, inspect hidden activity or capture actions it did not observe. Closing a chat without a saved checkpoint can lose progress.
 
 | What you have | What to do |
 | --- | --- |

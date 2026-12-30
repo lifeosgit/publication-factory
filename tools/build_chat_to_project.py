@@ -14,6 +14,8 @@ ARCHIVE = ROOT / "chat-to-project.zip"
 RECORD = FILE.parent / "release.json"
 SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
            "references/Retest.md", "references/Routes.md", "references/Journal.md", "scripts/journal.py",
+           "references/Discovery.md", "references/Project-Repair.md",
+           "scripts/discover.py", "scripts/repair.py",
            "scripts/plan.py", "scripts/feedback.py")
 
 
@@ -44,13 +46,15 @@ def release_record(sources):
     info = {
         "name": "chat-to-project", "version": version[1], "license": "MIT",
         "repository": "https://github.com/lifeosgit/publication-factory",
-        "summary": "Turn a conversation into a project brief, decisions, tasks and a handoff.",
+        "summary": "Recover project context, assemble a private project or repair an existing workflow.",
         "examples": ["Review this thread", "What changed in the project?",
-                     "Turn this conversation into a project"],
+                     "Turn this conversation into a project", "Repair this existing project"],
         "hosts": ["dot in ChatGPT", "ChatGPT Work", "Codex"],
         "install": "START.md", "skill": "skills/chat-to-project",
         "single_file": "chat-to-project/Chat-to-Project.md",
         "checks": "chat-to-project/TRY.md", "evidence": "chat-to-project/EVIDENCE.md",
+        "discovery": "skills/chat-to-project/references/Discovery.md",
+        "repair": "skills/chat-to-project/references/Project-Repair.md",
         "journal": "skills/chat-to-project/references/Journal.md",
         "feedback": "FEEDBACK.md", "archive": ARCHIVE.name,
         "companion": {

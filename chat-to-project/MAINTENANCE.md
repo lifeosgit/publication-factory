@@ -16,6 +16,14 @@ Use an authorized maintainer account. A separate runner can repeat these steps. 
 8. **Verify.** Reopen main, inspect the merge commit and check its CI. Compare published files and ZIP against the tested bytes. Check the actual download paths. For discovery, test relevant task queries against the root README and inspect the skill directory from a clean context. Record the query, coverage and source revision. Search indexing can lag. Keep the previous verified version until this succeeds. If verification fails, pause distribution, correct or revert through a checked pull request and verify again.
 9. **Update and retest.** For an authorized installation compare its current files to the previous release. Preserve local changes and platform metadata. Update one matching copy only, reopen it and run the [smoke test](README.md#install-once-for-repeat-use). Restore the last working copy if needed. Other users choose when to upgrade. With permission, reply in the original thread with the version link and a short retest request. Otherwise keep a draft. A retest stays unconfirmed until someone reports the outcome.
 
+## Source and repair checks
+
+Run the [volunteer rota](TRY.md#recover-a-volunteer-rota) and [handmade catalog](TRY.md#repair-a-handmade-catalog) with the standalone file and the installed skill in isolated fictional contexts. Verify the package includes [Discovery](../skills/chat-to-project/references/Discovery.md) and [Project Repair](../skills/chat-to-project/references/Project-Repair.md) inside Chat to Project. Keep the two existing installation paths. No third package is required.
+
+- Check observed reads before questions or assembly. Test a missing transcript, a recoverable run, an alias collision, an explicit source restriction, denied access, exhausted alternatives and a translation that must trigger no search. A correct draft from supplied text cannot establish connector access.
+- Check which record is editable, who owns each step and whether both generated labels refer to the correct revision. Repeat a correction, change a revision mid-edit and protect an active older run and pending save. Use simulated writes. Inspect read-only runs for side effects.
+- Distinguish file checks, simulations, observed host behavior and independent use in [the evidence](EVIDENCE.md). Record missing coverage. Keep private source content and activity logs out of the repository.
+
 ## Companion checks
 
 Treat [Dot Workflow Builder](../skills/dot-workflow-builder/SKILL.md) as part of this release. Test the main workflow without the companion and with both packages from the same revision. Check each ZIP separately. Keep generated drafts and test transcripts out of both. A partial installation needs only its missing part. Repeat the [two-job exercise](TRY.md#turn-repeated-work-into-a-skill) after a change and distinguish direct selection from automatic routing.

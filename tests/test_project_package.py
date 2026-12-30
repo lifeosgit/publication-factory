@@ -13,6 +13,8 @@ ARCHIVE = ROOT / "chat-to-project.zip"
 ENTRIES = ("SKILL.md", "agents/openai.yaml", "references/Chat-to-Project.md",
            "references/Decisions.md", "references/Retest.md", "references/Routes.md",
            "references/Journal.md", "scripts/journal.py",
+           "references/Discovery.md", "references/Project-Repair.md",
+           "scripts/discover.py", "scripts/repair.py",
            "scripts/plan.py", "scripts/feedback.py")
 
 
@@ -64,3 +66,28 @@ class ProjectPackage(unittest.TestCase):
             self.assertEqual(check(dict(fixed, previous=fixed))["changed"], [])
             self.assertCountEqual([p.relative_to(root).as_posix()
                                    for p in root.rglob("*") if p.is_file()], ENTRIES)
+
+    def test_discovery_example_from_clean_package(self):
+        with tempfile.TemporaryDirectory() as tmp, ZipFile(ARCHIVE) as package:
+            guide = package.read("chat-to-project/references/Discovery.md").decode()
+            case = json.loads(guide.split("```json\n")[1].split("```")[0])
+            helper = package.read("chat-to-project/scripts/discover.py").decode()
+
+            def check():
+                result = subprocess.run([sys.executable, "-I", "-c", helper], cwd=tmp,
+                                        input=json.dumps(case), text=True, capture_output=True,
+                                        check=True, timeout=5)
+                return json.loads(result.stdout)
+
+            result = check()
+            self.assertEqual(result["action"], "reuse")
+            self.assertEqual(result["evidence"], {"correction": ["change"], "file": ["roster"],
+                                                  "run": ["last-run"]})
+            self.assertEqual(result["coverage"], "incomplete")
+            self.assertEqual(result["gaps"], ["thread", "workspace"])
+            case["records"][1]["state"] = "pending"
+            self.assertEqual(check()["action"], "continue-search")
+            case["records"][1]["state"] = "read"
+            case["target"]["project"] = None
+            self.assertEqual(check()["action"], "verify-identity")
+            self.assertEqual(list(Path(tmp).iterdir()), [])
