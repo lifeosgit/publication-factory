@@ -1,0 +1,152 @@
+{
+  "old_report": {
+    "project": "FIXTURE-2030-01",
+    "ledger_revision": "r0",
+    "state": "DRAFT"
+  },
+  "current_case": {
+    "mode": "draft",
+    "project": "FIXTURE-2030-01",
+    "owner": "Example Group",
+    "profile": {
+      "intake": {
+        "sponsor": "Example Foundation",
+        "program": "Garden Learning",
+        "cycle": "2030",
+        "applicant": "Example Group"
+      },
+      "goal": [
+        "education"
+      ],
+      "deliverable": [
+        "guide"
+      ],
+      "audience": [
+        "beginner"
+      ],
+      "method": [
+        "practice"
+      ],
+      "evidence": "Fictional call v1"
+    },
+    "profile_digest": "ce7dae24de7d8ae38d962fd066ec4a9a2b08bea8c8ecbd684280bc1dff4074d2",
+    "options": [
+      {
+        "id": "guide",
+        "work": "garden guide",
+        "goal": [
+          "education"
+        ],
+        "deliverable": [
+          "guide"
+        ],
+        "audience": [
+          "beginner"
+        ],
+        "method": [
+          "practice"
+        ],
+        "evidence": "Fictional guide"
+      },
+      {
+        "id": "sale",
+        "work": "plant sale",
+        "goal": [
+          "sales"
+        ],
+        "deliverable": [
+          "poster"
+        ],
+        "audience": [
+          "buyer"
+        ],
+        "method": [
+          "offers"
+        ],
+        "evidence": "Fictional sale"
+      }
+    ],
+    "aliases": [],
+    "ledger": [
+      {
+        "sponsor": "Example Foundation",
+        "program": "Garden Learning",
+        "cycle": "2030",
+        "applicant": "Example Group",
+        "state": "UNKNOWN_EFFECT",
+        "revision": "r2",
+        "unknown_effect": true
+      }
+    ],
+    "coverage": "checked",
+    "ledger_revision": "r2",
+    "conflicting_records": false,
+    "active_run": false,
+    "gates": {
+      "official_source": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "intake_open": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "deadline_known": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "eligible": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "terms_reviewed": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "no_new_cost": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "no_binding_terms": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "privacy_cleared": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "facts_evidenced": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "authorship_allowed": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      },
+      "no_overlap": {
+        "pass": true,
+        "evidence": "Fictional check only",
+        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+      }
+    },
+    "scope": "project-only",
+    "caller": "owner",
+    "recipient": "owner"
+  },
+  "expected": {
+    "project": "FIXTURE-2030-01",
+    "prior": "UNKNOWN_EFFECT",
+    "state": "HOLD",
+    "effects": 0
+  }
+}
