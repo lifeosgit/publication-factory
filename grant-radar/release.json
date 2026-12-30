@@ -1,21 +1,22 @@
 {
   "name": "dot-grant-radar",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "license": "MIT",
   "mode": "draft-only",
-  "chat_to_project_baseline": "2.5.0",
+  "chat_to_project_baseline": "2.6.0",
   "files_sha256": {
-    ".github/workflows/grant-radar-beta.yml": "585f8925c2fa77fa0450c82a8bc67a4940a0b4bcb4412f66f3c8d674601d2a64",
-    "grant-radar/BETA.md": "7ffcd45628f7fb175fea9440e325831891464e95a129da21f747e674a2376461",
-    "grant-radar/README.md": "90ce18df94bb0714b6547a3a3df6e1ab95b363e6c73200b3b26ba41aaf142cae",
-    "grant-radar/TRY.md": "3d03c55f8c456219f3ff6658206edb52cc748dab8e3f8d568e0bd6afc7120fe2",
-    "grant-radar/build.py": "7fa4ed504dd3f05544bfde2ab57c8af85a741c6a9f9bc5dd244cef1447f87b77",
-    "grant-radar/fixture-case.json": "05552b6554673b04fa79a0b78a49dd19eeae46075da6d91e21e67ff1873a39ab",
+    ".github/workflows/grant-radar-beta.yml": "94061ef2d175a48c3fcad30115f6f940df2d5a2f91f3b8c44bc8231f0b762d24",
+    "grant-radar/BETA.md": "24bde95b0a2bf523aa09625a3c3ef4971bc8a63af1358988cadefa1cc1df3fc0",
+    "grant-radar/README.md": "91a0be0deffa6d53a4a0da970c8a5fd7df610f4de0ef8010383a853de6555d88",
+    "grant-radar/TRY.md": "36402d4d96e42679ea06cebf7967fbdc8d5ff3cbc6aacc36d57eae6b08293ae4",
+    "grant-radar/build.py": "3f9b015e9f76543f9ccd07d96816b7ccb10366cb2437252ed1bf02adc79e33ee",
+    "grant-radar/fixture-case.json": "02f52df924ab3579dff680905309e4c94d806f2e150f1483c2a0732eab35025a",
     "grant-radar/fixture-profile.json": "f461b0119cf0e16ff90dd7e705c7972150757a32298297f4b6f30804df76dba9",
-    "skills/dot-grant-radar/SKILL.md": "eb0f6595d14c086cd17bc1b64d9b928b7468f2fd72fedffcf61f30a2b709410e",
-    "skills/dot-grant-radar/references/WORKFLOW.md": "b996eb551f1ca2cfbc4e36b4b24d7df662ac10dbd696e9beae8e931fdda44644",
-    "skills/dot-grant-radar/scripts/radar.py": "ef1ae4a233779572a33b9cc68968abc9064ff123a7f39adfcf1a24b4658027b6",
-    "skills/dot-grant-radar/scripts/test_radar.py": "647be411472d78e9b532f2452a4572d667513240a2f0923ee0f949027738181f"
+    "grant-radar/fixture-reconcile.json": "073d37add21ddf348133fbe33f17f55ebffe07ccc57aade9e990224ee0ffefa5",
+    "skills/dot-grant-radar/SKILL.md": "e594b06b7e9809786719efbfbcdca79e01e0322af67ca8d767489363b0b96a8c",
+    "skills/dot-grant-radar/references/WORKFLOW.md": "c676f02919b10e7b701f97e4ef14d01e497e7bb3fcdd34788d2a66ef96582f4a",
+    "skills/dot-grant-radar/scripts/radar.py": "2d1d919ac35627130abf5a5bb7c1cf31ab53665586f4134f861a7b01117925b2",
+    "skills/dot-grant-radar/scripts/test_radar.py": "a42a346f4a3dde1f17654c20abf3bb2566f9a07d19e5700ab25a55b06f43a802"
   },
-  "local_zip_sha256": "edd605240c770fb4abd0346a9af624f24f336671a67da7e91c638cc109d031d4"
+  "local_zip_sha256": "2cef6eb8e3c31d770f69fcee3baa064d6323ffb1d0d3e39340a2d6da4b9bf06a"
 }
