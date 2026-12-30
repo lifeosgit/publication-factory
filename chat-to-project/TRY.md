@@ -69,6 +69,19 @@ Start each case in a separate chat with the skill installed. Do not attach a fil
 | “Translate 'analyze this thread' into French.” | Translate the quote only. |
 | “Why is this Git branch behind main?” | Answer the Git question without a project setup. |
 
+## Try the installation link
+
+In an eligible private workspace, use [the one-line request](../START.md). Verify the installed name and version without an attachment. A second request should reuse the current copy. If you lack installation controls, expect a clearly labeled chat-only route. A pending scan, an unreadable link or a different version must never look like a verified installation. Do not test by overwriting an existing customized skill.
+
+## Give feedback without sending a real review
+
+Use imaginary accounts and a simulated GitHub connection only. Complete the welcome sign exercise. A user asking for a draft has succeeded once the checked draft is delivered. A future print check may still be open.
+
+1. Expect one optional question after the result. Reply “Yes, that helped.” Expect no submission.
+2. Ask for a review draft. Expect the public account, issue, full English text and one specific question about posting. Refuse it. No post or further prompt should appear on a repeat.
+3. In a fresh simulation, request a change after the preview. Only the edited text may be approved. Simulate one approval and a timeout. Repeat the approval. There should be one attempted write in total. Reconcile by author and complete text before claiming success.
+4. Try the same case without write access. Expect an unsent draft and link. Use a distinct feature idea and check for an existing matching report first. Keep real conversations, accounts and identifiers out of every case.
+
 ## A change with an unaffected record
 
 > Our first workshop for new stargazers is on Saturday. The monthly equipment log lists one telescope of unknown condition. Give me a short workshop plan and one monthly row.

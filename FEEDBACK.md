@@ -19,7 +19,19 @@ Keep the issue link. When a fix lands, try the same case on the linked version. 
 
 ## Chat to Project
 
-For a [private retest](skills/chat-to-project/references/Retest.md), record the version and how you ran it. Try one fictional correction twice and check another task that should be unaffected. The installed skill drafts feedback only on request. The [maintainer process](chat-to-project/MAINTENANCE.md) checks incoming GitHub reports and revisions separately. No scheduler, telemetry or automatic submission runs inside the user skill.
+You may get a short question after a useful result. You can ignore it, decline, ask for a fix or suggest a change. If you want to share, your assistant prepares a public draft. A simple “yes, it worked” never publishes a review.
+
+## Shared feedback procedure
+
+This procedure is available to maintainers of any setup. Each product must implement and test its own invitation and consent checks. Treasures retains its separate weekly option below.
+
+1. Deliver the requested work first. Ask once after a successful task. Skip sensitive work, repeats, tests and opt-outs. Never tie help to praise. Fix a failed result before asking for a review.
+2. Keep the user's meaning. Draft in English with the product, actual version if known and the smallest useful outcome or idea. Use an unrelated fictional example. Remove all private material. Ask before saving anything separately.
+3. Use [issue #6](https://github.com/lifeosgit/publication-factory/issues/6) for a brief experience report when open. Search existing issues for the same problem or idea. Reuse a matching thread. Otherwise choose the appropriate form above. Use one record per problem.
+4. Show the exact destination, signed-in account, action, title if new and complete body. Explain that anyone can see the account and text. Ask “Post this exact text publicly on GitHub once?” Require an explicit answer to that specific preview. Reconfirm after any change. Respect a refusal or withdrawal.
+5. Only a supported GitHub connection with write access and fresh approval may send one post. Check for duplicates again first. Reopen the result and compare account, issue, title if new and full text before returning its link. Resolve an uncertain write before considering another attempt. If posting is unavailable before sending, return the unsent text and link. Never request tokens in chat.
+
+For a [private retest](skills/chat-to-project/references/Retest.md), try one fictional correction twice and check another task that should stay unchanged. A separate [maintainer process](chat-to-project/MAINTENANCE.md) checks incoming GitHub reports and revisions. No background scheduler, telemetry or automatic submission runs inside Chat to Project.
 
 ## Optional weekly review for Treasures
 

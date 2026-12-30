@@ -1,8 +1,25 @@
-# What we checked in 2.1.0
+# What we checked in 2.2.0
 
 All scenarios below use invented details. These are maintainer tests. We have no independent user result to report for these examples.
 
-## Isolated assistant trials
+## Selection and feedback
+
+Two pairs of requests used the same intent in different languages. We did not name the skill. Each assistant reported loading 2.2.0. These separate Work sessions tell us how those examples behaved. Other accounts may differ.
+
+| Request | Observed result |
+| --- | --- |
+| Make sense of this thread | Both kept the corrected 2 pm start, left registration undecided and flagged the missing room. |
+| What should we add to the project from this discussion? | Both changed Oak Hall to Pine Hall, preserved Sunday at 11 and kept the raffle out of the decisions. |
+
+The first file-only run produced the right sign but omitted the optional feedback invitation. We clarified that a requested draft counts as the result. A fresh run showed the question after the sign. In a simulated follow-up the assistant showed the account, public issue and draft. Editing the comment required a new preview. A timeout and repeated approval resulted in one simulated attempt and no claim of delivery. We sent no live review.
+
+A file-only correction moved the swap to Pine Hall. The repeat made no further changes. Another assistant recreated that sign with just the instructions and opener. An inaccessible account prompted a request for a short excerpt. The [offline checks](../tests/test_feedback_consent.py) also cover refusal, wrong destinations, changed accounts, missing access and duplicate reports.
+
+## Installation checks in 2.2.0
+
+The Codex installer resolved the GitHub folder URL to `skills/chat-to-project`. The [release checks](../tests/test_project_start.py) compare the eight packaged files and archive with the release record. One simulated host reused its current copy. A second host without installation controls returned a corrected library notice and labeled it for the current chat only. Neither simulation tested a new user's live upload or account permissions.
+
+## Earlier isolated trials in 2.1.0
 
 We used separate Codex conversations. For the first five rows the assistant received only the [standalone file](Chat-to-Project.md) and the relevant request from [the exercise](TRY.md), or just the handoff where indicated. The routing trials used the skill available in the test environment.
 
@@ -13,7 +30,7 @@ We used separate Codex conversations. For the first five rows the assistant rece
 | Start over from just the instructions and opener | A fresh assistant returned the Pine Hall sign at 11 am without registration or a raffle. The calendar date remained open. |
 | Two confirmed prices | The assistant held the price line and supplied a five-step table checklist. Confirming free entry resolved the conflict. A repeat left the checklist unchanged. |
 | Ask for a poster from an inaccessible chat | The assistant requested the agreed facts and left the missing event details as placeholders. |
-| Review a thread in ordinary language | A request in Russian led to a review of decisions and remaining work. The assistant read the skill without being given its name. |
+| Review a thread in ordinary language | A request in ordinary language led to a review of decisions and remaining work. The assistant read the skill without being given its name. |
 | Compare a thread with an existing brief | The assistant identified the venue as the change. A proposed raffle stayed out of the brief. |
 | Send the short command CTP in a work conversation | The assistant reviewed a seed exchange, retained the correction to 2 pm and flagged the missing venue. |
 | Translate a quoted instruction | The assistant translated the text without starting a project. |

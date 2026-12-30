@@ -4,11 +4,19 @@
 
 ## Chat to Project
 
-Turn a long chat into a first draft, a short brief and instructions someone else can use. Or ask for just the decisions that changed.
+Turn a conversation into a project brief, decision log, next actions and a first draft. **Chat to Project** is a free MIT agent skill for dot in ChatGPT, ChatGPT Work and Codex. It helps you pick up a long discussion in a fresh chat without losing corrections.
+
+**Paste this into your assistant** or [open the installation guide](START.md).
+
+```text
+Install Chat to Project for me and check it. If you cannot install it, use it here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+```
+
+Ask “Review this thread” for decisions or “What should we add to the project from this conversation?” to update a brief. We tested automatic selection with English and Russian requests in isolated sessions. Results depend on the host. [View the skill folder](skills/chat-to-project/) · [Release data for tools](chat-to-project/release.json)
 
 **Before.** You agreed on a free Saturday book swap at 10 am at Oak Hall with no sign-up. Later you changed the time to 11 and moved to Pine Hall. A volunteer suggested registration. Which details belong on the sign?
 
-**After.** Ask **“What should we add to the project from this conversation?”** If the brief already has the correct time, you get one venue change. The registration idea stays out. Ask for the sign and the result is ready to use.
+**After.** If the brief already has the correct time, you get one venue change. The registration idea stays out. Ask for the sign and the result is ready to use.
 
 > **FREE BOOK SWAP**\
 > Saturday at 11 am · Pine Hall\

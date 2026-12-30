@@ -7,7 +7,7 @@ Bring something you already have. Pick one file and use it in a private chat. Ea
 | An idea or an old conversation | [**Chat to Project**](chat-to-project/README.md) · Turn decisions into a private project with working instructions, focused chats and a first result. Also designed for ChatGPT Work. | [Correct a book swap sign](chat-to-project/TRY.md) |
 | A photo or notes about an object | [**Treasures**](README.md) · Research the item, prepare a story and adapt it into channel drafts with a publication plan. | [Investigate a brass-colored owl](examples/treasures/DEMO.md) |
 
-[Install Chat to Project 2.1.0](chat-to-project/README.md#install-once-for-repeat-use) · [Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict). Ask what a discussion adds to your brief. [Compare the results](chat-to-project/EVIDENCE.md).
+[Install Chat to Project 2.2.0](START.md) · [Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Try a decision conflict](chat-to-project/TRY.md#two-confirmed-decisions-conflict). Ask what a discussion adds to your brief. [Compare the results](chat-to-project/EVIDENCE.md).
 
 [Install Treasures 0.4.0 once](KEEP.md) to reuse the workflow. Optional private checks and a weekly feedback review are off by default.
 

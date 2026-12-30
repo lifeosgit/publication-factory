@@ -1,5 +1,11 @@
 # Change history
 
+## 2.2.0 · Chat to Project
+
+- [Install from one link](START.md). A host with installation support can verify an existing copy or add the reviewed package. The same guide provides a single-file route. A [release record](chat-to-project/release.json) identifies the exact folder, version and checksums.
+- Tested automatic selection with English and Russian requests for a thread review and changes to an existing brief. Host coverage remains limited. [See the results](chat-to-project/EVIDENCE.md).
+- Added an optional question after a successful result. A connected assistant can submit one public review or suggestion after approval of the exact account, destination and text. An edit requires fresh consent. Uncertain writes are checked before any retry. The new comparison helper runs offline.
+
 ## 2.1.0 · Chat to Project
 
 - Expanded the requests that can select the skill. A thread review, a comparison with an existing brief and a full project setup now have different outputs. Selection depends on the host.
