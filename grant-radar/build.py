@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "dot-grant-radar"
 FILES = {str(p): SKILL / p for p in ("SKILL.md", "references/WORKFLOW.md", "scripts/radar.py", "scripts/test_radar.py")}
 FILES.update({"LICENSE": ROOT / "LICENSE"})
-FILES.update({n: ROOT / "grant-radar" / n for n in ("README.md","TRY.md","BETA.md","fixture-case.json","fixture-profile.json","fixture-reconcile.json")})
+FILES.update({n: ROOT / "grant-radar" / n for n in ("README.md","TRY.md","BETA.md","fixture-event.json","fixture-case.json","fixture-profile.json","fixture-reconcile.json")})
 OUTPUT = ROOT / "grant-radar" / "dot-grant-radar-beta.zip"
 with ZipFile(OUTPUT, "w", compression=ZIP_STORED) as z:
     for name, path in sorted(FILES.items()):
