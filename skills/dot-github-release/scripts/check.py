@@ -14,6 +14,10 @@ COMMON = {
     "evidence_checked": "Verify the results against this revision.",
 }
 PUBLIC = {
+    "first_use_checked": "Verify a first result from the public page on a clean start.",
+    "upgrade_checked": "Verify the update path and recovery or the first release baseline.",
+    "discovery_checked": "Verify the release metadata and public entry points.",
+    "feedback_checked": "Verify feedback routes, consent and retest handling.",
     "rights_checked": "Verify publication rights and license.",
     "examples_checked": "Review fictional examples and run the applicable exercises.",
     "package_checked": "Check the release contents and applicable package builds.",

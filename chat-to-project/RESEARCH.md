@@ -35,3 +35,14 @@ The ECC sample covers skill-create in both command directories, learn, learn-eva
 [Codex #13600](https://github.com/openai/codex/pull/13600) had one approval and four inline comments on the creator instructions. [Anthropic #547](https://github.com/anthropics/skills/pull/547) had two approvals and one inline comment. The twelve inline comments on the skill creation command in [ECC #2653](https://github.com/affaan-m/ECC/pull/2653) came from bots and the author. These examples document development activity. Independent user outcomes require separate evidence.
 
 [Try a fictional task](TRY.md) · [See our test results and limits](EVIDENCE.md) · [Report a problem](../FEEDBACK.md)
+
+## Routing study for 2.7.0
+
+We read two additional files end to end at pinned revisions. The selection was based on task fit and repository attention. It was a review of 169 lines, with no upstream code execution or imported hooks.
+
+| Source file | Scope | Test selected |
+| --- | --- | --- |
+| [Agent Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/blob/a297ba0add2e151a0edeb7a1bb240c0655bc1360/integrations/grok-bot/skills/ao-orchestrator/SKILL.md) | 44 lines, Apache-2.0 repository | A correction reaches the existing owner. A reply for another call cannot advance this one. |
+| [Planning with Files](https://github.com/OthmanAdi/planning-with-files/blob/04f1cc362ef46a5d59fa32bb2177af4ebb7daf0a/skills/planning-with-files/SKILL.md) | 125 lines, MIT repository | Recheck the task after interruption. Keep a single owner for shared information and separate evidence for each return. |
+
+Our implementation keeps those checks offline with explicit project and revision labels. A host must verify the real sources and preserve receipts. No repository popularity metric can establish that a handoff was correct.

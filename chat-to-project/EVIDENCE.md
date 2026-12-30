@@ -1,4 +1,19 @@
-# What we checked in 2.6.0
+# What we checked in 2.7.0
+
+The old version could split work by output, but it lacked a per-decision record of every intended project and verified revision. Run [one thread, several projects](TRY.md#one-thread-several-projects).
+
+| Maintainer check | Observed result |
+| --- | --- |
+| Isolated single file, fictional sign and released guide | The reader grouped an old name with the current project, kept one 11 am correction, returned a separate request for the guide and left an unrelated idea in the backlog. |
+| Russian request without a product name | A reader found the correct setup from the repository home page, resolved a second project name, recognized a repeated correction, held any public changes and kept an unrelated idea separate. Host selection was outside this navigation exercise. |
+| Fresh reader with only the handoff | Returned the same sign with all six details and one open request for the guide. No real projects were changed. |
+| Missing index and conflicting times | Project creation was held. The conflict left only the time out of the sign. A preliminary progress message preceded the receipt in this trial. Use two turns when timing matters. |
+| [Routing tests](../tests/test_project_intake.py) and [return checks](../tests/test_dispatch.py) | Review found a missing owner and an alias that could hide a collision. Both now block unsafe matching. The packaged companions accept a checked handoff and cannot take over as manager. |
+| [Maintenance](../tests/test_maintenance.py), [journal](../tests/test_project_journal.py) and [delivery](../tests/test_github_release.py) | Replayed fictional update choices, duplicate task bindings, private counts and incomplete public receipts. These checks perform no scheduled job, installation or publication. |
+
+The installed coordinator entry went from 10,224 to 4,788 UTF-8 bytes. A full build still loads the complete instructions. This measures file size only. Actual token use, live host selection and independent use are unmeasured.
+
+## Earlier checks in 2.6.0
 
 The previous version handled a direct closure request. The new [end check](TRY.md#decide-what-to-keep) also applies when a job finishes. Repository delivery now has a [separate optional skill](GITHUB.md) with its own version.
 

@@ -83,6 +83,11 @@ def routing(data):
     return check_system(data["inventory"], r["registry"], name, r)
 
 
+# Normalize the user-facing routes for the two distributed specialists.
+COMPANIONS = {"dot-workflow-builder": ("build-workflow", "skill-draft"),
+              "dot-github-release": ("project-release", "pull-request")}
+
+
 def check_system(inventory, registry, name=None, candidate=None):
     """Check normalized routes together. Never inspect a user's account."""
     keys(inventory, "coverage names matches")
@@ -92,7 +97,7 @@ def check_system(inventory, registry, name=None, candidate=None):
 
     require(isinstance(registry, list) and len(registry) <= 100)
     roots = {"user", "chat-to-project"}
-    identifiers = roots | {name, "dot-workflow-builder", "skill-creator", "skill-installer"}
+    identifiers = roots | {name, "skill-creator", "skill-installer"}
     for item in registry:
         keys(item, "name aliases scope project intent output caller return_to role invocation implicit")
         require(item["role"] in ("specialist", "coordinator"))
@@ -104,8 +109,12 @@ def check_system(inventory, registry, name=None, candidate=None):
             return None, "automatic-boundary"
         check_route(item)
         names = labels([label(item["name"]), *labels(item["aliases"])])
-        if identifiers.intersection(names) or "dot-github-release" in item["aliases"]:
+        if identifiers.intersection(names) or {"dot-workflow-builder", "dot-github-release"}.intersection(item["aliases"]):
             return None, "alias-collision"
+        if item["name"] in COMPANIONS and not (
+                item["role"] == "specialist" and item["caller"] == "user" and
+                item["implicit"] and (item["intent"], item["output"]) == COMPANIONS[item["name"]]):
+            return None, "companion-boundary"
         identifiers.update(names)
     routes = {row["name"]: row for row in registry}
     if set(listed) != set(routes):

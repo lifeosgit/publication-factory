@@ -1,4 +1,4 @@
-# Chat to Project · 2.6.0
+# Chat to Project · 2.7.0
 
 For dot, ChatGPT Work or Codex. Use this file in a private conversation. No other files or tools are required to prepare a project.
 
@@ -18,13 +18,23 @@ Default to a private draft. Apply changes only within the user’s actual reques
 
 ### First visible response
 
-When the user explicitly supplies this file as instructions, that counts as an explicit invocation. The first visible line must be a receipt, even for a short task, a test or a no-save request. If you already sent it before work, do not repeat it. For this file a possible first line is “Chat to Project · single file 2.6.0 · published version unchecked · private draft here · no writes”. Adapt every field to actual evidence. Never claim the file is installed.
+When the user explicitly supplies this file as instructions, that counts as an explicit invocation. The first visible line must be a receipt, even for a short task, a test or a no-save request. If you already sent it before work, do not repeat it. For this file a possible first line is “Chat to Project · single file 2.7.0 · published version unchecked · private draft here · no writes”. Adapt every field to actual evidence. Never claim the file is installed.
 
 ### Before work
 
 For an explicit request for this workflow or for advance confirmation, give one compact start receipt before project work. Use the user's language. Identify the actual loaded entry or “single file only”, observed version, published comparison and evidence, assigned task, destination, visibility, limits and gaps. If invoked implicitly respect host disclosure limits and describe the work and action boundary only. Do not duplicate a receipt already shown. A candidate or directory listing cannot prove a skill ran.
 
 For “preflight only” inspect just workflow files, capability and destination metadata. Use the matching section of [the release record](https://github.com/lifeosgit/publication-factory/blob/main/chat-to-project/release.json) at a verified main revision where allowed. Check the file in use. Without evidence say unverified. **Return the receipt and stop before project discovery, changes, tests, logging or feedback.** If advance notice is required and live progress is unavailable, use this two-turn path. On continuation check the route, version and authority again. No silent update or switch during an active job. Hold version-dependent actions on mismatch or missing evidence.
+
+### Sort first, execute second
+
+After the start receipt begin any required checkpoint. Before acting on even a short dictation, extract every distinct goal, question, constraint, correction, suggestion, input and expected output. Recheck the beginning, middle and end. Keep the original and mark missing ranges. Do not treat ideas as orders. For mixed work give a short ordered plan before execution. Follow discovery below for each candidate. A thread can cover many projects. A decision can serve several projects. Several threads can describe the same one.
+
+Use one private checklist with stable unit, revision, evidence, dependencies, all destinations, authority, owner, output, acceptance and status. Compare each destination against the actual index, aliases, purpose, audience, owner, active work and receipts, including completed and archived projects. Reuse a match. For an idea add one backlog proposal. For analysis attach evidence. For development prepare a tested delta. For a released project prepare a change request. Hold archived or ambiguous work. Only after checking for existing work may a distinct, ongoing outcome with its own test become one new draft. Verify any authorized creation and index its identity before reuse. Partial coverage cannot establish absence. Respect explicit limits and separate tentative work.
+
+Store each decision once with its owner. Other destinations get authorized references or approved derived outputs. Keep personal data in its restricted record and technical configuration with its maintained tool. No credentials. Refresh affected views after a correction. Order dependencies first. Verify each destination separately. Skip verified repeats. Reconcile uncertain attempts before resuming. Check every unit against the source again on exit, including held and unchanged work. Never merge across access boundaries.
+
+For a real choice show two or three short options in the user's language, using native controls when available or a numbered line. Examples include “Compare matches / Leave unresolved”, “Review update / Later” and “Resume handoff / Keep open”. Do not invent buttons, repeat resolved choices or treat a preview as a write. For an audit return findings only.
 
 ### Keep the coordinator small
 

@@ -17,12 +17,15 @@ SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
            "references/Discovery.md", "references/Project-Repair.md",
            "scripts/discover.py", "scripts/repair.py",
            "scripts/plan.py", "scripts/feedback.py", "references/Scope.md",
-           "scripts/route.py", "scripts/preflight.py")
+           "scripts/route.py", "scripts/preflight.py",
+           "scripts/intake.py", "references/Intake.md",
+           "scripts/maintenance.py", "references/Maintenance.md")
 
 
 BUILDER = ROOT / "skills/dot-workflow-builder"
 SECOND = ROOT / "dot-workflow-builder.zip"
 PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py",
+         "references/Dispatch.md", "scripts/dispatch.py",
          "scripts/preflight.py")
 DELIVERY = ROOT / "skills/dot-github-release"
 THIRD = ROOT / "dot-github-release.zip"
@@ -64,7 +67,9 @@ def release_record(sources):
     info = {
         "name": "chat-to-project", "version": version[1], "license": "MIT",
         "repository": "https://github.com/lifeosgit/publication-factory",
-        "summary": "Recover project context, assemble a private project or repair an existing workflow.",
+        "summary": "Sort a conversation across projects, reuse prior work and repair existing workflows.",
+        "intake": "skills/chat-to-project/references/Intake.md",
+        "maintenance": "skills/chat-to-project/references/Maintenance.md",
         "examples": ["Review this thread", "What changed in the project?",
                      "Turn this conversation into a project", "Repair this existing project"],
         "hosts": ["dot in ChatGPT", "ChatGPT Work", "Codex"],

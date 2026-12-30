@@ -1,5 +1,9 @@
 # Change history
 
+## 2.7.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
+
+Sort one discussion across existing projects before creating a draft. Reuse prior decisions and check every affected destination on corrections. Verify worker returns, reconcile timeouts and count private diagnostics by run. Installation offers manual or scheduled checks and separate update choices. Dot GitHub Release 1.1.0 adds four public checks for first use, discovery, upgrades and feedback. Recheck older public receipts. No automatic enrollment.
+
 ## 2.6.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 - Explicit calls start with the loaded version, checked release, mode, target and gaps. [Preflight only](chat-to-project/TRY.md#check-before-work) stops before project work and writes. Use two turns when you need to see the check first.

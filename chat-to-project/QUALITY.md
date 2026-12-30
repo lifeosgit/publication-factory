@@ -8,7 +8,7 @@ Continue the current task without restarting or changing versions. Start a priva
 
 **Before work** · An explicit [preflight only](TRY.md#check-before-work) ends before journaling or project work. It reports the loaded and checked release versions separately, mode, target and gaps. Send the task in a second turn after reviewing the check.
 
-**Starting a new job?** During multi-step setup, 2.6.0 asks the assistant to record observable events unless you opt out or the work is sensitive or requires an incompatible format. Look for numbered checkpoints or a verified private save. Missing events stay unknown. A subscription, version check or successful draft proves no recording. The assistant cannot capture hidden activity or watch other chats.
+**Starting a new job?** During multi-step setup, 2.7.0 asks the assistant to record observable events unless you opt out or the work is sensitive or requires an incompatible format. Look for numbered checkpoints or a verified private save. Missing events stay unknown. A subscription, version check or successful draft proves no recording. The assistant cannot capture hidden activity or watch other chats.
 
 | What you have | What to do |
 | --- | --- |
@@ -48,3 +48,7 @@ A useful diagnosis explains why one output waited and how the other continued. A
 The offline `public` command returns an unsent English summary of version, coverage, evidence types and broad problem categories. It omits individual rows, counts, run keys, dates, project names and destinations. A person still needs to review it. For example, a useful retest might be “Try the sign maker from a different project, then from its own project twice. Expect zero cross-project results and one current sign.”
 
 There is no central collection service or automatic upload. A future submission can use the [existing feedback process](../FEEDBACK.md) only after the user chooses to share and approves the exact preview, account and destination. One problem belongs in one thread. A public issue is visible to everyone.
+
+## Check several runs privately
+
+Use [one snapshot per period](../skills/chat-to-project/references/Journal.md#storage-and-reporting) from the permitted project records. A repeated failure in one run is a signal. A distinct issue needs verification. Separate project failures from skill bugs. A missing run remains unknown. [Schedule choices](../START.md#choose-your-update-settings) are optional and use host controls.

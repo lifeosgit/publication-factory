@@ -47,3 +47,11 @@ Expect `offer-archive-or-keep`. In the closing reply, briefly offer “You can a
 Confirm work ended, every requested result passed its acceptance check, all relevant history and unique facts were covered, and every necessary file is preserved. Check dependents, reopen recovery references and requested saves, and verify audience and privacy. A verified absence of required files or saves passes that check. Check for active runs, uncertain effects and pending commitments separately. A summary alone cannot establish preservation.
 
 On `keep`, retain the chat and name the next verification. On `handoff-first`, keep it and supply a [resume note](Routes.md) with outstanding work, source, evidence and next check. Protect unresolved writes from retry. Recheck after a correction or handoff.
+
+## Keep one manager per job
+
+Resolve the least expensive existing route. One coordinator owns the queue and the user reply. Match each role to a project, accountable parent, capability, approved version, trigger, exclusions, necessary access, output and return test. Resolve disabled copies and conflicts before use. Prefer a checked local copy, then an approved catalog. Verify publisher, version, files, license and requested permissions before any authorized install. Reuse an approved connection first. A catalog listing is no grant of access.
+
+Where available use the companion's Dispatch guide and offline dispatch.py with its system inventory. Otherwise verify these fields manually. Bind job, project, version, caller, callee, output, unique call and return address before work. Accept one matching result with evidence. Resume the same queue only from an observed return or a verified reconciliation. A timeout leaves a pending entry. Check prior effects before any retry. Reject stale or unrelated results. An explicitly registered direct specialist may handle its own named user task. It cannot take over a coordinator's active job. Change roles between jobs only after checking collisions, loops, recipients, permissions, rollback and an isolated test.
+
+Do not claim a permanent listener. If the host cannot restrict an internal worker, keep it as an on-demand reference behind the manager. Expose only independent user-facing skills to automatic selection.

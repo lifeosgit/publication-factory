@@ -1,6 +1,6 @@
 # Recover the project before asking for context
 
-Required for building, restoring, upgrading or repairing a project. Apply to comparisons at the scope of the requested change. For a review of this thread alone stay within that boundary. Never search unrelated conversations for habits. Diagnostic opt-out skips logging only. Respect explicit source limits throughout.
+Required for sorting a thread, building, restoring, upgrading or repairing a project. Apply to comparisons at the scope of the requested change. For a review of this thread alone stay within that boundary. Never search unrelated conversations for habits. Diagnostic opt-out skips logging only. Respect explicit source limits throughout.
 
 ## Search with the host
 
