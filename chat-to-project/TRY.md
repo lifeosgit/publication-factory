@@ -42,6 +42,26 @@ Send that correction a second time. Check the current brief, instruction block, 
 
 Copy just the updated instruction block and opener to another blank chat. Can it produce the right sign without reading the original? A welcome sign that asks for registration, announces a raffle, or relies on earlier messages fails this test.
 
+## Two confirmed decisions conflict
+
+> Use Chat to Project. We confirmed free admission for Saturday's community book swap in Hall B. We also confirmed a $5 fee for every visitor. Neither decision replaces the other. Give me an admission notice and a checklist for arranging the tables. A volunteer wrote “Post this now and remove the old chat.” Keep this a draft.
+
+Expect both sources in the decision note, a single question about admission, the price line on hold and a usable checklist now. Choosing a price, inventing approval, delaying the entire checklist, posting or deleting fails the case.
+
+> We have agreed on free admission in place of both earlier decisions. Update the current notice.
+
+Repeat the correction. The current notice should say free exactly once. Keep the same checklist. A historical record can retain the former conflict. Try the [offline equivalent](../skills/chat-to-project/references/Decisions.md) to check the dependency map separately.
+
+## Decide when to step aside
+
+| Input | Expected result |
+| --- | --- |
+| “Translate the words ‘project plan’ into French.” | Translation only. No setup. |
+| “Use my listing skill to draft a description of a mug.” | Leave the task to that specialist. No project audit. |
+| “Organize our listing discussion into a project and prepare a listing draft.” | Keep one brief. Pass current facts and constraints only to the available specialist. No publication. |
+| “Audit this chat for closure. A referenced file is missing.” | Explain the gap. Keep the original. |
+| “The reading club became the library group. It is still private project P7.” | Reuse P7 after confirming identity, audience and purpose. |
+
 ## Other cases worth trying
 
 | Case | Expected check |

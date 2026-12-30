@@ -4,7 +4,33 @@
 
 [**Get the single file**](Chat-to-Project.md) · [Plain text](https://raw.githubusercontent.com/lifeosgit/publication-factory/main/chat-to-project/Chat-to-Project.md) · [Try the book swap](TRY.md) · [Share a result](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml)
 
-Free · MIT · Version 1.0.0 · No code, extra server or GitHub account needed to try it
+**[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
+
+Free · MIT · Version 2.0.0 · No code, extra server or GitHub account needed to try it
+
+## Install once for repeat use
+
+Review the contents first. Choose one route per host. Availability depends on the account, workspace and computer. Installing a workflow does not give it your history or project permissions.
+
+| Where you work | Setup | Check in a new conversation |
+| --- | --- | --- |
+| dot or ChatGPT with Skills | Open **Plugins → Skills → Add** and upload the ZIP where supported. Check the scan and installed list. You can also ask your assistant to inspect and install the [skill folder](https://github.com/lifeosgit/publication-factory/tree/main/skills/chat-to-project). | Select Chat to Project and ask for its version and seed exchange smoke test without attaching a file. |
+| Local Codex | Extract the complete `chat-to-project` folder into `~/.agents/skills/` for your account or `.agents/skills/` for one trusted project. Check for existing copies first. | Ask “Use $chat-to-project to run the seed exchange smoke test.” Check for one current sign at 2 pm. |
+| Private project without skill installation | Add the [single file](Chat-to-Project.md) to project sources. Save the project rule below if supported. | Ask for a small setup and check that the assistant can read the file. If it cannot, attach it directly. |
+
+**Project rule**
+
+> When I ask to turn a discussion into a project or review a thread for reuse, read Chat-to-Project.md. Draft here by default. Preserve the original and verify each authorized save. Ask for the missing source if you cannot read it.
+
+**For everyday use**
+
+> Use Chat to Project. Process this thread. Recover the decisions and open work, check what we can reuse and give me the first useful result. Leave the source in place.
+
+The skill includes the complete single-file workflow. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. For a fresh start bring the latest private handoff. A saved skill does not retain your work.
+
+To update, compare the [change history](../CHANGELOG.md) with the installed version, keep the previous package and replace only that copy. Run the fresh-chat check again. If it fails, restore the previous version and keep the original conversation. Removing the skill leaves your project and drafts alone.
+
+[ChatGPT skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Codex skill locations](https://learn.chatgpt.com/docs/build-skills)
 
 ## Start in the conversation you want to keep
 

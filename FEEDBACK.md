@@ -17,6 +17,10 @@ Try [Chat to Project](chat-to-project/README.md) or [Treasures](PILOT.md) in pri
 
 Keep the issue link. When a fix lands, try the same case on the linked version. Reply in the same thread with “worked”, “still blocked” or “different result” and the detail that changed. Reporting is voluntary. Posting a report gives no permission to quote you in marketing.
 
+## Chat to Project
+
+For a [private retest](skills/chat-to-project/references/Retest.md), record the version and how you ran it. Try one fictional correction twice and check another task that should be unaffected. The skill drafts feedback only on request. It includes no scheduler or automatic submission.
+
 ## Optional weekly review for Treasures
 
 [Set up the skill](KEEP.md) to keep a private list of fictional checks, bugs and ideas. When supported, your agent can show one weekly review. It needs your approval before submitting each selected draft through the forms above. An unconfirmed attempt stays on hold. You can use these forms yourself at any time.
