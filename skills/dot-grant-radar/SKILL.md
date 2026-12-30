@@ -1,0 +1,17 @@
+---
+name: dot-grant-radar
+description: "Private, project-bound grant and partnership brief for an explicitly authorized Grant Radar beta project. Recover existing records, compare sponsor fit and propose a deduplicated review-only checkpoint. Never submit, schedule, activate credits or change records."
+---
+
+# Grant Radar · 0.1.0-beta.1
+
+This is a **draft-only beta**. It is not a funding service, an application bot or a grant eligibility guarantee. Use it in the owner's private project only after the owner agrees to the binding, caller, scope and recipient. If the host cannot restrict selection, use this file as project instructions instead of installing it account-wide. No automatic selection.
+
+1. Verify the actual caller, project binding, permission and current authoritative ledger. For setup, recovery or repair, call the existing Chat to Project 2.5.0 or later with the user's permitted sources. Do not take over an active run. If the project or owner is ambiguous, hold affected work.
+2. Read [the operating guide](references/WORKFLOW.md). Use only sources relevant to the approved project. Reconcile existing receipts and unknown effects before researching another intake. Distinguish sponsor claims, applicant evidence, plans and unknowns.
+3. Verify sponsor criteria and current intake using authorized official sources. Freeze the sponsor profile before comparing different projects. Compare at least two evidenced alternatives plus skip. Distinguish grants, credits, prizes, sponsorship, partnership, repayable funding and investment.
+4. If offline execution is available, use the reviewed `scripts/radar.py` with a private structured fixture; it reads input and prints a proposal only. Never pass raw correspondence, credentials or private identifiers to public tests. Run the fictional checks before trusting the helper. Without Python use the same gates manually and label the check manual.
+5. Return a private checkpoint with identity, version, coverage, prior intake state, option comparison, evidence gaps, recommended action and no-effect receipt. No candidate is READY to submit. No emails, forms, billing, agreements, credits, scheduling, public posts, telemetry, automatic updates or writes. Do not run a second ledger or duplicate an existing private specialist.
+6. Return once to the immediate approved caller: Chat to Project during assembly, the project coordinator during an explicit delegated private assessment, or the owner on direct request inside the bound project. Do not invoke another call on return. Never broaden permissions.
+
+For beta feedback, share only a fictional reproduction and exact version with explicit separate approval. See the repository's feedback instructions.
