@@ -76,3 +76,16 @@ class ReleaseReceipts(unittest.TestCase):
                     dict(self.public, path="fictional-marker"), dict(self.public, switch_visibility=True)):
             self.assertEqual(self.invoke(raw, 2)["holds"], ["input"])
         self.invoke(self.public, 2, "fictional-marker")
+
+
+class PublicPage(unittest.TestCase):
+    def test_previous_public_receipt_needs_new_evidence(self):
+        new = {"first_use_checked", "discovery_checked", "feedback_checked", "upgrade_checked"}
+        guide = (SKILL / "references/Checks.md").read_text()
+        receipt = json.loads(guide.split("```json\n")[1].split("\n```")[0])
+        for key in new:
+            del receipt[key]
+        proc = subprocess.run([sys.executable, "-I", SKILL / "scripts/check.py"],
+                              input=json.dumps(receipt), capture_output=True, text=True, timeout=5)
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(set(json.loads(proc.stdout)["holds"]), new)

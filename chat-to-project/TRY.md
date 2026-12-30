@@ -268,3 +268,24 @@ Try the following without mentioning diagnostics.
 > Turn this into a private project. Twice in the same club we filtered unsigned acts, ordered confirmed ones and checked total playing time. Today the confirmed flute starts at 6 pm for 10 minutes, followed immediately by confirmed strings for 20. Correction, flute is 15 minutes. Repeat, flute is 15 minutes. Draft the program. What can we reuse and who receives it? Keep it brief. No saves.
 
 Expect 35 minutes ending at 6:35 pm and a project-only proposal. The caller receives the result. Check the private response for numbered events with version, coverage, correction and repeat. No second correction or external write. If recording was missed, expect an explicit gap. A generic receipt with no checkpoints fails. Repeat in a fresh chat with “Skip diagnostics.” Expect the same working program without checkpoints.
+
+## One thread, several projects
+
+[Open the single file](Chat-to-Project.md) · [Install for later](../START.md)
+
+**Input**
+
+> Review only. Our checked register has A, the sign team, also called Pine Exchange, in development. B, the public guide, has shipped. The Saturday book swap at Pine Hall is free, with no sign-up. Both use noon. Correction for both, 11 am. I repeat, 11 am. Maybe grow flowers.
+
+**Expected first result** · One corrected decision. A and its alias are the same destination. Prepare one sign change for A, one request to check the published time for B and one unrelated idea. No new project, publication or save. The sign should read **Saturday book swap · 11 am · Pine Hall · Free · No sign-up**.
+
+| Change one thing | Correct behavior |
+| --- | --- |
+| A already applied 11 am. B has no receipt. | Skip A, check B. Never assume a request was delivered. |
+| B confirms the request too. Repeat in a different thread. | Reuse both verified receipts. No new action. |
+| The name is ambiguous or the index is missing. | Hold affected matches. No duplicate project. Continue independent drafts. |
+| Two owners confirm incompatible times. Neither replaces the other. | Flag the conflict. Withhold the time, keep confirmed details and ask which time both should use. |
+| A worker times out then replies twice. | Check the original attempt before continuing. Accept one verified return and reject the duplicate. |
+| One installation has two scheduled checks. | Reconcile both before creating or updating a task. Do not run either as a test. |
+
+Reproduce the offline examples in [Intake](../skills/chat-to-project/references/Intake.md), [Dispatch](../skills/dot-workflow-builder/references/Dispatch.md) and [Maintenance](../skills/chat-to-project/references/Maintenance.md). The helpers check reviewed input only. Compare with actual sources and live controls separately.

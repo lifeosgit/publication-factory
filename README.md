@@ -5,6 +5,7 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 | What do you have? | What can you leave with? |
 | --- | --- |
 | A long discussion full of corrections | [Chat to Project](chat-to-project/README.md) gives you a current brief, first draft and next action. |
+| One conversation about several projects | [Sort a mixed thread](chat-to-project/TRY.md#one-thread-several-projects) turns one corrected time into a sign update and a separate request for a published guide. An unrelated idea stays in the backlog. |
 | An older project with conflicting copies | [Project Repair](chat-to-project/README.md#repair-an-existing-project) inside Chat to Project helps you find where to edit and which outputs need a refresh. |
 | The same multi-step job completed twice | [Dot Workflow Builder](chat-to-project/README.md#turn-repeated-work-into-a-skill) turns the method into a private skill draft with fictional checks. |
 | A project ready for GitHub review | [Dot GitHub Release](chat-to-project/GITHUB.md) checks a proposed checkpoint or release. Optional and read-only by default. |
@@ -21,13 +22,15 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 > Saturday at 11 am · Pine Hall\
 > Families welcome · No sign-up needed
 
-**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.6.0.
+**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.7.0.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
 ```
 
 Ask **“Review this thread”** for decisions, **“What's changed since the brief?”** for updates or **“Turn this into a project”** for a first draft and a handoff. On completion, look for [advice about keeping the original](chat-to-project/TRY.md#decide-what-to-keep). No chat is archived or deleted.
+
+**Try the same thread twice.** Ask “Which projects already use this decision?” Recheck after the first result is saved and verified. Expect only outstanding changes. [Update choices](START.md#choose-your-update-settings) are separate from installation.
 
 **Check before work.** Select the skill explicitly and ask “Preflight only. Show the loaded version, checked release, mode, target and gaps. Stop.” Read the response, then send the task separately. Use this [two-turn check](START.md#check-before-work) if the app displays only final replies.
 

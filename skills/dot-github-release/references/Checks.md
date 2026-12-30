@@ -15,6 +15,8 @@ This fictional receipt should return `public_review` for a proposed pull request
   "scope_confirmed": true, "secrets_clear": true, "personal_data_clear": true,
   "branch": "topic", "pull_request": "new", "head_current": true,
   "prior_action": "clear", "tests_passed": true, "evidence_checked": true,
+  "first_use_checked": true, "discovery_checked": true,
+  "upgrade_checked": true, "feedback_checked": true,
   "rights_checked": true, "examples_checked": true, "package_checked": true
 }
 ```
@@ -61,3 +63,5 @@ git diff --cached --binary --full-index --no-color --no-ext-diff --no-textconv "
 ```
 
 Verify both exit statuses, all intended paths, new files, modes, deletions and the base separately. Repeat immediately before the authorized action. The two hashes must match. A diff omits unstaged and untracked work. The helper cannot detect a truncated stream, inspect binary contents or verify the base. It flags a few review categories without showing values. Inspect all changes and resolve every flag manually. Never treat empty flags as clearance. Keep the hashes in private review metadata only. For an empty change first verify the prior effect. For a connector, compare the complete reviewed tree and exact staged bytes with the same trusted representation twice. Never substitute a partial API diff or the sample values.
+
+Public receipts also need the four checks in [Public first use and upgrades](Delivery.md#public-first-use-and-upgrades). Earlier receipts without these checks require a new review. Do not infer them from successful CI. Existing private receipts require no promotion checks.

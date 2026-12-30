@@ -3,13 +3,21 @@
 **Before** · A book swap sign says 10 am at Oak Hall. The organizer later changed both details.\
 **After** · **Free book swap · Saturday, 11 am · Pine Hall · No sign-up.** The sign, brief and next chat all use the corrected details.
 
-**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.6.0.
+**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.7.0.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
 ```
 
 [Installation help](../START.md) · [Try without installing](Chat-to-Project.md) · [Examples and checks](TRY.md) · [Release data for agents](release.json)
+
+## One conversation, several projects
+
+> Sort this thread by project. Check the index and earlier names first. Show what is new, already applied or uncertain. Draft only.
+
+A sign in progress and a published guide both mention the same book swap. The organizer corrects the start twice to **11 am**. Keep one decision. Update the proposed sign once and prepare one change request for the guide. A passing thought about flowers stays with the ideas. A later thread can refer to the sign by an old name. Check what actually landed before doing more.
+
+[Try the mixed case](TRY.md#one-thread-several-projects) · [Inspect the routing example](../skills/chat-to-project/references/Intake.md) · [Choose updates](../START.md#choose-your-update-settings)
 
 ## Check before work
 
@@ -84,7 +92,7 @@ For multi-step setup, look for numbered checkpoints from intake unless you opted
 
 ## Optional GitHub checkpoint or release
 
-[Dot GitHub Release 1.0.0](GITHUB.md) is optional. It starts with a read-only review of a proposed project checkpoint or release. A private checkpoint stays private. A public release needs a reviewed, shareable package. Check the acting account, repository identity, visibility, exact scope and current version before any authorized write. General GitHub maintenance is outside this skill.
+[Dot GitHub Release 1.1.0](GITHUB.md) is optional. It starts with a read-only review of a proposed project checkpoint or release. A private checkpoint stays private. A public release needs a reviewed, shareable package. Check the acting account, repository identity, visibility, exact scope and current version before any authorized write. General GitHub maintenance is outside this skill.
 
 ```text
 Install only Dot GitHub Release for me and check it. Keep GitHub read-only. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -119,6 +127,12 @@ To add the companion manually, repeat the matching installation route separately
 **For everyday use**
 
 > Use Chat to Project. Process this thread. Recover the decisions and open work, check what we can reuse and give me the first useful result. Leave the source in place.
+
+**Optional short routing rule for a host that supports preferences**
+
+> For requests to sort a conversation or set up, compare or repair projects, use Chat to Project if available. Reuse existing projects and route only the necessary work. Otherwise tell me what is missing. Leave unrelated tasks alone.
+
+This rule is optional. It cannot install skills, grant access or keep a process running in every chat. Use a name or the selection menu when the route matters.
 
 ### If you want to give feedback
 

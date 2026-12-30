@@ -58,3 +58,9 @@ git diff --check
 ## Resume after a failure
 
 Keep a private receipt with source IDs and revisions, last complete coverage, decision, issue, previous release, tested head, checks, released commit, installation readback, retest state and next action. Keep unfinished work open across scans. Recheck the live state after any timeout before retrying. A merged change with a failed installation needs an installation retry only. Count an independent user outcome separately from automated checks, downloads and maintainer trials.
+
+## Personal checks and maintainer work
+
+A personal check compares installed packages to their published versions. Follow [the update guide](../skills/chat-to-project/references/Maintenance.md). A maintenance report uses only explicitly designated private records. Reuse the [current snapshot](../skills/chat-to-project/references/Journal.md#storage-and-reporting) and report missing coverage. Do not forward it to maintainers. Opening a public case is a separate choice.
+
+If a maintainer has authorized periodic research, choose one concrete gap. Search by task. Shortlist current, actively reviewed upstream projects with relevant examples and compatible licensing. Check issues, maintenance, tests and releases alongside stars. Inspect the smallest applicable source files in full at pinned revisions. Never execute an upstream hook. Record the scope, review evidence, a comparison with the current behavior and a passing or failing fictional case. Leave unchanged work alone. Test changes to roles, project bindings and the exact return path before any authorized upgrade.

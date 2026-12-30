@@ -1,0 +1,126 @@
+"""Replay one private manager's bounded call history. No execution or storage."""
+import json
+from pathlib import Path
+import re
+import runpy
+import sys
+
+# Reuse the sibling checker under isolated Python without changing the import path.
+build = runpy.run_path(str(Path(__file__).resolve().with_name("build.py")))
+keys, label, require = (build[k] for k in ("keys", "label", "require"))
+BINDING = "job project manager manager_version call child child_version intent output return_to resume"
+
+
+class Hold(Exception):
+    """Fixed reason only. Never echo rejected input."""
+
+
+def check(ok, reason):
+    if not ok:
+        raise Hold(reason)
+
+
+def version(versions, name):
+    if name == "user":
+        return None
+    row = versions.get(name)
+    check(row is not None, "unverified-version")
+    keys(row, "approved loaded")
+    check(row["loaded"] == row["approved"] and isinstance(row["loaded"], str)
+          and re.fullmatch(r"[0-9]{1,5}(?:\.[0-9]{1,5}){2}", row["loaded"]), "stale-version")
+    return row["loaded"]
+
+
+def replay(packet):
+    keys(packet, "system job project manager versions direct events")
+    system = packet["system"]
+    keys(system, "coverage names registry")
+    inventory = dict(coverage=system["coverage"], names=system["names"], matches=[])
+    _, reason = build["check_system"](inventory, system["registry"])
+    check(not reason, reason)
+    routes = {row["name"]: row for row in system["registry"]}
+    owner, project = label(packet["manager"]), label(packet["project"])
+    direct, versions, events = packet["direct"], packet["versions"], packet["events"]
+    require(isinstance(versions, dict) and isinstance(events, list) and 1 <= len(events) <= 25)
+    if owner == "user":
+        check(direct is not None, "direct-denied")
+        keys(direct, "named authorized")
+        check(direct["authorized"] is True, "direct-denied")
+        label(direct["named"])
+    else:
+        check(direct is None, "direct-denied")
+        if owner != "chat-to-project":
+            parent = routes.get(owner)
+            check(parent and parent["role"] == "coordinator" and parent["caller"] == "user"
+                  and parent["project"] in (None, project), "invalid-manager")
+    root = dict(job=label(packet["job"]), project=project, manager=owner,
+                manager_version=version(versions, owner))
+    closed, waiting, uncertain = {}, None, False
+    for event in events:
+        op, key = event["op"], event["key"]
+        require(op in ("call", "timeout", "return", "reconcile"))
+        keys(key, BINDING)
+        call = label(key["call"])
+        check(all(key[k] == v for k, v in root.items()), "foreign-job")
+        if op == "call":
+            keys(event, "op key")
+            check(not uncertain, "reconcile-first")
+            check(not waiting, "active-call")
+            check(call not in closed, "duplicate-call")
+            check(len(closed) < (1 if direct else 8), "call-limit")
+            child = label(key["child"])
+            label(key["resume"])
+            check(not direct or direct["named"] == child, "direct-denied")
+            route = routes.get(child)
+            context = dict(project=project, intent=key["intent"], caller=owner,
+                           return_to=key["return_to"], invocation="explicit")
+            # Only the two reviewed packages also accept an explicit parent handoff.
+            if route and child in build["COMPANIONS"]:
+                check(owner in ("chat-to-project", "user"), "route-mismatch")
+                route = dict(route, caller=owner, return_to=owner, invocation="explicit")
+            check(route and route["role"] == "specialist" and key["output"] == route["output"]
+                  and build["can_dispatch"](route, context), "route-mismatch")
+            check(key["child_version"] == version(versions, child), "stale-version")
+            waiting = key
+            continue
+        if call in closed:
+            check(event == closed[call], "conflicting-return")
+            raise Hold("duplicate-return")
+        check(waiting is not None and waiting == key, "unmatched-call")
+        check(uncertain == (op == "reconcile"), "reconcile-first" if uncertain else "no-timeout")
+        if op == "timeout":
+            keys(event, "op key")
+            uncertain = True
+            continue
+        keys(event, "op key status result evidence gap")
+        status = event["status"]
+        require(status in ("done", "partial", "blocked") or (uncertain and status == "absent"))
+        label(event["evidence"])
+        if status in ("done", "partial"):
+            label(event["result"])
+        else:
+            require(event["result"] is None)
+        if status == "done":
+            require(event["gap"] is None)
+        else:
+            label(event["gap"])
+        closed[call] = event
+        waiting, uncertain = None, False
+
+    if waiting:
+        return dict(status="reconcile" if uncertain else "waiting", key=waiting)
+    return dict(status="returned" if direct else "resume", key=key, outcome=status,
+                result=event["result"], evidence=event["evidence"], gap=event["gap"])
+
+
+if __name__ == "__main__":
+    try:
+        raw = sys.stdin.buffer.read(65537)
+        require(len(raw) <= 65536 and len(sys.argv) == 1)
+        receipt = replay(json.loads(raw.decode("utf-8"), object_pairs_hook=build["unique"]))
+    except Hold as error:
+        receipt = dict(status="hold", reason=str(error))
+    except (KeyError, TypeError, ValueError, RecursionError):
+        print("Invalid dispatch. Check the reviewed fields.", file=sys.stderr)
+        sys.exit(2)
+    print(json.dumps(receipt, sort_keys=True))

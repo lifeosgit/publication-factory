@@ -1,4 +1,4 @@
-# Dot GitHub Release · 1.0.0
+# Dot GitHub Release · 1.1.0
 
 A club has a folder of notes, a member list and a finished event planner. The public project needs the planner, one fictional example and a way to test it. A private checkpoint needs enough information to resume the unfinished work. Neither destination needs the member list.
 
@@ -12,7 +12,7 @@ Select Dot GitHub Release explicitly in the host's skill picker. You can use it 
 
 > Use Dot GitHub Release. Preflight only. Check the loaded version against the current release, identify the intended repository and its actual visibility, and show available access and limits. I want a public preview. Stop before project work, tests or writes.
 
-A useful receipt might read “Dot GitHub Release · 1.0.0 · local files match the reviewed release · public preview · destination private · blocked · no writes.” A local match alone does not establish which skill the host selected. Expect an explicit gap where the app cannot check the release or see the repository. A planned delegation is still a plan.
+A useful receipt might read “Dot GitHub Release · 1.1.0 · local files match the reviewed release · public preview · destination private · blocked · no writes.” A local match alone does not establish which skill the host selected. Expect an explicit gap where the app cannot check the release or see the repository. A planned delegation is still a plan.
 
 **Second message** — Choose one after checking the receipt.
 
@@ -35,3 +35,9 @@ A branch pushed to a public repository is already public. Review the files and h
 Use a fictional planner with one stale time in a flyer, two copies of a member roster, and an older project with the same name. Test a public request against a private destination. Expect a hold, with no visibility change. Then verify the right public destination and prepare only reviewed files with fictional names. In a separate private checkpoint, keep open decisions and recovery steps. Change the reviewed bytes before submission and check for a hold. Replay a verified completed action and expect no second PR. Never use a live push as a test.
 
 [Feedback](../FEEDBACK.md) · [Evidence and limits](EVIDENCE.md) · [MIT license](../LICENSE)
+
+## What changed in 1.1.0
+
+For a public page, ask a fresh reader to find the first useful result from the task description alone. Check the short description, license, accurate topics, release index, working links, first example, update path, recovery and feedback. [Four public checks](../skills/dot-github-release/references/Delivery.md#public-first-use-and-upgrades) now hold a review that lacks this evidence. Review older public receipts again. Private checkpoints do not require public material.
+
+If this helped with real work, a star can help you find the project again. For feedback, [describe the result](../FEEDBACK.md) in your own words. Both are optional.

@@ -3,7 +3,7 @@
 **Before** · The sign says noon. The organizer changed the start to 2 pm.\
 **After** · One sign reads **Free Saturday seed exchange · 2 pm**. The handoff carries the correction.
 
-Paste one line into ChatGPT, dot or Codex. This requests **Chat to Project** and **Dot Workflow Builder** (2.6.0). Both are free under the MIT license. [Project Repair](chat-to-project/README.md#repair-an-existing-project) is included. To request only one skill, name it with the same link.
+Paste one line into ChatGPT, dot or Codex. This requests **Chat to Project** and **Dot Workflow Builder** (2.7.0). Both are free under the MIT license. [Project Repair](chat-to-project/README.md#repair-an-existing-project) is included. To request only one skill, name it with the same link.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -15,13 +15,29 @@ Review each package and confirm in your app if prompted. Where available, upload
 
 ## Optional GitHub add-on
 
-[Dot GitHub Release 1.0.0](chat-to-project/GITHUB.md) is separate. Use it to review a project checkpoint or release. Skip it for ordinary project work. Installing it grants no permission to write to GitHub.
+[Dot GitHub Release 1.1.0](chat-to-project/GITHUB.md) is separate. Use it to review a project checkpoint or release. Skip it for ordinary project work. Installing it grants no permission to write to GitHub.
 
 ```text
 Install only Dot GitHub Release for me and check it. Keep GitHub read-only. https://github.com/lifeosgit/publication-factory/blob/main/START.md
 ```
 
 [Download Dot GitHub Release](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/dot-github-release.zip) · [Inspect the folder](https://github.com/lifeosgit/publication-factory/tree/main/skills/dot-github-release)
+
+## Choose your update settings
+
+After a verified installation, choose once if you want checks. Keep manual checks and **ask before updating** if undecided. A link or download never schedules work.
+
+| Preference | Result |
+| --- | --- |
+| Manual | Check only when asked. Leave existing tasks alone. |
+| Weekly or daily | Confirm local time, private destination, permitted run records and scope. Reuse one host task. Without a scheduler, use the manual request below. |
+| Ask or automatic patches | Ask for every change by default. Explicit automatic mode can cover verified compatible patch updates to an idle, unmodified installation only. Always review new access, major and minor releases. |
+
+> Compare my installed versions with the verified release. Summarize only the private checks I selected. Show what changed and ask before installing anything.
+
+When installing, offer the choices once after verification if no preference is known. Apply [the maintenance checks](skills/chat-to-project/references/Maintenance.md) to any requested change. Verify the saved schedule and next run. If the user says “Stop reports”, pause the matching task and verify. “Stop automatic updates” restores approval for each change. No external reporting.
+
+For 2.6.0 users, finish active jobs first. Retain the previous package. Recheck saved routes against the [companion rules](skills/dot-workflow-builder/references/Dispatch.md#packaged-specialists), then run [the mixed example](chat-to-project/TRY.md#one-thread-several-projects). Restore the verified previous package if that check fails. No project data migration is required.
 
 ## Check before work
 

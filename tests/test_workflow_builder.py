@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "dot-workflow-builder"
 ARCHIVE = ROOT / (NAME + ".zip")
 PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py",
+         "references/Dispatch.md", "scripts/dispatch.py",
          "scripts/preflight.py")
 PRIVATE = r"(?i)(?:docs|drive)\.google\.com/|chatgpt\.com/(?:c|g)/|/workspace/|/mnt/data/|@gmail\.com"
 
