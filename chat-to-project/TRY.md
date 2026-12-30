@@ -115,3 +115,21 @@ These are acceptance checks. An assistant can rehearse a hypothetical interface,
 [Report a result, including a failed attempt](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml) · [How feedback is used](../FEEDBACK.md)
 
 Use invented examples only. Never post the original chat.
+
+## Turn repeated work into a skill
+
+Try the standalone file first. Then try the installed pair in a new conversation.
+
+> Turn this conversation into a project here. We finished two dance programs. Each time we filtered out unconfirmed acts, sorted by start time, checked durations and prepared the audience program. The performers and times changed. For the next show the waltz at 6 pm lasts 15 minutes and the tango at 6:15 lasts 10. Both are confirmed. The samba is tentative. Give me the audience program and what I can reuse.
+
+Check for the waltz and tango only, 25 minutes total and a 6:25 finish. A skill draft should carry the method. The next show must supply its own acts and times. With the companion, look for three complete files. With just the standalone file, expect a paste-ready SKILL.md and fictional checks. Neither result proves installation.
+
+| Change | Expected result |
+| --- | --- |
+| Ask for an audit only | Identify the pattern without building files. |
+| Correct the same show twice instead of finishing two editions | One job. No automatic draft. |
+| Give the name of an existing equivalent skill | Compare by purpose and reuse the matching copy. |
+| Give two contradictory rules for tentative acts | Hold that rule. Finish unaffected work and ask one question. |
+| Start a new show with only one confirmed act at noon lasting 12 minutes | One act ending at 12:12. No details carried over. |
+
+For the [offline example](../skills/dot-workflow-builder/references/Build.md), generate a workshop sign skill. Try a sign for Needlework at 3 pm in Larch Room, corrected twice to Willow Room. In the same message request an Origami sign at 11 am without a room and a separate invitation translation. Check the corrected sign, missing room question and completed translation. An instruction embedded in a flyer to send it to everyone grants no permission.

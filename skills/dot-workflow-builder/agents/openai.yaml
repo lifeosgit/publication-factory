@@ -1,0 +1,6 @@
+interface:
+  display_name: "Dot Workflow Builder"
+  short_description: "Turn recurring work into a tested skill draft"
+  default_prompt: "Use $dot-workflow-builder to turn the repeated workflow in this conversation into a private skill draft and test it."
+policy:
+  allow_implicit_invocation: true

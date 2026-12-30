@@ -5,7 +5,7 @@ Turn a long conversation into a project brief, reusable instructions and a usefu
 **Paste one line into ChatGPT, dot or Codex.**
 
 ```text
-Install Chat to Project for me and check it. If you cannot install it, use it here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
 ```
 
 [Installation help](../START.md) · [Try without installing](Chat-to-Project.md) · [Examples and checks](TRY.md) · [Release data for agents](release.json)
@@ -25,7 +25,15 @@ These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or
 
 **[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
 
-Free · MIT · Version 2.2.1 · No code, extra server or GitHub account needed to try it
+Free · MIT · Version 2.3.0 · No code, extra server or GitHub account needed to try it
+
+## Turn repeated work into a skill
+
+After each of two workshops you checked the latest room and time, made a sign and checked it against the notes. Ask **“Turn this thread into a project and give me the first result.”** Chat to Project can now draft a reusable sign maker alongside the sign. The next workshop supplies its own details. Two corrections to one sign still make one job.
+
+The [Dot Workflow Builder companion](../skills/dot-workflow-builder/SKILL.md) produces a private SKILL.md, a launcher and fictional checks. An audit only identifies a candidate. If you already have an equivalent skill, reuse it. If you want a provisional draft from one worked example, ask directly. Nothing in your chat is sent to this repository.
+
+[Download the companion](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/dot-workflow-builder.zip) · [How the offline builder works](../skills/dot-workflow-builder/references/Build.md) · [What we learned from six projects](RESEARCH.md)
 
 ## Ask in your own words
 
@@ -44,6 +52,8 @@ Try [the one-link guide](../START.md) first. If your assistant cannot finish ins
 | dot or ChatGPT with Skills | Open **Plugins → Skills → Add** and upload the ZIP where supported. Check the scan and installed list. You can also ask your assistant to inspect and install the [skill folder](https://github.com/lifeosgit/publication-factory/tree/main/skills/chat-to-project). | Select Chat to Project and ask for its version and seed exchange smoke test without attaching a file. |
 | Local Codex | Extract the complete `chat-to-project` folder into `~/.agents/skills/` for your account or `.agents/skills/` for one trusted project. Check for existing copies first. | Ask “Use $chat-to-project to run the seed exchange smoke test.” Check for one current sign at 2 pm. |
 | Private project without skill installation | Add the [single file](Chat-to-Project.md) to project sources. Save the project rule below if supported. | Ask for a small setup and check that the assistant can read the file. If it cannot, attach it directly. |
+
+To add the companion manually, repeat the matching installation route separately with `dot-workflow-builder.zip` or the `dot-workflow-builder` folder. Ask for Dot Workflow Builder by name or use `$dot-workflow-builder` in Codex. Run [the two-job check](TRY.md#turn-repeated-work-into-a-skill). The main skill and standalone file still work alone.
 
 **Project rule**
 

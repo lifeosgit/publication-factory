@@ -16,6 +16,10 @@ Use an authorized maintainer account. A separate runner can repeat these steps. 
 8. **Verify.** Reopen main, inspect the merge commit and check its CI. Compare published files and ZIP against the tested bytes. Check the actual download paths. For discovery, test relevant task queries against the root README and inspect the skill directory from a clean context. Record the query, coverage and source revision. Search indexing can lag. Keep the previous verified version until this succeeds. If verification fails, pause distribution, correct or revert through a checked pull request and verify again.
 9. **Update and retest.** For an authorized installation compare its current files to the previous release. Preserve local changes and platform metadata. Update one matching copy only, reopen it and run the [smoke test](README.md#install-once-for-repeat-use). Restore the last working copy if needed. Other users choose when to upgrade. With permission, reply in the original thread with the version link and a short retest request. Otherwise keep a draft. A retest stays unconfirmed until someone reports the outcome.
 
+## Companion checks
+
+Treat [Dot Workflow Builder](../skills/dot-workflow-builder/SKILL.md) as part of this release. Test the main workflow without the companion and with both packages from the same revision. Check each ZIP separately. Keep generated drafts and test transcripts out of both. A partial installation needs only its missing part. Repeat the [two-job exercise](TRY.md#turn-repeated-work-into-a-skill) after a change and distinguish direct selection from automatic routing.
+
 ## Rebuild and verify
 
 Use Python 3.11+ at the root of a trusted checkout. Inspect changes before running code. The shared checks protect the other packages without rebuilding them.

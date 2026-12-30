@@ -27,15 +27,16 @@ class ProjectStart(unittest.TestCase):
 
     def test_install_routes_resolve(self):
         page = START.read_text()
-        for path in ('chat-to-project.zip', 'skills/chat-to-project',
+        for path in ('dot-workflow-builder.zip', 'skills/dot-workflow-builder',
+                     'chat-to-project.zip', 'skills/chat-to-project',
                      'chat-to-project/Chat-to-Project.md', 'chat-to-project/release.json'):
             self.assertIn('/' + path + ')', page)
         for link in re.findall(r'\]\(([^)]+)\)', page):
-            target = link
+            target = link.split("#", 1)[0]
             if '://' in link:
                 self.assertTrue(link.startswith((REPO + '/',
                     'https://raw.githubusercontent.com/lifeosgit/publication-factory/')))
-                target = link.split('/main/', 1)[1]
+                target = target.split('/main/', 1)[1]
             path = (ROOT / target).resolve()
             self.assertTrue(path.is_relative_to(ROOT) and path.exists(), link)
 

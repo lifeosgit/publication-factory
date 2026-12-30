@@ -16,6 +16,15 @@ SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
            "references/Retest.md", "references/Routes.md", "scripts/plan.py", "scripts/feedback.py")
 
 
+BUILDER = ROOT / "skills/dot-workflow-builder"
+SECOND = ROOT / "dot-workflow-builder.zip"
+PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py")
+
+
+def companion():
+    return {BUILDER.name + "/" + name: safe(BUILDER / name).read_bytes() for name in PARTS}
+
+
 def contents():
     result = {"chat-to-project/" + name: safe(SKILL / name).read_bytes() for name in SOURCES}
     result["chat-to-project/references/Chat-to-Project.md"] = safe(FILE).read_bytes()
@@ -28,6 +37,9 @@ def release_record(sources):
     version = re.fullmatch(r"# Chat to Project · (\d+\.\d+\.\d+)", heading)
     if not version or heading not in sources["chat-to-project/SKILL.md"].decode().splitlines():
         raise ValueError("Version mismatch")
+    files = companion()
+    if "# Dot Workflow Builder · " + version[1] not in files[BUILDER.name + "/SKILL.md"].decode().splitlines():
+        raise ValueError("Companion version mismatch")
     info = {
         "name": "chat-to-project", "version": version[1], "license": "MIT",
         "repository": "https://github.com/lifeosgit/publication-factory",
@@ -39,6 +51,13 @@ def release_record(sources):
         "single_file": "chat-to-project/Chat-to-Project.md",
         "checks": "chat-to-project/TRY.md", "evidence": "chat-to-project/EVIDENCE.md",
         "feedback": "FEEDBACK.md", "archive": ARCHIVE.name,
+        "companion": {
+            "name": BUILDER.name, "version": version[1], "skill": "skills/" + BUILDER.name,
+            "summary": "Create a private skill draft from a recurring process with fictional tests.",
+            "archive": SECOND.name,
+            "archive_sha256": sha256(safe(SECOND).read_bytes()).hexdigest(),
+            "files_sha256": {key: sha256(value).hexdigest() for key, value in sorted(files.items())}
+        },
         "archive_sha256": sha256(safe(ARCHIVE).read_bytes()).hexdigest(),
         "files_sha256": {name: sha256(value).hexdigest()
                          for name, value in sorted(sources.items())}
@@ -52,9 +71,14 @@ def check():
         raise ValueError("Refresh the embedded workflow")
     if safe(RECORD).read_bytes() != release_record(sources):
         raise ValueError("Refresh the Chat to Project release record")
-    with ZipFile(safe(ARCHIVE)) as archive:
+    check_zip(ARCHIVE, sources)
+    check_zip(SECOND, companion())
+
+
+def check_zip(path, sources):
+    with ZipFile(safe(path)) as archive:
         if sorted(archive.namelist()) != sorted(sources) or archive.comment:
-            raise ValueError("Unexpected entries in the Chat to Project package")
+            raise ValueError("Unexpected package entries")
         for entry in archive.infolist():
             data = sources[entry.filename]
             if (entry.external_attr >> 16 != 0o100644 or entry.extra or entry.comment
@@ -69,6 +93,7 @@ if __name__ == "__main__":
         data = contents()
         safe(COPY).write_bytes(data["chat-to-project/references/Chat-to-Project.md"])
         safe(ARCHIVE).write_bytes(package(data))
+        safe(SECOND).write_bytes(package(companion()))
         safe(RECORD).write_bytes(release_record(data))
     check()
-    print("Chat to Project skill matches all eight reviewed files and the release record.")
+    print("Both skill packages match their reviewed sources and release record.")

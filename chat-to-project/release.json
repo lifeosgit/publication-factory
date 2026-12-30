@@ -1,6 +1,6 @@
 {
   "name": "chat-to-project",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "license": "MIT",
   "repository": "https://github.com/lifeosgit/publication-factory",
   "summary": "Turn a conversation into a project brief, decisions, tasks and a handoff.",
@@ -21,11 +21,25 @@
   "evidence": "chat-to-project/EVIDENCE.md",
   "feedback": "FEEDBACK.md",
   "archive": "chat-to-project.zip",
-  "archive_sha256": "eb2f2dc3232e32f03bf3d2d957cc1002977e903c560624a91925f11060dec55f",
+  "companion": {
+    "name": "dot-workflow-builder",
+    "version": "2.3.0",
+    "skill": "skills/dot-workflow-builder",
+    "summary": "Create a private skill draft from a recurring process with fictional tests.",
+    "archive": "dot-workflow-builder.zip",
+    "archive_sha256": "0355e3e67540169789db51f7a43388354725c9cccb151e4f5c3152729916a8e0",
+    "files_sha256": {
+      "dot-workflow-builder/SKILL.md": "e16312394149382bb550ddaf15e8fb258ba39a7f308c4d282d3355b23e513092",
+      "dot-workflow-builder/agents/openai.yaml": "bf4ab4cb3b9723795a55ff31c98edc7afd19cc74e5409f52cb67991f3fb82f6a",
+      "dot-workflow-builder/references/Build.md": "f905b63fb66b15ca5c7e8065fdf253cacb34aed5ffcd881366834a88fc2fabc5",
+      "dot-workflow-builder/scripts/build.py": "3ca70c6803ff0b7014d81a2ae3a4779103c61839106d40d6403721b689050552"
+    }
+  },
+  "archive_sha256": "9f7f48100b78b3230262f820dfda021f13ceec37a0bf88ee10667a5d74bf7103",
   "files_sha256": {
-    "chat-to-project/SKILL.md": "9f2f6b4ffb06fff289882f4af97bde3bad957178b6bf11de0df736fab4636575",
+    "chat-to-project/SKILL.md": "4635a3bb15b18a7d4df9976db75475548af96959127276b954a3254271c52900",
     "chat-to-project/agents/openai.yaml": "ab32a8c8c2f9601c1cf55b83e2eedf6d35a7031d02f89e2509d14a02b237f6f1",
-    "chat-to-project/references/Chat-to-Project.md": "18161880ec641021f1bbcdf72ee98fc351de80596524ed1e8247b8b2b7b835a1",
+    "chat-to-project/references/Chat-to-Project.md": "3cc8da5742c78fe640c569f8272619422d74ff682d63c6a20517cc7dbe7dca05",
     "chat-to-project/references/Decisions.md": "f605240fb2c8e6f494a07de5f84ccee62edcb37002ed68a4332634deb25a104f",
     "chat-to-project/references/Retest.md": "90db24c3bb9b07afc3dfade71f12521ab65d33a221d28449dc4fc26c77b70b04",
     "chat-to-project/references/Routes.md": "0c96f07e7210eed281426e00a91b34855e8d167ba31b898cb0e937d4b25a547d",

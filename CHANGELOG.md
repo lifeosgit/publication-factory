@@ -1,5 +1,12 @@
 # Change history
 
+## 2.3.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
+
+- Turn repeated work in a selected thread into a private skill draft. An audit reports the opportunity. A setup can include a draft with fictional checks. Retries and corrections add no jobs.
+- [Install both skills](START.md) or keep the standalone workflow. One release record covers the two separate packages. A generated draft needs its own installation request.
+- Added a mixed request check after a generated skill missed an independent translation. [See the results](chat-to-project/EVIDENCE.md) and [the design comparison](chat-to-project/RESEARCH.md).
+- The [Dot Ecosystem portfolio](PORTFOLIO.md) now links to each workflow and its examples.
+
 ## 2.2.1 · Chat to Project
 
 - A completed draft sometimes ended without the optional feedback question. Added an explicit final response check and an offline decision for when to ask or skip. A declined invitation, repeated correction or missing input should never trigger a follow-up request.
