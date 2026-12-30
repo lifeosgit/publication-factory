@@ -1,0 +1,21 @@
+{
+  "intake": {
+    "sponsor": "Example Foundation",
+    "program": "Garden Learning",
+    "cycle": "2030",
+    "applicant": "Example Group"
+  },
+  "goal": [
+    "education"
+  ],
+  "deliverable": [
+    "guide"
+  ],
+  "audience": [
+    "beginner"
+  ],
+  "method": [
+    "practice"
+  ],
+  "evidence": "Fictional call v1"
+}
