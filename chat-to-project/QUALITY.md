@@ -6,7 +6,9 @@
 Continue the current task without restarting or changing versions. Start a private quality journal now. Mark this as a late start. Leave earlier steps unobserved. Use the version you can verify, otherwise say unknown. Read the checkpoint guide at https://github.com/lifeosgit/publication-factory/blob/main/skills/chat-to-project/references/Journal.md if accessible. Use only an already approved private run folder. Otherwise keep the journal here and give me a copy-ready report. Record the sequence, stage, issue category, result and evidence for each decision, delegation, correction, repeat and readback. Keep separate work items distinct using temporary numbers. Never include names, source content, links, private paths or credentials. At the end give me the problems, recoveries, missing checks and next check. Send nothing.
 ```
 
-**Starting a new job?** A multi-step setup in 2.5.0 tracks the stages as the assistant works. New categories cover source gaps, ambiguous identity, competing copies and stale outputs. You can ask to skip this. The assistant cannot watch other conversations, inspect hidden activity or capture actions it did not observe. Closing a chat without a saved checkpoint can lose progress.
+**Before work** · An explicit [preflight only](TRY.md#check-before-work) ends before journaling or project work. It reports the loaded and checked release versions separately, mode, target and gaps. Send the task in a second turn after reviewing the check.
+
+**Starting a new job?** During multi-step setup, 2.6.0 asks the assistant to record observable events unless you opt out or the work is sensitive or requires an incompatible format. Look for numbered checkpoints or a verified private save. Missing events stay unknown. A subscription, version check or successful draft proves no recording. The assistant cannot capture hidden activity or watch other chats.
 
 | What you have | What to do |
 | --- | --- |
@@ -14,6 +16,12 @@ Continue the current task without restarting or changing versions. Start a priva
 | A local private folder and Python | Use the [checkpoint guide](../skills/chat-to-project/references/Journal.md). Reopen the checkpoint before resuming. Preserve a conflicting file and investigate before retrying. |
 | A report to review | Share a copy of the private summary or checkpoint in a trusted private chat. Remove any extra notes containing real details. Use the review request below. |
 | An idea for a public report | Prepare a separate unsent draft. Inspect it and replace the case with unrelated fictional inputs. Never upload the private log. |
+
+## Keep the original until you can resume
+
+At completion check the [recommendation](TRY.md#decide-what-to-keep) against evidence. An uncertain save means keep the original and reopen the destination. Unfinished work needs a handoff and the original. Consider archive only after verifying the result, history coverage and recovery. Retain any original still needed for provenance. The workflow never archives or deletes a chat.
+
+A journal is a private diagnostic record. A [GitHub project checkpoint or release](GITHUB.md) is a separate action with its own scope and visibility checks. Never copy the journal into a repository.
 
 ## Ask another assistant to review it
 

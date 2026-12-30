@@ -1,8 +1,9 @@
 # Chat to Project
 
-Turn a long conversation into a project brief, reusable instructions and a useful first result. Pick up an [unfinished project](#find-the-current-decisions) or [repair an existing one](#repair-an-existing-project) while preserving its history.
+**Before** · A book swap sign says 10 am at Oak Hall. The organizer later changed both details.\
+**After** · **Free book swap · Saturday, 11 am · Pine Hall · No sign-up.** The sign, brief and next chat all use the corrected details.
 
-**Paste one line into ChatGPT, dot or Codex.**
+**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.6.0.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -10,24 +11,30 @@ Install Chat to Project and Dot Workflow Builder for me and check both. If you c
 
 [Installation help](../START.md) · [Try without installing](Chat-to-Project.md) · [Examples and checks](TRY.md) · [Release data for agents](release.json)
 
+## Check before work
+
+Explicitly select the skill. Its first visible response should identify the loaded skill and version, the release version it could verify, the mode, target, visibility and any gaps. Label an attachment “single file only”. Mark missing evidence unverified.
+
+**Need confirmation first?** Use two turns. Send only the request below, especially in an app that shows just the final reply. Review the result, then send your actual task separately.
+
+> Use Chat to Project. Preflight only for a private draft in this chat. Stop before project work or any write.
+
+This check ends before any project search, draft, journal, update or installation. Try the same request with either companion by name. [Check the failure cases](TRY.md#check-before-work). A subscription or installed entry cannot establish which skill ran, whether another host has the same version, what sources are readable or whether a journal exists.
+
 ## Which job do you need?
 
-| Before | Ask in the chat | What you get |
-| --- | --- | --- |
-| The sign says 10 am at Oak Hall. Two corrections are buried in the discussion. | “Turn this chat into a project and give me the sign.” | **Free book swap · Saturday, 11 am · Pine Hall · No sign-up.** A short brief and an opener let someone else continue. |
-| Your brief already has 11 am. The venue changed. A volunteer proposed a raffle. | “What should we add to our project from this thread?” | Change Oak Hall to Pine Hall once. The raffle stays a proposal. Repeating the update adds nothing. |
-| One organizer says entry is free. Another confirmed $5. | “Sort out this thread. What can we finish?” | Keep the admission line open. Arrange the welcome and browsing tables now. Ask which price applies. |
-| The first astronomy workshop moves to Sunday. The same discussion contains a monthly equipment log. | “Update the handoff.” | The workshop moves. The log still lists one telescope in unknown condition. |
-| The Studio team has made two signs. The Gallery team asks for a sign too. | “Where should the sign maker run?” | Keep the draft in Studio. Only the approved caller in Studio can request and receive its sign. |
-| The assistant tried to save a brief, then the connection dropped. | “Check the run before retrying.” | The [private journal](QUALITY.md) shows an open attempt. Reopen the destination. If the latest brief is there, confirm it once and skip the retry. |
+| Ask in the chat | What you get |
+| --- | --- |
+| “We agreed on free entry and also confirmed a $5 fee. What can we finish?” | Leave admission open. Arrange the welcome and browsing tables now. Ask which price applies. |
+| “The brief already says 11 am. We moved to Pine Hall and someone suggested a raffle. What's new?” | One venue change. Keep the raffle as a proposal. Repeating the update adds nothing. |
+| “We finished the sign. Can we close this thread?” | [A recommendation](TRY.md#decide-what-to-keep) based on what's still unique here, whether the handoff was checked and whether anything is pending. |
+| “The connection dropped while saving. Check before retrying.” | Look for the attempt in the [private journal](QUALITY.md). Reopen the destination. If the latest brief is there, confirm it once and skip the retry. |
 
 These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or [run the same cases](TRY.md).
 
-[**Get the single file**](Chat-to-Project.md) · [Plain text](https://raw.githubusercontent.com/lifeosgit/publication-factory/main/chat-to-project/Chat-to-Project.md) · [Try the book swap](TRY.md) · [Share a result](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml)
+[**Get the single file**](Chat-to-Project.md) · [Plain text](https://raw.githubusercontent.com/lifeosgit/publication-factory/main/chat-to-project/Chat-to-Project.md) · [Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip) · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Share a result](https://github.com/lifeosgit/publication-factory/issues/new?template=try.yml)
 
-**[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
-
-Free · MIT · Version 2.5.0 · No code, extra server or GitHub account needed to try it
+Free · MIT · No code, extra server or GitHub account needed to try it
 
 ## Find the current decisions
 
@@ -35,7 +42,7 @@ Free · MIT · Version 2.5.0 · No code, extra server or GitHub account needed t
 
 The first chat may be missing. A past automation run can still show that the organizer moved Saturday watering from 8 to 9 am. If the project ID, team and task match, the draft can say **Saturday watering · 9 am · One volunteer needed**. A different team using the same name keeps its own schedule. [Try the missing transcript](TRY.md#recover-a-volunteer-rota).
 
-Before asking you a question or assembling any project setup, conversion, repair or upgrade, the assistant must [check the available sources](../skills/chat-to-project/references/Discovery.md). The app performs the reads. The skill supplies the instructions.
+For setup, conversion, repair or upgrade the assistant must [check the available sources](../skills/chat-to-project/references/Discovery.md) before asking for missing details or preparing the result. The app performs the reads. The skill supplies the instructions.
 
 1. Respect explicit limits such as “Use only this chat.” Otherwise check the current discussion and attachments, related accessible chats and projects, the originating automation and its run history, connected Drive, Library, the approved workspace and other relevant connected sources. Search only within the permitted account and audience. Discovery is read-only.
 2. Open relevant matches. Check stable IDs, aliases, purpose and ownership. Trace decisions, corrections, tasks, outputs and dependencies to their sources. A title or a search hit alone cannot settle a conflict.
@@ -59,15 +66,31 @@ Keep an active run on its current version and leave pending actions open until v
 
 After each of two workshops you checked the latest room and time, made a sign and checked it against the notes. Ask **“Turn this thread into a project and give me the first result.”** Chat to Project can now draft a reusable sign maker alongside the sign. The next workshop supplies its own details. Two corrections to one sign still make one job.
 
+[Check the scope first](TRY.md#choose-what-to-reuse). Match existing projects and skills by purpose, owner and aliases. A stable method can become a skill. A one-time independent review can go to a temporary agent if available and authorized. A different owner or audience with ongoing work and its own records may need a separate private project.
+
 The [Dot Workflow Builder companion](../skills/dot-workflow-builder/SKILL.md) produces a private SKILL.md, a launcher and fictional checks. An audit only identifies a candidate. If you already have an equivalent skill, reuse it. If you want a provisional draft from one worked example, ask directly. Nothing in your chat is sent to this repository.
 
 **Before activation**, review one proposed route. For example, Chat to Project explicitly asks the Studio sign maker for a sign and gets one checked draft back. If you also asked for an invitation translation, Chat to Project handles that separately. If another skill already owns the sign, resolve the overlap first. A global workflow needs a portable method demonstrated in at least two distinct projects, a complete inventory check and approval.
 
 [Download the companion](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/dot-workflow-builder.zip) · [How the offline builder works](../skills/dot-workflow-builder/references/Build.md) · [What we learned from six projects](RESEARCH.md)
 
+## Decide what to keep
+
+At the end of project work, expect a short recommendation without having to ask. **Keep** the chat if evidence is missing or work is open. **Hand off first and keep open** if unique information still needs to reach the next chat. Once the work is complete, check that the destination contains the corrected result and a recovery path. Consider **archive** only when nothing unique or pending depends on the original. **Retain** it if its provenance or history still matters. Chat to Project never archives or deletes anything. [Try the checks](TRY.md#decide-what-to-keep).
+
 ## Review a run privately
 
-Multi-step setup records short checkpoints from intake unless you opt out or the work is sensitive or needs a strict format. Without approved private storage they stay in the conversation, marked unsaved. If work is already underway on 2.3.0, [start a journal midway](QUALITY.md) without changing versions. Earlier steps stay unknown. A private checkpoint never goes into a public report.
+For multi-step setup, look for numbered checkpoints from intake unless you opted out or the work is sensitive or needs a strict format. Without approved private storage they stay in the conversation, marked unsaved. If work is already underway on 2.3.0, [start a journal midway](QUALITY.md) without changing versions. Earlier steps stay unknown. A private checkpoint never goes into a public report.
+
+## Optional GitHub checkpoint or release
+
+[Dot GitHub Release 1.0.0](GITHUB.md) is optional. It starts with a read-only review of a proposed project checkpoint or release. A private checkpoint stays private. A public release needs a reviewed, shareable package. Check the acting account, repository identity, visibility, exact scope and current version before any authorized write. General GitHub maintenance is outside this skill.
+
+```text
+Install only Dot GitHub Release for me and check it. Keep GitHub read-only. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+```
+
+[Download the optional ZIP](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/dot-github-release.zip) · [Inspect the skill](../skills/dot-github-release/SKILL.md) · [Try a fictional review](TRY.md#check-a-github-request)
 
 ## Ask in your own words
 
@@ -83,7 +106,7 @@ Try [the one-link guide](../START.md) first. If your assistant cannot finish ins
 
 | Where you work | Setup | Check in a new conversation |
 | --- | --- | --- |
-| dot or ChatGPT with Skills | Open **Plugins → Skills → Add** and upload the ZIP where supported. Check the scan and installed list. You can also ask your assistant to inspect and install the [skill folder](https://github.com/lifeosgit/publication-factory/tree/main/skills/chat-to-project). | Select Chat to Project and ask for its version and seed exchange smoke test without attaching a file. |
+| dot or ChatGPT with Skills | Open **Plugins → Skills → Add** and upload the ZIP where supported. Check the scan and installed list. You can also ask your assistant to inspect and install the [skill folder](https://github.com/lifeosgit/publication-factory/tree/main/skills/chat-to-project). | Select Chat to Project, check its version, then run the seed exchange smoke test without an attachment. |
 | Local Codex | Extract the complete `chat-to-project` folder into `~/.agents/skills/` for your account or `.agents/skills/` for one trusted project. Check for existing copies first. | Ask “Use $chat-to-project to run the seed exchange smoke test.” Check for one current sign at 2 pm. |
 | Private project without skill installation | Add the [single file](Chat-to-Project.md) to project sources. Save the project rule below if supported. | Ask for a small setup and check that the assistant can read the file. If it cannot, attach it directly. |
 
@@ -91,7 +114,7 @@ To add the companion manually, repeat the matching installation route separately
 
 **Project rule**
 
-> Read Chat-to-Project.md when I ask to review a thread, recover open work, compare a discussion with a project or prepare a handoff. Use it for project setup, conversion, repair and upgrades. Before asking project questions or preparing the setup, check relevant sources within my limits and report gaps. Draft here by default. Preserve the original and verify each authorized save.
+> Read Chat-to-Project.md when I ask to review a thread, recover open work, compare a discussion with a project or prepare a handoff. Use it for project setup, conversion, repair and upgrades. Before asking project questions or preparing the setup, check relevant sources within my limits and report gaps. Draft here by default. Preserve the original and verify each authorized save. At completion recommend whether to keep the chat, hand off first or consider archive after verification.
 
 **For everyday use**
 
@@ -103,7 +126,9 @@ After a successful task, your assistant can ask what worked or what to change. Y
 
 ### Included tools
 
-The skill includes the complete single-file workflow. An optional [feedback check](../skills/chat-to-project/scripts/feedback.py) compares a proposed public post with the approved version offline. It never contacts GitHub. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. The app must perform any source lookup. A saved skill does not retain your work.
+Start with the tools already available in the app. If useful, use an existing approved free app or MCP connection within its permissions. No new API charges, servers, dependency installs or account expansion. Optional Python 3.11+ checks use the standard library offline. Without Python, check the same facts in text.
+
+The skill includes the complete single-file workflow. An optional [feedback check](../skills/chat-to-project/scripts/feedback.py) compares a proposed public post with the approved version offline. It never contacts GitHub. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies from reviewed JSON on standard input and saves nothing. The app must perform any source lookup. A saved skill does not retain your work.
 
 **Upgrading the builder from 2.3.0?** An older input without a route is unbound. Add the project evidence, inventory and caller details in the [builder guide](../skills/dot-workflow-builder/references/Build.md). Review the new preview and approve the exact revision before ZIP export or use. A revision identifies the reviewed plan. Only the owner can approve it. Installation needs its own authorization.
 

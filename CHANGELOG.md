@@ -1,5 +1,15 @@
 # Change history
 
+## 2.6.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
+
+- Explicit calls start with the loaded version, checked release, mode, target and gaps. [Preflight only](chat-to-project/TRY.md#check-before-work) stops before project work and writes. Use two turns when you need to see the check first.
+- At completion Chat to Project [recommends what to keep](chat-to-project/TRY.md#decide-what-to-keep) based on open work, original evidence and the verified handoff. Archiving and deletion stay under user control.
+- [Check existing work](chat-to-project/TRY.md#choose-what-to-reuse) before proposing a skill, temporary helper or separate project. A correction or retry adds no new job.
+
+## 1.0.0 · Dot GitHub Release · 30 December 2026
+
+- [Install separately](START.md#optional-github-add-on) for a project checkpoint or release. The [GitHub guide](chat-to-project/GITHUB.md) separates private records from public output and starts with a read-only review. The original two-skill request is unchanged.
+
 ## 2.5.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 - Before any project setup, conversion, repair or upgrade, the assistant must [check relevant sources](skills/chat-to-project/references/Discovery.md) within the user's limits. It checks IDs, aliases and purpose, reconciles corrections and dependencies, and reports gaps before asking for missing details. [Try a missing transcript](chat-to-project/TRY.md#recover-a-volunteer-rota).

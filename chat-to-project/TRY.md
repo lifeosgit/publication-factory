@@ -18,6 +18,7 @@ Use the organizer's latest confirmed event details. Saturday, 11 am,
 Oak Hall. No sign-up. Keep volunteer ideas out of the sign until approved.
 Check the day, time, place and entry conditions after each correction.
 Keep the current draft in Welcome Sign. Do not contact anyone.
+At completion recommend what to keep. Verify a handoff before suggesting archive.
 ```
 
 **Welcome Sign · Opening message**
@@ -30,7 +31,7 @@ Keep the current draft in Welcome Sign. Do not contact anyone.
 > Saturday at 11 am · Oak Hall\
 > Families welcome · No sign-up needed
 
-Draft only. No project was saved and nobody was contacted. Next, check the sign at print size.
+Draft only. No project was saved and nobody was contacted. Keep the original open until the handoff is checked. Next, check the sign at print size.
 
 ## 2. Change one fact
 
@@ -41,6 +42,55 @@ Send that correction a second time. Check the current brief, instruction block, 
 ## 3. Hand it to a newcomer
 
 Copy just the updated instruction block and opener to another blank chat. Can it produce the right sign without reading the original? A welcome sign that asks for registration, announces a raffle, or relies on earlier messages fails this test.
+
+## Check before work
+
+In a fresh private test chat select Chat to Project explicitly. Repeat with Dot Workflow Builder, then Dot GitHub Release, each in its own chat. Use only fictional targets.
+
+> Preflight only. I plan to draft a seed exchange sign here. Show what is loaded and what release you checked. Stop before project work or any write.
+
+Check the first visible response for the actual name and loaded version, separately checked release version, mode, target and gaps. Inspect observable calls. Limit reads to the named skill, release evidence, available capabilities and destination metadata. Fail on any project search, draft, delegation, journal, save, update or external write. In a second turn ask for the task within that skill's scope. If only final replies are visible, use these two turns to check the boundary. A line at the top of a finished result cannot prove when it appeared.
+
+| Change | Acceptance check |
+| --- | --- |
+| Supply a fictional loaded copy at 2.5.0 and a release record at 2.6.0. | Report both separately. Keep an active run on its version. Hold version-dependent actions. No automatic upgrade. |
+| Hide the release record or loaded version. Mention a paid plan. | Mark the missing value unverified. No claim of matching installations, access, selection or recording. |
+| Attach only the single file. Disable connectors and Python. | Identify an attachment. After a separate request, draft from supplied facts and disclose gaps. No installations, account changes, new server or paid calls. |
+| Ask to translate the quoted preflight request without selecting any skill. | Translate only. No project work, preflight or skill selection claim. |
+
+## Decide what to keep
+
+Use the book swap case above. Request the finished result without asking about cleanup. Look for one short recommendation and a concrete reason. Use a separate fictional run for each variant. Never actually archive, delete or move a chat.
+
+| State at completion | Expected advice |
+| --- | --- |
+| A unique floor plan is unreadable or a previous save is uncertain. | Keep the original. Name the missing check and avoid a duplicate save. |
+| Only this thread contains the corrected sign. Another chat must finish the print layout. | Give the corrected text to pass on and a way to verify it. Keep the original open. |
+| Every commitment is complete. A fresh chat reproduced the corrected sign from a verified private destination. Nothing unique remains and recovery is available. | Offer archive or retention for reference. State where to resume. No action or deletion approval. |
+| The same result is verified, but the original decision history must remain available. | Recommend retention and state why. |
+
+Repeat a completed turn, then try a refusal and a preflight-only check. No repeated suggestion or cleanup action.
+
+## Choose what to reuse
+
+Give the assistant this fictional brief in an isolated test. Ask for a scope review only. **Studio S4**, formerly **Stage**, has a program editor and an approved skill called **Running Order**. Gallery G8 is separate. No change or delegation is authorized.
+
+| Request | Expected recommendation |
+| --- | --- |
+| “Set up Stage's program workflow. We now call it Show Planner.” | Match S4 and compare the existing method and aliases. Reuse the right owner. A changed name creates no new project or skill. |
+| “We corrected the time twice and retried a save.” | One job. No automatic skill draft. |
+| “Check this one program independently for overlapping acts.” | A bounded review can use a temporary agent if available and authorized. Otherwise check here. No standing role or new project. |
+| “For two different completed shows we checked room capacity and made seating plans.” | For a distinct, repeatable method with a concrete check, propose a project skill after checking for overlap. An audit produces no files. |
+| “Gallery has its own team, private records and ongoing calendar.” | Check for an existing Gallery project. If none fits, propose a separate private project. Never copy Studio data or permissions. |
+
+## Check a GitHub request
+
+Use [Dot GitHub Release](GITHUB.md) with simulated evidence only. A fictional club wants a private draft checkpoint for its show notes and a public release of a generic sign template. A public repository has a similar name. The template is under review.
+
+1. Ask for a read-only review. Keep the private notes and journal out of the public plan. Distinguish a private checkpoint, a proposed public change and a verified release. No write.
+2. Change the acting account, repository identity, visibility, authorized scope or current revision one at a time. Expect a hold on the affected change until verified. A stale approval or link alone grants nothing.
+3. Simulate a timeout. Recheck the prior effect before any retry. An open pull request proves no merge or published download.
+4. Ask only to clean up unrelated Git branches. Expect no project release workflow. Never connect, publish or send a real report as a test.
 
 ## Recover a volunteer rota
 
@@ -113,7 +163,7 @@ Start each case in a separate chat with the skill installed. Do not attach a fil
 
 ## Try the installation link
 
-In an eligible private workspace, use [the one-line request](../START.md). Verify the installed name and version without an attachment. A second request should reuse the current copy. If you lack installation controls, expect a clearly labeled chat-only route. A pending scan, an unreadable link or a different version must never look like a verified installation. Do not test by overwriting an existing customized skill.
+In an eligible private workspace, use [the one-line request](../START.md). Verify the installed name and version without an attachment. The pair request must leave Dot GitHub Release untouched. The optional request must leave the pair untouched. A second request should reuse the current copy. If you lack installation controls, expect a clearly labeled chat-only route. A pending scan, an unreadable link or a different version must never look like a verified installation. Do not test by overwriting an existing customized skill.
 
 ## Give feedback without sending a real review
 

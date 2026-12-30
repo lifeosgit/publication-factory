@@ -1,0 +1,6 @@
+interface:
+  display_name: "Dot GitHub Release"
+  short_description: "Prepare a public release or a private checkpoint"
+  default_prompt: "Use $dot-github-release to verify the route and prepare this GitHub project. Show the checked version and destination before changes."
+policy:
+  allow_implicit_invocation: true

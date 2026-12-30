@@ -1,6 +1,6 @@
 {
   "name": "chat-to-project",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "license": "MIT",
   "repository": "https://github.com/lifeosgit/publication-factory",
   "summary": "Recover project context, assemble a private project or repair an existing workflow.",
@@ -25,35 +25,58 @@
   "journal": "skills/chat-to-project/references/Journal.md",
   "feedback": "FEEDBACK.md",
   "archive": "chat-to-project.zip",
+  "scope": "skills/chat-to-project/references/Scope.md",
+  "github_release": {
+    "name": "dot-github-release",
+    "skill": "skills/dot-github-release",
+    "version": "1.0.0",
+    "optional": true,
+    "guide": "chat-to-project/GITHUB.md",
+    "archive": "dot-github-release.zip",
+    "archive_sha256": "f5283d666148fd71f850eb1e23aac516fa962e3c54b076f7122fcb37018b7c65",
+    "files_sha256": {
+      "dot-github-release/SKILL.md": "86ab4a75d42a99082df39249cdb599f9ad5166033c8b0d32a70569231703f92c",
+      "dot-github-release/agents/openai.yaml": "fae9ae71a31ee3d0561f429682a07cfe6c274fbf74b440b827d24b117d81e1a5",
+      "dot-github-release/references/Checks.md": "c9c7c7fb98ac65b24453af52e742453b7d80206f4dbac505474dce05c8576a89",
+      "dot-github-release/references/Delivery.md": "27e91bfa9d28460d513797d0b346e9a3b1ca8d5947f313827ffb33eac776dbfd",
+      "dot-github-release/scripts/check.py": "f50b0730b1080a950f5cfc9e8cae0bedecdfb4b4a95248248f1670fd87f10980",
+      "dot-github-release/scripts/preflight.py": "fd5f8c8f836b3179eacf5a2332b6ad847a630cebca8b0695db584ce9811b7c69",
+      "dot-github-release/scripts/snapshot.py": "07656ffdec5b5d0115595b74c7f6ba8fcc20aefa8ec90ebd2cfa29204ce887cf"
+    }
+  },
   "companion": {
     "name": "dot-workflow-builder",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "skill": "skills/dot-workflow-builder",
     "summary": "Create a private skill draft from a recurring process with fictional tests.",
     "archive": "dot-workflow-builder.zip",
-    "archive_sha256": "3a139514be5aaa0b0038508bfc7ef7d24e515ab0b11d85e89df13c484d0bf18c",
+    "archive_sha256": "6abf045131ba0c18a1219bfb230608447f8d01ea00a14b351edc0681970394e4",
     "files_sha256": {
-      "dot-workflow-builder/SKILL.md": "6e2ffa0f15829bf048c7caecc73c362f7da8cd237b1992504c57f39fedd8774c",
+      "dot-workflow-builder/SKILL.md": "00b2115002a47e5db1466d3f8784543b715cbf632ec673ead6bef7b62218e88d",
       "dot-workflow-builder/agents/openai.yaml": "bf4ab4cb3b9723795a55ff31c98edc7afd19cc74e5409f52cb67991f3fb82f6a",
-      "dot-workflow-builder/references/Build.md": "892de8943a6a714d274232f3bf96cdd530f65d4cea51a0225d8857058d239db7",
-      "dot-workflow-builder/scripts/build.py": "b554b6864141082958e3f09b914e1c7c89957552ff775ce768f6b2c7b5645733"
+      "dot-workflow-builder/references/Build.md": "3498b9e3c74014d98a24d79d897419bec920e3304a30d6d658e704562f88c626",
+      "dot-workflow-builder/scripts/build.py": "2aa8c084cd16a9929222a6269e82ac3c75ee510011a43eb5df192f3c6499c738",
+      "dot-workflow-builder/scripts/preflight.py": "fd5f8c8f836b3179eacf5a2332b6ad847a630cebca8b0695db584ce9811b7c69"
     }
   },
-  "archive_sha256": "62166291d8a94dcf90100c85f01ca55d458e6f543211aaa349682ff5bd5846a5",
+  "archive_sha256": "c886ff7a3048132febf9ca3ce868cab01f751acb887dbcc14a9b1ba1db44a227",
   "files_sha256": {
-    "chat-to-project/SKILL.md": "975fd04b73e43fadc3d4025ad6d94a9ccd7b6599f800b0f5fd8b2db6f551395d",
+    "chat-to-project/SKILL.md": "48612f9516fdca06996a49964cd39af4acac91fb33412b7386362ee949158035",
     "chat-to-project/agents/openai.yaml": "ab32a8c8c2f9601c1cf55b83e2eedf6d35a7031d02f89e2509d14a02b237f6f1",
-    "chat-to-project/references/Chat-to-Project.md": "56c3d282763d48220e184ec44504d00e09dabb374bcbbb72f5a94fdfdb813991",
+    "chat-to-project/references/Chat-to-Project.md": "95ff6629c97ce5a53383357fddc271fad1d949b1e08e8140ada4bd227db0c139",
     "chat-to-project/references/Decisions.md": "f605240fb2c8e6f494a07de5f84ccee62edcb37002ed68a4332634deb25a104f",
     "chat-to-project/references/Discovery.md": "fa1d7cc149902817cf0430e00f0aae82da6177fca798290894c88a14fe28205e",
-    "chat-to-project/references/Journal.md": "339f9c526a71b03bfe6348fac3e6f46852300c53740f7843a69d6bd5ed2f2d01",
+    "chat-to-project/references/Journal.md": "3e88bda67c87f66a04c54b4447e575bf5976af3272dcf4c234b9f124bd130662",
     "chat-to-project/references/Project-Repair.md": "2f6c6460f75f534d04c51e97dddd15f0fc923a83eff6606284918b66db64cd67",
     "chat-to-project/references/Retest.md": "90db24c3bb9b07afc3dfade71f12521ab65d33a221d28449dc4fc26c77b70b04",
     "chat-to-project/references/Routes.md": "69f7c13f499878bb72a83512c62f3b561e15ca16b2ec279b676a05c7a59cd6ae",
+    "chat-to-project/references/Scope.md": "78df31130bed3d5e506a97e3bdc510ab6f036a000ba742f86dfb28d811a30e17",
     "chat-to-project/scripts/discover.py": "1dedf6b9378a64c1d54255dfdceb0b9ba1d0247e556c9233f9845f69a73e5c62",
     "chat-to-project/scripts/feedback.py": "f1ecb3ef30717b5e1880b51d306a47f14bd2ba3229678678722df936921d1bbb",
-    "chat-to-project/scripts/journal.py": "3bf8025655f85c18373c3ae65d92d6e8cf11c3765301bea0f4a715ce7fce3749",
+    "chat-to-project/scripts/journal.py": "348bcc2bf05b557eceb3b5b227788785cfd351e6ab80bcc0db72bfd20a44585b",
     "chat-to-project/scripts/plan.py": "abfad25b74602db177114ffd272b546e9aa3a3e291639015a56191020181627e",
-    "chat-to-project/scripts/repair.py": "b837f4cbf6d5b4e81d233be78a16cfb35b3fb56870a4b21b9ec5ae4ed9a0bfcd"
+    "chat-to-project/scripts/preflight.py": "fd5f8c8f836b3179eacf5a2332b6ad847a630cebca8b0695db584ce9811b7c69",
+    "chat-to-project/scripts/repair.py": "b837f4cbf6d5b4e81d233be78a16cfb35b3fb56870a4b21b9ec5ae4ed9a0bfcd",
+    "chat-to-project/scripts/route.py": "687f394e9cb0636af96660ad5643bb0586ed668ddc71acce1fcffdf4619db79e"
   }
 }
