@@ -2,6 +2,10 @@
 
 Use only the pattern that fits. Fill in the facts. Omit unknown fields unless the gap changes the work.
 
+## Before any project handoff
+
+Complete [discovery](Discovery.md) for builds and repairs. Bind the handoff to one verified identity. Reopen live dependencies by reference in a new thread. For an existing system use [Project Repair](Project-Repair.md). Pass the approved data source, revision, required fields, responsible role and return destination. Keep changing values in their authoritative location. A necessary offline snapshot must be dated, minimal, read-only and checked before reuse. Never copy personal data into project-wide settings.
+
 ## Where the work runs
 
 - **dot or ChatGPT.** Work with the selected conversation and authorized project sources. Check visible history, destination, audience, memory, project rules and existing chats before any approved write. Do not infer controls from a menu description. If a private destination cannot be verified, keep the draft here. For a move, require the user to identify the source and destination, check eligibility, and verify the preserved history and pin state afterwards. An unavailable move stays unconfirmed.

@@ -1,6 +1,6 @@
 # Chat to Project
 
-Turn a long conversation into a project brief, reusable instructions and a useful first result. Keep the original chat. Continue later with the corrected decisions intact.
+Turn a long conversation into a project brief, reusable instructions and a useful first result. Pick up an [unfinished project](#find-the-current-decisions) or [repair an existing one](#repair-an-existing-project) while preserving its history.
 
 **Paste one line into ChatGPT, dot or Codex.**
 
@@ -27,7 +27,33 @@ These are fictional exercises. [See the checks and their limits](EVIDENCE.md) or
 
 **[Download the skill](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/chat-to-project.zip)** · [Inspect its instructions](../skills/chat-to-project/SKILL.md) · [Check the decision planner](../skills/chat-to-project/references/Decisions.md)
 
-Free · MIT · Version 2.4.1 · No code, extra server or GitHub account needed to try it
+Free · MIT · Version 2.5.0 · No code, extra server or GitHub account needed to try it
+
+## Find the current decisions
+
+> Set up Cedar Garden's volunteer rota. We used to call it East Beds. Give me the next shift and what we still need.
+
+The first chat may be missing. A past automation run can still show that the organizer moved Saturday watering from 8 to 9 am. If the project ID, team and task match, the draft can say **Saturday watering · 9 am · One volunteer needed**. A different team using the same name keeps its own schedule. [Try the missing transcript](TRY.md#recover-a-volunteer-rota).
+
+Before asking you a question or assembling any project setup, conversion, repair or upgrade, the assistant must [check the available sources](../skills/chat-to-project/references/Discovery.md). The app performs the reads. The skill supplies the instructions.
+
+1. Respect explicit limits such as “Use only this chat.” Otherwise check the current discussion and attachments, related accessible chats and projects, the originating automation and its run history, connected Drive, Library, the approved workspace and other relevant connected sources. Search only within the permitted account and audience. Discovery is read-only.
+2. Open relevant matches. Check stable IDs, aliases, purpose and ownership. Trace decisions, corrections, tasks, outputs and dependencies to their sources. A title or a search hit alone cannot settle a conflict.
+3. Report what was read and where evidence is missing, restricted or incomplete. Keep unresolved choices open and finish independent work. Ask only for a detail that still affects the result after the permitted checks. No tool can recover history it cannot access.
+
+## Repair an existing project
+
+> Repair our handmade catalog. Two labels disagree with the item record. Show what should change and where. Keep it read-only.
+
+Suppose the editor confirmed a height of 14 cm in the catalog. The shelf and packing labels still say 12 cm. [Project Repair](../skills/chat-to-project/references/Project-Repair.md) works inside Chat to Project, even for a project built by hand. The standalone file also covers repair. No third skill is needed.
+
+| Role | Where the work belongs |
+| --- | --- |
+| Catalog editor | Correct the item in one editable record. If the record already says 14 cm, leave it alone. |
+| Label maker | Generate both labels from that record. Store a derived copy only with a reference to its source and revision. |
+| Reviewer | Check both drafts against the source. Flag older copies and preserve the original history. |
+
+Keep an active run on its current version and leave pending actions open until verified. A read-only review gives the repair plan and drafts. For an authorized change, recheck the source revision first and reopen the results afterward. [Try two stale labels and a pending save](TRY.md#repair-a-handmade-catalog).
 
 ## Turn repeated work into a skill
 
@@ -45,7 +71,7 @@ Multi-step setup records short checkpoints from intake unless you opt out or the
 
 ## Ask in your own words
 
-We tested automatic selection in **English and Russian** for reviewing a conversation and updating a project. See [the test record](EVIDENCE.md).
+See [the test record](EVIDENCE.md) for earlier checks of automatic selection in **English and Russian**. Selection depends on the host.
 
 After installation, try **“Review this thread”** to list decisions and unfinished work. Ask **“What from this chat belongs in the existing project?”** for just the changes. Ask **“Turn this into a project”** for the full setup. A direct **CTP** command in a work conversation requests an audit. Use the same intent in your own language.
 
@@ -65,7 +91,7 @@ To add the companion manually, repeat the matching installation route separately
 
 **Project rule**
 
-> When I ask to review a thread, recover open work, compare a discussion with a project, prepare a handoff or turn a conversation into a project, read Chat-to-Project.md. Draft here by default. Preserve the original and verify each authorized save. Ask for the missing source if you cannot read it.
+> Read Chat-to-Project.md when I ask to review a thread, recover open work, compare a discussion with a project or prepare a handoff. Use it for project setup, conversion, repair and upgrades. Before asking project questions or preparing the setup, check relevant sources within my limits and report gaps. Draft here by default. Preserve the original and verify each authorized save.
 
 **For everyday use**
 
@@ -77,7 +103,7 @@ After a successful task, your assistant can ask what worked or what to change. Y
 
 ### Included tools
 
-The skill includes the complete single-file workflow. An optional [feedback check](../skills/chat-to-project/scripts/feedback.py) compares a proposed public post with the approved version offline. It never contacts GitHub. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. For a fresh start bring the latest private handoff. A saved skill does not retain your work.
+The skill includes the complete single-file workflow. An optional [feedback check](../skills/chat-to-project/scripts/feedback.py) compares a proposed public post with the approved version offline. It never contacts GitHub. The optional [offline planner](../skills/chat-to-project/scripts/plan.py) checks explicit decisions and dependencies with Python 3.11+. It reads reviewed JSON from standard input, makes no network requests and saves nothing. With no Python, use the same check in text. The app must perform any source lookup. A saved skill does not retain your work.
 
 **Upgrading the builder from 2.3.0?** An older input without a route is unbound. Add the project evidence, inventory and caller details in the [builder guide](../skills/dot-workflow-builder/references/Build.md). Review the new preview and approve the exact revision before ZIP export or use. A revision identifies the reviewed plan. Only the owner can approve it. Installation needs its own authorization.
 
@@ -88,7 +114,7 @@ To update, compare the [change history](../CHANGELOG.md) with the installed vers
 ## Start in the conversation you want to keep
 
 1. Open [Chat-to-Project.md](Chat-to-Project.md), review it and select **Download raw file**.
-2. Attach it in that private conversation in ChatGPT Work or with your dot. On a phone you can also copy the [plain text](https://raw.githubusercontent.com/lifeosgit/publication-factory/main/chat-to-project/Chat-to-Project.md) and paste it above your request. Starting elsewhere? Include your idea or a short excerpt with the decisions and corrections. Remove sensitive details.
+2. Attach it in that private conversation in ChatGPT Work or with your dot. On a phone you can also copy the [plain text](https://raw.githubusercontent.com/lifeosgit/publication-factory/main/chat-to-project/Chat-to-Project.md) and paste it above your request. Starting elsewhere? Name the project or describe your idea. If a source remains unavailable after the checks, a short excerpt with sensitive details removed may be enough.
 3. Send one of these messages.
 
 **Preview first**

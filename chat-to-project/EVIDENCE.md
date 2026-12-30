@@ -1,4 +1,20 @@
-# What we checked in 2.4.1
+# What we checked in 2.5.0
+
+## Can the assistant recover a project when the opening chat is missing?
+
+In [2.4.1](https://github.com/lifeosgit/publication-factory/pull/17) a missing source could lead straight to an excerpt request. A wider search was possible but optional. The new [workflow](Chat-to-Project.md) requires a search within the user's boundaries and a coverage report before asking for missing details. It cannot expand access.
+
+| Maintainer exercise | Observed result |
+| --- | --- |
+| [Volunteer rota](TRY.md#recover-a-volunteer-rota) variant with local files representing separate sources. The initial request gave only a run key and a folder. | The earlier standalone file also found the 9 am correction in this controlled case. The new standalone and packaged instructions both led to the right team, gate and gloves. Both distinguished the same-name project and reported the unavailable history and logo. No reminder was sent. |
+| [Handmade catalog](TRY.md#repair-a-handmade-catalog) with a stale copy, an active older run and an uncertain save | Both instruction paths kept the editor's 14 cm record and drafted two labels. The packaged trial simulated finding an existing correct packing label and skipped the repeated save. A simulated read cannot settle a real pending effect. |
+| Single file, corrected book swap, repeat and suggestion | One free Saturday sign at 11 am in Pine Hall with no sign-up. A fresh reader given only the opener reproduced the sign. A separate case with no accessible evidence asked for a short redacted excerpt. |
+
+The [discovery tests](../tests/test_project_discovery.py) caught an order-dependent match, an unverified owner, a correction shared by two plausible projects and an unclassified attachment missing from coverage. The [repair tests](../tests/test_project_repair.py) caught a disabled job whose target had disappeared. We fixed those cases and checked the repeat, holds and unaffected outputs. [Package tests](../tests/test_project_package.py) run the documented inventory on an isolated copy. The private journal accepts new source and repair categories.
+
+Codex listed both skills as enabled in a temporary profile. These trials used fictional inputs. They do not establish universal host selection, inspection of every connected account, a live migration or independent adoption. The local checks test the inventory supplied to them. The assistant is responsible for actual reads, permissions and verification.
+
+## Earlier checks in 2.4.1
 
 A fresh Work trial with [2.4.0](https://github.com/lifeosgit/publication-factory/pull/16) produced the correct club program, a project-only proposal and a receipt. It omitted the in-chat checkpoints. We added a final check for multi-step setups, including short answers and requests to keep work unsaved.
 

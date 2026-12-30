@@ -5,6 +5,7 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 | What do you have? | What can you leave with? |
 | --- | --- |
 | A long discussion full of corrections | [Chat to Project](chat-to-project/README.md) gives you a current brief, first draft and next action. |
+| An older project with conflicting copies | [Project Repair](chat-to-project/README.md#repair-an-existing-project) inside Chat to Project helps you find where to edit and which outputs need a refresh. |
 | The same multi-step job completed twice | [Dot Workflow Builder](chat-to-project/README.md#turn-repeated-work-into-a-skill) turns the method into a private skill draft with fictional checks. |
 | A photo of an object | [Treasures](KEEP.md) separates what you can see from what needs research and drafts a publication plan. Use [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md) separately. |
 
@@ -20,7 +21,16 @@ Turn a conversation into a project brief, decision log, next actions and a first
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
 ```
 
-Ask “Review this thread” for decisions or “What should we add to the project from this conversation?” to update a brief. We tested automatic selection with English and Russian requests in isolated sessions. Results depend on the host. [View the skill folder](skills/chat-to-project/) · [Release data for tools](chat-to-project/release.json)
+Ask “Review this thread” for decisions or “What should we add to the project from this conversation?” for just the changes. [View the skill folder](skills/chat-to-project/) · [Release data for tools](chat-to-project/release.json)
+
+**Where did we leave off?** You ask for the Cedar Garden volunteer rota. The original chat is missing. A previous automation run under the old name, East Beds, records a correction from 8 to 9 am. The project ID matches. Another team's Cedar Garden has a different ID. [Try the exercise](chat-to-project/TRY.md#recover-a-volunteer-rota).
+
+> **Cedar Garden · Saturday watering**\
+> 9 am · One volunteer still needed
+
+In 2.5.0, before asking you for details or assembling a project, the assistant checks relevant sources it can actually read in the permitted account and reports gaps. Say “Use only this chat” to limit the search. Installation grants no new access or background monitoring.
+
+**Where do I fix it?** You corrected an item's height to 14 cm in your catalog. Both printed labels still say 12 cm. [Project Repair](chat-to-project/TRY.md#repair-a-handmade-catalog) keeps one editable item record and shows how to regenerate both labels with a reference to that record. It's included in Chat to Project.
 
 **Before.** You agreed on a free Saturday book swap at 10 am at Oak Hall with no sign-up. Later you changed the time to 11 and moved to Pine Hall. A volunteer suggested registration. Which details belong on the sign?
 
@@ -32,7 +42,7 @@ Ask “Review this thread” for decisions or “What should we add to the proje
 
 Repeating the correction leaves one current sign. If two organizers confirm different prices, work on the room layout can continue while the price waits for a decision.
 
-**Did the save work?** A timeout leaves you with a finished sign and no confirmation. In 2.4.1 the [private journal](chat-to-project/QUALITY.md) flags the unfinished save. Reopen the destination. If the correct sign is there, record the check and keep one copy.
+**Did the save work?** A timeout leaves you with a finished sign and no confirmation. The [private journal](chat-to-project/QUALITY.md) flags the unfinished save. Reopen the destination. If the correct sign is there, record the check and keep one copy.
 
 [**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md)
 
