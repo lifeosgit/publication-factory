@@ -1,5 +1,11 @@
 # Change history
 
+## 2.0.0 · Chat to Project
+
+- Added an installable skill for dot, ChatGPT and Codex, with a portable one-file edition and a fresh-chat exercise.
+- Added checks for project reuse, specialist tasks, unresolved decisions, unfinished work and recovery after a partial save. Cleanup stays advisory.
+- Added an optional offline decision planner and a fictional admission conflict. A correction changes only the dependent work. Feedback stays private until the user chooses to share it.
+
 ## 0.4.0 · Treasures
 
 - Added an installable skill with the full workflow, a fresh-chat test and a private project fallback. The attachment still works on its own.

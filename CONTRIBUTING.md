@@ -16,7 +16,7 @@ Read [the terms](NOTICE.md) first. Use only your own work or material you have p
 
 ### Chat to Project
 
-Edit the [standalone source](chat-to-project/Chat-to-Project.md) directly. Test it in a fresh conversation with a fictional input and only this attachment. Check one correction and a repeat. Record what you observed, the host and any unavailable tools. Continue with [checks for all contributions](#checks-for-all-contributions).
+Edit the [standalone source](chat-to-project/Chat-to-Project.md) directly. Test it in a fresh conversation with a fictional input and only this attachment. Check one correction and a repeat. Record what you observed, the host and any unavailable tools. Edit the skill entry, guides or offline planner under skills/chat-to-project as needed. Run `python tools/build_chat_to_project.py` to refresh the embedded workflow and ZIP. Keep the one-file source authoritative. Check the conflict case in [TRY.md](chat-to-project/TRY.md) and test the extracted skill without repository context. Continue with [checks for all contributions](#checks-for-all-contributions).
 
 ### Treasures and Publication Factory
 
@@ -44,6 +44,7 @@ Use a trusted checkout and Python 3.11 or later.
 python tools/package.py --check
 python tools/build_suite.py --check
 python tools/build_skill.py --check
+python tools/build_chat_to_project.py --check
 python tools/treasures.py examples/treasures
 python -m unittest discover -s tests -v
 python tools/check.py examples/demo/handoff.json --plan examples/demo/publication.json

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chat to Project"
+  short_description: "Turn a discussion into a project you can resume"
+  default_prompt: "Use $chat-to-project to organize this conversation, preserve the original and give me the first useful result here."
