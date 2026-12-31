@@ -4,6 +4,10 @@
 
 Check every part of a long request against the original and each intended project. Keep simple ideas in the backlog and isolate paused or completed work. Reject unsupported reporting lines before dispatch. Preserve unresolved returns when independent work succeeds. The optional GitHub component stays at 1.1.0.
 
+## Dot DraftCheck 0.2.0 · 30 December 2026
+
+Add the [standalone offline checker](https://github.com/lifeosgit/dot-draftcheck/releases/tag/v0.2.0) to the [portfolio](PORTFOLIO.md#check-a-draft-offline). Try its browser example or use the Python package with editable facts and twenty fictional cases.
+
 ## 2.7.0 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 Sort one discussion across existing projects before creating a draft. Reuse prior decisions and check every affected destination on corrections. Verify worker returns, reconcile timeouts and count private diagnostics by run. Installation offers manual or scheduled checks and separate update choices. Dot GitHub Release 1.1.0 adds four public checks for first use, discovery, upgrades and feedback. Recheck older public receipts. No automatic enrollment.

@@ -23,6 +23,14 @@ Choose a starting point and try a fictional case in a private chat. Each setup i
 
 **Just need one stage of Treasures 0.4.0?** Download [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md). Try [reserving one copy shared by two bundles](examples/treasures/DEMO.md#two-bundles-one-shared-copy).
 
+## Check a draft offline
+
+[**Dot DraftCheck**](https://github.com/lifeosgit/dot-draftcheck) compares a draft with your own rules. Try a reserved bookend whose description hides a missing pad and invites a purchase. Select a finding, correct the text and run the check again.
+
+[Download the browser checker](https://github.com/lifeosgit/dot-draftcheck/releases/download/v0.2.0/DraftCheck.html) · [Watch the 29-second demo](https://github.com/lifeosgit/dot-draftcheck/releases/download/v0.2.0/DraftCheck-demo.mp4) · [Get the Python kit](https://github.com/lifeosgit/dot-draftcheck/releases/tag/v0.2.0)
+
+Open the HTML file locally for a quick check. The Python edition adds measurements, custom states and batch reports. Both work without an account or uploads. A person still reviews the meaning and decides whether to publish.
+
 ## Help shape the next version
 
 A useful report can be as short as “I changed the place. The brief changed but the sign kept the old address.” Use fictional details only. Search for a matching issue and add a comment, or start with one of the forms.
