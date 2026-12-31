@@ -1,4 +1,4 @@
-# Private maintenance · Chat to Project 2.7.1
+# Private maintenance · Chat to Project 2.8.0
 
 Installation starts no timer. Checks are manual by default. Updates require approval by default. There is no telemetry, public reporting or background service in this package.
 

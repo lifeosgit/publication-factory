@@ -65,3 +65,11 @@ git diff --cached --binary --full-index --no-color --no-ext-diff --no-textconv "
 Verify both exit statuses, all intended paths, new files, modes, deletions and the base separately. Repeat immediately before the authorized action. The two hashes must match. A diff omits unstaged and untracked work. The helper cannot detect a truncated stream, inspect binary contents or verify the base. It flags a few review categories without showing values. Inspect all changes and resolve every flag manually. Never treat empty flags as clearance. Keep the hashes in private review metadata only. For an empty change first verify the prior effect. For a connector, compare the complete reviewed tree and exact staged bytes with the same trusted representation twice. Never substitute a partial API diff or the sample values.
 
 Public receipts also need the four checks in [Public first use and upgrades](Delivery.md#public-first-use-and-upgrades). Earlier receipts without these checks require a new review. Do not infer them from successful CI. Existing private receipts require no promotion checks.
+
+## Private review for a delegated service
+
+A service can request a private draft review of a proposed public or private change. Add a `handoff` object to the original receipt for this route. Include `caller`, `recipient`, `project_id`, `work_id` and `delegation`. Get these from the checked assignment. Both routing fields name the immediate service.
+
+The [delegation check](../scripts/delegation.py) expects the Controller as `root` and the first entry of `lineage`. List the registered service path in order, ending at the caller. Include distinct `root_work_id`, `parent_work_id` and `work_id`, the same `project_id`, `caller` and `recipient`, `executor` of `dot-github-release`, `scope` of `draft`, the assignment's `grant` and an independently checked `observed_grant`. The host verifies the current roles, parent job, exact work, revision, versions and authority at every hop. Never trust a packet to provide its own permission.
+
+A verified new service request can return only `draft_review`. Return the evidence once to that service. A failed handoff check holds the operation. Preserve the service binding on retry. The original receipt format remains available for standalone and direct Controller checks. A separate authorized operation is required for any GitHub write.

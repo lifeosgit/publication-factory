@@ -81,7 +81,34 @@ def scope(row):
     return row["owner"], row["purpose"]
 
 
-def resolve(data):
+def record_gaps(projects, records):
+    """Validate the Controller's observations without opening any referenced material."""
+    require(mapping(records).keys() <= projects.keys())
+    gaps = {}
+    for key in projects:
+        if key not in records:
+            gaps[key] = "missing-record"
+            continue
+        row = records[key]
+        fields(row, "revision reviewed implementations decisions obligations active")
+        for field in ("revision", "reviewed"):
+            if row[field] is not None:
+                label(row[field])
+        for field in ("implementations", "decisions", "obligations", "active"):
+            if row[field] is not None:
+                labels(row[field])
+        if None in row.values():
+            gaps[key] = "incomplete-review"
+        elif row["revision"] != row["reviewed"]:
+            gaps[key] = "revision-conflict"
+        elif projects[key]["stage"] == "released" and not row["implementations"]:
+            gaps[key] = "missing-release"
+        elif row["active"]:
+            gaps[key] = "active-work"
+    return gaps
+
+
+def resolve(data, records=None):
     """Reconcile all references before choosing even one private draft."""
     projects, targets = data["projects"], data["targets"]
     complete = data["coverage"] == "checked"
@@ -91,6 +118,11 @@ def resolve(data):
         for name in [key, *project["names"]]:
             names[name].add(key)
         scopes[scope(project)].add(key)
+
+    if records is not None:
+        gaps = record_gaps(projects, records)
+        complete &= all(reason == "active-work" for reason in gaps.values())
+    indexed_names = set(names)
 
     # Connected names include aliases introduced by other references in this packet.
     groups, tokens, links = {}, {}, defaultdict(set)
@@ -140,6 +172,10 @@ def resolve(data):
         elif project:
             if not project["verified"] or scope(project) != context or project["stage"] != stage:
                 reason = "check-project"
+            elif records is not None:
+                reason = gaps.get(key)
+                if not reason and not ids and not complete:
+                    reason = "verify-alias"
         elif ids or not terms or scopes[context] or len(peers[context]) > 1:
             reason = "check-existing"
         elif any(group not in others and
@@ -148,6 +184,8 @@ def resolve(data):
             reason = "check-existing"
         elif not complete:
             reason = "incomplete-index"
+        elif records is not None and group in indexed_names:
+            reason = "draft-key-collision"
         elif stage in ("released", "paused", "completed", "archived"):
             reason = "missing-project"
         for ref in refs:
@@ -181,9 +219,9 @@ def route(unit, row, refs, destination, data):
                 owner=target.get("owner"), stage=stage, action=action, reason=reason)
 
 
-def intake(data):
+def intake(data, records=None):
     validate(data)
-    resolved = resolve(data)
+    resolved = resolve(data, records)
     units, sources = data["units"], data["sources"]
     checklist, drafts = {}, defaultdict(list)
     order, held, unchanged = [], [], []
@@ -216,7 +254,10 @@ def intake(data):
             routes = []
             for (key, draft, reason), aliases in destinations.items():
                 dest = (key, draft, reason or (errors[0] if errors else None))
-                routes.append(route(unit, row, aliases, dest, data))
+                proposal = route(unit, row, aliases, dest, data)
+                if records is not None and proposal["action"] == "backlog":
+                    proposal["draft"] = None
+                routes.append(proposal)
             if errors or any(r["action"] == "hold" for r in routes):
                 held.append(unit)
             if any(r["action"] not in ("hold", "unchanged") for r in routes):
@@ -233,7 +274,7 @@ def intake(data):
                 order=order, held=held, unchanged=unchanged)
 
 
-def audit(packet):
+def audit(packet, records=None):
     """Reconcile an independent range review with the plan. Never read source text."""
     fields(packet, "plan original reviewed ranges")
     plan = packet["plan"]
@@ -271,7 +312,37 @@ def audit(packet):
                   issues=sorted(problems), ranges=len(rows), units=len(units),
                   links=sum(map(len, units.values())), execution_verified=False)
     if not problems:
-        result["plan"] = intake(plan)
+        result["plan"] = intake(plan, records)
+    return result
+
+
+def evidence(packet):
+    """Check one private source snapshot. Return proposals only to the caller."""
+    fields(packet, "audit source_revision records")
+    source = label(packet["source_revision"])
+    records = mapping(packet["records"])
+    review = packet["audit"]
+    result = audit(review, records)
+    result.update(source_revision=source, status="HOLD", next_action="reconcile-source",
+                  evidence={}, effects=[])
+    if source != review["original"]["revision"]:
+        result["mapping"] = "hold"
+        result["issues"] = sorted(set(result["issues"]) | {"source-changed"})
+        result.pop("plan", None)
+    if "plan" not in result:
+        return result
+
+    plan = result["plan"]
+    # A tentative identity or a held route cannot bring private references into the result.
+    touched = {r["project"] for unit in plan["checklist"].values() for r in unit["routes"]
+               if r["action"] != "hold"}
+    result["evidence"] = {key: records[key] for key in sorted(records.keys() & touched)}
+    if plan["held"]:
+        result["next_action"] = "reconcile-held-routes"
+    elif plan["order"]:
+        result.update(status="DRAFT", next_action="review-proposals")
+    else:
+        result.update(status="SKIP", next_action="retain-readbacks")
     return result
 
 
@@ -286,8 +357,9 @@ if __name__ == "__main__":
         raw = sys.stdin.buffer.read(1048577)
         require(len(raw) <= 1048576)
         packet = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
-        require(sys.argv[1:] in ([], ["--audit"]))
-        result = audit(packet) if sys.argv[1:] else intake(packet)
+        require(sys.argv[1:] in ([], ["--audit"], ["--evidence"]))
+        mode = {"--audit": audit, "--evidence": evidence, None: intake}
+        result = mode[sys.argv[1] if len(sys.argv) > 1 else None](packet)
         print(json.dumps(result, sort_keys=True))
     except (ValueError, TypeError, KeyError, RecursionError):
         print("Invalid private intake. Check fields, labels and revisions.", file=sys.stderr)

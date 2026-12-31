@@ -1,6 +1,23 @@
 # Dot Ecosystem
 
-Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenAI.
+**Turn a messy note or a photo into something you can use.** Ask your dot in ChatGPT for the result in your own words. You can get a first draft without code, a GitHub account or a server.
+
+**Before** · “The book swap was at 10 am. We changed it to 11 am on Saturday. It's free. Someone suggested tickets. Can you make a sign?”\
+**After** · **FREE BOOK SWAP · Saturday at 11 am**. The assistant asks for the venue and leaves the ticket idea off the sign.
+
+## Try it with one file
+
+1. Open [**Dot-Start.md**](Dot-Start.md). Review the instructions. Choose **Download raw file** and attach it to a private chat, or paste the text.
+2. Add a note, part of a conversation or a photo you can share. Say what you want back. Try the swap above if you have nothing handy.
+3. Say “Pine Hall is confirmed” twice. Look for one updated sign and no extra task.
+
+**Prefer a link?** Copy the address of [Dot-Start.md](Dot-Start.md) from this version. Send it with “Use this file in this chat. Sort these notes and give me the first draft.” Include your notes. If your assistant cannot open the link, paste the file instead. A link or attachment starts no installation or monitoring.
+
+[Choose a specific job](PORTFOLIO.md) · [Use Treasures for a batch](#treasures--from-a-photo-to-a-publication-plan) · [Prepare a skill with your assistant](controller/Unpack.md) · [Install for repeat use](START.md) · [See how services work together](controller/README.md)
+
+## Pick a workflow if you want more
+
+Free MIT workflows for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenAI. Each can help with a private draft on its own.
 
 | What do you have? | What can you leave with? |
 | --- | --- |
@@ -12,18 +29,18 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 | A grant call and two possible projects | [Grant Radar](grant-radar/README.md) compares fit and flags a possible repeat submission. [Try the garden club example](grant-radar/TRY.md). |
 | A photo of an object | [Treasures](KEEP.md) separates what you can see from what needs research and drafts a publication plan. Use [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md) separately. |
 
-[Turn a conversation into a project](chat-to-project/README.md) · [Work from a photo with Treasures](#treasures--from-a-photo-to-a-publication-plan) · [All setups](PORTFOLIO.md)
+**One request, several services.** For a box of finds, [Treasures](Treasures.md) can carry a checked item card into a story, a design brief and channel drafts in one chat. In a connected setup, [Dot Project Controller](controller/README.md) oversees the request. Treasures can assign smaller jobs within its approved scope. Each result goes back to the service that asked. The Controller checks the outcome and returns one answer. The connected example needs a host that can run these services. The attachment alone prepares private drafts.
 
 ## Chat to Project
 
-**Before** · A free book swap moves from 10 to 11 am, then from Oak Hall to Pine Hall. A volunteer suggests registration.\
-**After** · The brief, handoff and printable sign agree. The suggestion stays out.
+**Before** · A free family book swap on Saturday moves from 10 to 11 am, then from Oak Hall to Pine Hall. A volunteer suggests registration. The organizer confirms that no sign-up is needed.\
+**After** · The brief, handoff and printable sign all use the confirmed details.
 
 > **FREE BOOK SWAP**\
 > Saturday at 11 am · Pine Hall\
 > Families welcome · No sign-up needed
 
-**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.7.1.
+**For repeat use** see [installation](START.md). This preview pairs Chat to Project and Dot Workflow Builder 2.8.0. The request below follows the released main branch. Check the version your assistant finds. For this preview, use the [file in this branch](chat-to-project/Chat-to-Project.md).
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md

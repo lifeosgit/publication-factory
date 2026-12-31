@@ -19,18 +19,20 @@ SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
            "scripts/plan.py", "scripts/feedback.py", "references/Scope.md",
            "scripts/route.py", "scripts/preflight.py",
            "scripts/intake.py", "references/Intake.md",
-           "scripts/maintenance.py", "references/Maintenance.md")
+           "scripts/maintenance.py", "references/Maintenance.md",
+           "scripts/bridge.py", "scripts/delegation.py", "references/Controller.md",
+           "scripts/pilot.py", "references/Pilot.md")
 
 
 BUILDER = ROOT / "skills/dot-workflow-builder"
 SECOND = ROOT / "dot-workflow-builder.zip"
 PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py",
-         "references/Dispatch.md", "scripts/dispatch.py",
+         "references/Dispatch.md", "scripts/dispatch.py", "scripts/delegation.py",
          "scripts/preflight.py")
 DELIVERY = ROOT / "skills/dot-github-release"
 THIRD = ROOT / "dot-github-release.zip"
 GITHUB = ("SKILL.md", "agents/openai.yaml", "references/Delivery.md", "references/Checks.md",
-          "scripts/preflight.py", "scripts/check.py", "scripts/snapshot.py")
+          "scripts/preflight.py", "scripts/check.py", "scripts/snapshot.py", "scripts/delegation.py")
 
 
 def delivery():
@@ -62,12 +64,16 @@ def release_record(sources):
     if not github_version:
         raise ValueError("GitHub release specialist version mismatch")
     for folder in (DELIVERY, BUILDER):
+        if safe(folder / "scripts/delegation.py").read_bytes() != sources[SKILL.name + "/scripts/delegation.py"]:
+            raise ValueError("Refresh delegation.py from Chat to Project")
         if safe(folder / "scripts/preflight.py").read_bytes() != sources[SKILL.name + "/scripts/preflight.py"]:
             raise ValueError("Refresh preflight.py from Chat to Project")
     info = {
         "name": "chat-to-project", "version": version[1], "license": "MIT",
         "repository": "https://github.com/lifeosgit/publication-factory",
         "summary": "Sort a conversation across projects, reuse prior work and repair existing workflows.",
+        "controller": "skills/chat-to-project/references/Controller.md",
+        "pilot": "skills/chat-to-project/references/Pilot.md",
         "intake": "skills/chat-to-project/references/Intake.md",
         "maintenance": "skills/chat-to-project/references/Maintenance.md",
         "examples": ["Review this thread", "What changed in the project?",

@@ -3,7 +3,9 @@
 **Before** · A book swap sign says 10 am at Oak Hall. The organizer later changed both details.\
 **After** · **Free book swap · Saturday, 11 am · Pine Hall · No sign-up.** The sign, brief and next chat all use the corrected details.
 
-**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.7.1.
+Dot Project Controller is the coordinating role for project work. Chat to Project returns proposals. These files also work as private drafts without a Controller installation. [Check the handoff and recovery rules](../skills/chat-to-project/references/Controller.md).
+
+**Paste one line into ChatGPT, dot or Codex.** This requests Chat to Project and Dot Workflow Builder 2.8.0.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -74,13 +76,13 @@ Keep an active run on its current version and leave pending actions open until v
 
 ## Turn repeated work into a skill
 
-After each of two workshops you checked the latest room and time, made a sign and checked it against the notes. Ask **“Turn this thread into a project and give me the first result.”** Chat to Project can now draft a reusable sign maker alongside the sign. The next workshop supplies its own details. Two corrections to one sign still make one job.
+After each of two workshops you checked the latest room and time, made a sign and checked it against the notes. Ask **“Turn this thread into a project and give me the first result.”** Chat to Project can now propose a reusable sign maker alongside the sign. The next workshop supplies its own details. Two corrections to one sign still make one job.
 
 [Check the scope first](TRY.md#choose-what-to-reuse). Match existing projects and skills by purpose, owner and aliases. A stable method can become a skill. A one-time independent review can go to a temporary agent if available and authorized. A different owner or audience with ongoing work and its own records may need a separate private project.
 
 The [Dot Workflow Builder companion](../skills/dot-workflow-builder/SKILL.md) produces a private SKILL.md, a launcher and fictional checks. An audit only identifies a candidate. If you already have an equivalent skill, reuse it. If you want a provisional draft from one worked example, ask directly. Nothing in your chat is sent to this repository.
 
-**Before activation**, review one proposed route. For example, Chat to Project explicitly asks the Studio sign maker for a sign and gets one checked draft back. If you also asked for an invitation translation, Chat to Project handles that separately. If another skill already owns the sign, resolve the overlap first. A global workflow needs a portable method demonstrated in at least two distinct projects, a complete inventory check and approval.
+**Before activation**, review one proposed route. For example, Dot Project Controller explicitly asks the Studio sign maker for a sign and gets one checked draft back. If you also asked for an invitation translation, the Controller routes that separately. If another skill already owns the sign, resolve the overlap first. A global workflow needs a portable method demonstrated in at least two distinct projects, a complete inventory check and approval.
 
 [Download the companion](https://github.com/lifeosgit/publication-factory/raw/refs/heads/main/dot-workflow-builder.zip) · [How the offline builder works](../skills/dot-workflow-builder/references/Build.md) · [What we learned from six projects](RESEARCH.md)
 
@@ -94,7 +96,7 @@ For multi-step setup, look for numbered checkpoints from intake unless you opted
 
 ## Optional GitHub checkpoint or release
 
-[Dot GitHub Release 1.1.0](GITHUB.md) is optional. It starts with a read-only review of a proposed project checkpoint or release. A private checkpoint stays private. A public release needs a reviewed, shareable package. Check the acting account, repository identity, visibility, exact scope and current version before any authorized write. General GitHub maintenance is outside this skill.
+[Dot GitHub Release 1.1.1](GITHUB.md) is optional. It starts with a read-only review of a proposed project checkpoint or release. A private checkpoint stays private. A public release needs a reviewed, shareable package. Check the acting account, repository identity, visibility, exact scope and current version before any authorized write. General GitHub maintenance is outside this skill.
 
 ```text
 Install only Dot GitHub Release for me and check it. Keep GitHub read-only. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -132,7 +134,7 @@ To add the companion manually, repeat the matching installation route separately
 
 **Optional short routing rule for a host that supports preferences**
 
-> For requests to sort a conversation or set up, compare or repair projects, use Chat to Project if available. Reuse existing projects and route only the necessary work. Otherwise tell me what is missing. Leave unrelated tasks alone.
+> For project requests, let Dot Project Controller coordinate. Ask Chat to Project for analysis, matching and proposed changes. If the Controller is missing, provide a private draft here. Identify any missing evidence. Leave unrelated tasks alone.
 
 This rule is optional. It cannot install skills, grant access or keep a process running in every chat. Use a name or the selection menu when the route matters.
 

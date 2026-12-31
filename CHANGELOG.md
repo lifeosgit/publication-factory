@@ -1,5 +1,11 @@
 # Change history
 
+## 2.8.0 · Chat to Project and Dot Workflow Builder · Proposed
+
+Add [Dot Start](Dot-Start.md) for a first result from a note or photo, [optional local unpacking](controller/Unpack.md) and an [event-driven Controller preview](controller/README.md). One root owns the outcome. Authorized services assign child work and exchange checked references. Each child returns to its immediate caller. Existing standalone and direct routes remain available. No background deployment is included.
+
+Use one Controller for project assignments. Check source coverage, existing implementations and open obligations before proposing changes. Hold competing managers, stale revisions and unknown effects. Reuse accepted receipts across triggers. Add a draft-only grant design exercise and independent review check. Dot GitHub Release 1.1.1 supports delegated draft checks and preserves direct review. Keep existing jobs on their original versions and review old caller bindings before migration.
+
 ## 0.1.0 · Grant Radar · 30 December 2026
 
 [Grant Radar](grant-radar/README.md) compares documented projects with a funder's requirements and checks the current record before recommending a private draft. The offline ZIP includes fictional examples and tests. Controller event v2 checks work identity, current history and verified repeats. [Review the migration steps](grant-radar/BETA.md) before replacing a beta. Hosting, background monitoring, ledger updates and submission are outside this release.

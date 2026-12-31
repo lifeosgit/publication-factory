@@ -8,7 +8,7 @@ Continue the current task without restarting or changing versions. Start a priva
 
 **Before work** · An explicit [preflight only](TRY.md#check-before-work) ends before journaling or project work. It reports the loaded and checked release versions separately, mode, target and gaps. Send the task in a second turn after reviewing the check.
 
-**Starting a new job?** During multi-step setup, 2.7.1 asks the assistant to record observable events unless you opt out or the work is sensitive or requires an incompatible format. Look for numbered checkpoints or a verified private save. Missing events stay unknown. A subscription, version check or successful draft proves no recording. The assistant cannot capture hidden activity or watch other chats.
+**Starting a new job?** During multi-step setup, 2.8.0 asks the assistant to record observable events unless you opt out or the work is sensitive or requires an incompatible format. Look for numbered checkpoints or a verified private save. Missing events stay unknown. A subscription, version check or successful draft proves no recording. The assistant cannot capture hidden activity or watch other chats.
 
 | What you have | What to do |
 | --- | --- |

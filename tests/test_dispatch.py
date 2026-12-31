@@ -86,25 +86,37 @@ class Dispatch(unittest.TestCase):
         self.packet["manager"] = "user"
         self.check("hold", "direct-denied")
 
-    def test_registered_coordinator_and_wrong_destination(self):
+    def test_legacy_manager_cannot_start_or_resume(self):
+        legacy = "chat-to-project"
+        self.packet["manager"] = legacy
+        self.packet["versions"] = {
+            legacy: dict(approved="2.7.1", loaded="2.7.1"),
+            "sign-maker": self.packet["versions"]["sign-maker"]}
+        self.key.update(manager=legacy, manager_version="2.7.1", return_to=legacy)
+        self.route.update(caller=legacy, return_to=legacy)
+        self.check("hold", "legacy-manager")
+        self.events.append(self.reply)
+        self.check("hold", "legacy-manager")
+        self.packet["manager"] = "dot-project-controller"
+        self.check("hold", "leaf-caller")
+
+    def test_refuse_alternative_manager_and_recursive_call(self):
         parent = dict(self.route, name="studio-lead", intent="plan-show", output="program",
                       caller="user", return_to="user", role="coordinator")
         self.packet["system"]["registry"].append(parent)
         self.packet["system"]["names"].append("studio-lead")
         self.packet["versions"]["studio-lead"] = dict(approved="1.1.0", loaded="1.1.0")
-        self.route.update(caller="studio-lead", return_to="studio-lead")
-        self.check("hold", "route-mismatch")
+        self.check("hold", "invalid-manager")
         self.packet["manager"] = "studio-lead"
-        self.check("hold", "foreign-job")
-        self.key.update(manager="studio-lead", manager_version="1.1.0")
+        self.key.update(manager="studio-lead", manager_version="1.1.0", return_to="studio-lead")
+        self.route.update(caller="studio-lead", return_to="studio-lead")
+        self.check("hold", "invalid-manager")
+
+    def test_wrong_recipient_and_controller_as_worker(self):
+        self.key.update(return_to="chat-to-project")
         self.check("hold", "route-mismatch")
-        self.key["return_to"] = "studio-lead"
-        self.check("waiting")
-        parent.update(caller="chat-to-project", return_to="chat-to-project")
-        self.check("hold", "invalid-manager")
-        parent.update(caller="user", return_to="user")
-        self.key["project"] = self.packet["project"] = "elsewhere"
-        self.check("hold", "invalid-manager")
+        self.key.update(return_to=self.packet["manager"], child=self.packet["manager"])
+        self.check("hold", "route-mismatch")
 
     def test_only_authorized_named_direct_route(self):
         direct = dict(named="sign-maker", authorized=True)
@@ -184,8 +196,9 @@ class Dispatch(unittest.TestCase):
 
     def test_verified_companions_keep_one_manager(self):
         for child, intent, output, version in (
-                ("dot-workflow-builder", "build-workflow", "skill-draft", "2.7.0"),
-                ("dot-github-release", "project-release", "pull-request", "1.1.0")):
+                ("chat-to-project", "analyze-thread", "project-proposal", "2.8.0"),
+                ("dot-workflow-builder", "build-workflow", "skill-draft", "2.8.0"),
+                ("dot-github-release", "project-release", "pull-request", "1.1.1")):
             self.packet["system"]["names"] = [child]
             self.packet["versions"][child] = dict(approved=version, loaded=version)
             self.route.update(name=child, intent=intent, output=output, scope="global",
@@ -196,6 +209,13 @@ class Dispatch(unittest.TestCase):
             self.events.append(self.reply)
             self.check("resume")
             self.events.pop()
+            if child == "chat-to-project":
+                self.route.update(implicit=False, invocation="explicit")
+                self.check("waiting")
+            old = "1.1.0" if child == "dot-github-release" else "2.7.1"
+            self.packet["versions"][child] = dict(approved=old, loaded=old)
+            self.key["child_version"] = old
+            self.check("hold", "legacy-specialist")
             self.route.update(role="coordinator")
             self.check("hold", "companion-boundary")
             self.route.update(role="specialist", intent="other")

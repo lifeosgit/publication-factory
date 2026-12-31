@@ -1,9 +1,11 @@
 # Install Chat to Project
 
+**Just need a result?** [Use one note or photo](Dot-Start.md) in a chat. A connected assistant can also [prepare selected packages](controller/Unpack.md) from a trusted checkout. Below, main links point to the published version. For a preview, use files from the same reviewed commit throughout.
+
 **Before** · The sign says noon. The organizer changed the start to 2 pm.\
 **After** · One sign reads **Free Saturday seed exchange · 2 pm**. The handoff carries the correction.
 
-Paste one line into ChatGPT, dot or Codex. This requests **Chat to Project** and **Dot Workflow Builder** (2.7.1). Both are free under the MIT license. [Project Repair](chat-to-project/README.md#repair-an-existing-project) is included. To request only one skill, name it with the same link.
+Paste one line into ChatGPT, dot or Codex. This requests **Chat to Project** and **Dot Workflow Builder** (2.8.0). Both are free under the MIT license. [Project Repair](chat-to-project/README.md#repair-an-existing-project) is included. To request only one skill, name it with the same link.
 
 ```text
 Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -15,7 +17,7 @@ Review each package and confirm in your app if prompted. Where available, upload
 
 ## Optional GitHub add-on
 
-[Dot GitHub Release 1.1.0](chat-to-project/GITHUB.md) is separate. Use it to review a project checkpoint or release. Skip it for ordinary project work. Installing it grants no permission to write to GitHub.
+[Dot GitHub Release 1.1.1](chat-to-project/GITHUB.md) is separate. Use it to review a project checkpoint or release. Skip it for ordinary project work. Installing it grants no permission to write to GitHub.
 
 ```text
 Install only Dot GitHub Release for me and check it. Keep GitHub read-only. https://github.com/lifeosgit/publication-factory/blob/main/START.md
@@ -39,7 +41,7 @@ When installing, offer the choices once after verification if no preference is k
 
 For 2.6.0 users, finish active jobs first. Retain the previous package. Recheck saved routes against the [companion rules](skills/dot-workflow-builder/references/Dispatch.md#packaged-specialists), then run [the mixed example](chat-to-project/TRY.md#one-thread-several-projects). Restore the verified previous package if that check fails. No project data migration is required.
 
-**Updating from 2.7.0** · Review 2.7.1 for both core packages. It checks the original wording against planned work and catches unsupported manager assignments earlier. The optional GitHub add-on stays at 1.1.0. Keep active jobs on their loaded versions. Rehearse [the omission check](chat-to-project/TRY.md#catch-a-missing-request) and keep the previous copies until the new ones pass. Do not create a second maintenance task.
+**Updating from 2.7.x** · Review 2.8.0 for both core packages. [Check the caller change](skills/chat-to-project/references/Controller.md#upgrade-and-recovery) before routing a job. Dot Project Controller owns each root request. Authorized services can delegate smaller jobs and verify their returns. This pair provides standalone drafts without installing the Controller. Review GitHub add-on 1.1.1 separately for managed calls. Keep active jobs on their loaded versions. Rehearse [the omission check](chat-to-project/TRY.md#catch-a-missing-request) and keep the previous copies until the new ones pass. Do not create a second maintenance task.
 
 ## Check before work
 

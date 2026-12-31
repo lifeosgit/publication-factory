@@ -1,4 +1,31 @@
-# What we checked in 2.7.1
+# Verification record
+
+## Candidate 2.8.0
+
+### Service delegation
+
+The initial preview rejected an intermediate service as a caller. [The revised checks](../tests/test_delegated_workers.py) trace a worker through two services to the same Controller and return a draft to the immediate parent. [The package test](../tests/test_project_integration.py) sends a service request from the local Controller preview to the extracted Chat to Project bridge, verifies the result and rejects a swapped recipient.
+
+[The local batch](../controller/example.py) runs eight fictional draft calls, including a brief before a layout and two peer references for the Facebook editor. The [wake-up tests](../tests/test_beacon.py) cover an empty cursor, 1,200 nested jobs, version and parent failures, disputed claims, an interrupted batch and accepted replay. After review, missing ancestors block descendants, a missing dependency leaves independent branches eligible and oversized joins require smaller groups. No platform call, installed background process or measured production savings.
+
+An isolated AI reader with only Dot Start created a sale sign and a Facebook draft, separated a shop item and kept the corrected 16 cm measurement once. The destination was ambiguous. The reader assumed the Facebook draft belonged to the sale. The entry now asks readers to disclose such assumptions. [Offline unpacking checks](../tests/test_dot_unpack.py) cover a first use, exact reuse and conflicting files. No persistent activation was tested.
+
+| Check | Observation |
+| --- | --- |
+| [Controller boundary](../tests/test_project_bridge.py) | The offline check reuses accepted work across manual requests, hooks, events and schedules. It holds conflicting revisions, stale versions, wrong recipients, active work and unknown effects. Replay and recovery use fictional host observations. |
+| [Existing work](../tests/test_project_evidence.py) | In 2.7.1 an alias with partial index coverage could still yield a change. A draft key could reuse a project ID. The managed path checks both and keeps ideas out of new project drafts. The original two planning commands remain available. |
+| [Grant pilot](../tests/test_project_pilot.py) | The paper exercise yields equal groups for three plus three and corrects two plus four. An independent AI reader found a gap for a wrong total. The revised key checks the total first. Reused evidence, a stale snapshot or a self-review cannot establish acceptance. No learner trial or grant submission. |
+| [Recovery exercise](../skills/chat-to-project/references/Controller.md) | A first version accepted a reserved short name and generated a response larger than its own verification limit. Regression cases cover both boundaries. A proposal is never a live call receipt. |
+
+### Manual trials with the single file
+
+A fresh temporary ChatGPT conversation produced one Saturday seed exchange sign for 2 pm. It left the venue open. For fictional Controller cases it selected SKIP for an accepted replay, HOLD for a changed body and HOLD for a stale revision. A separate temporary chat first established a club and a published guide. On the next turn the attached file grouped the current and former club names, kept the time correction once, separated the editor request and excluded the club-only note from it. Printing stayed on hold and the missing editor tool was disclosed. A further repetition produced zero changes. Report repeated inputs separately from new tasks or effects.
+
+An isolated AI reader tried the book swap from the standalone file, applied a venue change across five outputs and repeated it without further changes. Another fresh reader used only the corrected opener and recovered the sign. These were internal trials using synthetic facts. The file was supplied explicitly. Neither the conversations nor their manual responses prove automatic selection or a live Controller.
+
+The candidate does not install the Controller. No cross-chat access, hosted dispatch, unattended recovery or customer use is established by these checks.
+
+## Earlier checks in 2.7.1
 
 [2.7.0](https://github.com/lifeosgit/publication-factory/pull/21) validated two prepared lists. Removing the final item from both lists or omitting one destination from an unapplied decision produced no warning. The [new check](../skills/chat-to-project/references/Intake.md#check-a-rough-request-against-the-source) compares a separately reviewed map against the original extent, revision and proposed routes. A mismatch holds that packet. Matching labels cannot prove that two readings captured the same meaning.
 

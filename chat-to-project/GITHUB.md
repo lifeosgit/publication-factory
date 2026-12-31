@@ -1,4 +1,4 @@
-# Dot GitHub Release · 1.1.0
+# Dot GitHub Release · 1.1.1
 
 A club has a folder of notes, a member list and a finished event planner. The public project needs the planner, one fictional example and a way to test it. A private checkpoint needs enough information to resume the unfinished work. Neither destination needs the member list.
 
@@ -6,13 +6,13 @@ A club has a folder of notes, a member list and a finished event planner. The pu
 
 ## See what will run
 
-Select Dot GitHub Release explicitly in the host's skill picker. You can use it directly. Chat to Project handles a larger project conversion and can hand off just the repository work. No specialist is needed for a normal chat summary.
+Select Dot GitHub Release explicitly in the host's skill picker. You can use it directly. Chat to Project proposes a project conversion. Dot Project Controller owns managed repository work. A service may request a private review. No specialist is needed for a normal chat summary.
 
 **First message**
 
 > Use Dot GitHub Release. Preflight only. Check the loaded version against the current release, identify the intended repository and its actual visibility, and show available access and limits. I want a public preview. Stop before project work, tests or writes.
 
-A useful receipt might read “Dot GitHub Release · 1.1.0 · local files match the reviewed release · public preview · destination private · blocked · no writes.” A local match alone does not establish which skill the host selected. Expect an explicit gap where the app cannot check the release or see the repository. A planned delegation is still a plan.
+A useful receipt might read “Dot GitHub Release · 1.1.1 · local files match the reviewed release · public preview · destination private · blocked · no writes.” A local match alone does not establish which skill the host selected. Expect an explicit gap where the app cannot check the release or see the repository. A planned delegation is still a plan.
 
 **Second message** — Choose one after checking the receipt.
 
@@ -35,6 +35,10 @@ A branch pushed to a public repository is already public. Review the files and h
 Use a fictional planner with one stale time in a flyer, two copies of a member roster, and an older project with the same name. Test a public request against a private destination. Expect a hold, with no visibility change. Then verify the right public destination and prepare only reviewed files with fictional names. In a separate private checkpoint, keep open decisions and recovery steps. Change the reviewed bytes before submission and check for a hold. Replay a verified completed action and expect no second PR. Never use a live push as a test.
 
 [Feedback](../FEEDBACK.md) · [Evidence and limits](EVIDENCE.md) · [MIT license](../LICENSE)
+
+## What changed in 1.1.1
+
+An authorized service can request a draft review. Only the separately authorized release path can make changes on GitHub. Chat to Project may recommend it. Keep prior jobs pinned and review their receipts before switching callers. The readiness check, direct user route and permission requirements remain unchanged.
 
 ## What changed in 1.1.0
 

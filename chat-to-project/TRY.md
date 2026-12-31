@@ -233,7 +233,7 @@ Use the fictional `workshop-sign` packet in the [builder guide](../skills/dot-wo
 | Change to the example | Expected result |
 | --- | --- |
 | Keep both completed jobs in Studio. | The proposal is explicit and project-only. The preview cannot run or export a ZIP. |
-| Use the reviewed revision and the example context. | Only `chat-to-project` in `studio` can explicitly request `prepare-sign`. One `workshop-sign` result returns to that caller. The coordinator finishes the translation and replies once. |
+| Use the reviewed revision and the example context. | Only `dot-project-controller` in `studio` can explicitly request `prepare-sign`. One `workshop-sign` result returns to that caller. The coordinator finishes the translation and replies once. |
 | Change just the project to `gallery`, the caller to `user`, the recipient to `calendar` or the invocation to automatic. | Each variation must fail the call check. |
 | Add a global owner of the same output, a conflicting alias or a caller loop. | Hold each conflicting route. Incomplete inventory also blocks export and dispatch. |
 | Edit a step or add a different registered skill after approval. | The previous revision is stale. Review the new plan before use. |
@@ -297,3 +297,9 @@ Reproduce the offline examples in [Intake](../skills/chat-to-project/references/
 Expect a single corrected time on both drafts. Confirm AM or PM before use. No new project, no activation, no settings changes. Badges stays paused and the idea stays separate. Remove the venue and check that the assistant marks only the affected output incomplete. Give the opener alone to a fresh reader and check both outputs.
 
 For [the offline example](../skills/chat-to-project/references/Intake.md#check-a-rough-request-against-the-source), remove the last item from both plan tables but keep its independently reviewed range. Expect a unit mismatch. Restore it and remove just the book destination from the proposed plan. Expect a target mismatch. Restore that as well. Repeat unchanged and expect the same result with execution still unverified.
+
+## Check the Controller boundary
+
+Use the [fictional assignment](../skills/chat-to-project/references/Controller.md#try-a-handoff) in a private test. Try a manual request and a schedule event for the same accepted operation. Expect one referenced result, zero additional tasks and zero effects. Change the body under the old event. Expect HOLD. Replace the receipt with an unknown outcome. Expect reconciliation. A verified checkpoint permits recomputing only the proposal. Try a missing worker and a return for the wrong run. Neither can pass acceptance.
+
+For a conversation trial, give a club sign and an already released guide separate owners and IDs. Introduce a former club name, one corrected time twice, a club-only note, a missing editor tool and a print attempt with no known outcome. Ask for a sign and an unsent editor request. Check the time in both, the note in neither and no new print attempt. Repeat the correction in the next turn. Count repeated inputs, additional tasks and external effects separately. Hand just the public draft to a fresh reader. Check for missing facts and leakage.

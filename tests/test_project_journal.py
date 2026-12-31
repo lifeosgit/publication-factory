@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/chat-to-project"
-FIRST = dict(seq=1, version="2.7.1", start="live", stage="intake",
+FIRST = dict(seq=1, version="2.8.0", start="live", stage="intake",
              status="ok", evidence="observed", code="setup")
 
 
@@ -70,7 +70,7 @@ class Reports(JournalCase):
         self.assertIn("2.4.0", self.invoke("summary", [dict(FIRST, version="2.4.0")]))
 
     def test_old_or_unknown_versions_always_mark_missing_history(self):
-        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1", "2.5.0", "2.6.0", "2.7.0", "2.7.1"):
+        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1", "2.5.0", "2.6.0", "2.7.0", "2.7.1", "2.8.0"):
             late = dict(FIRST, version=version, start="late", stage="verify", code="readback")
             for action in ("summary", "public"):
                 self.assertIn("Late start", self.invoke(action, [late]))
