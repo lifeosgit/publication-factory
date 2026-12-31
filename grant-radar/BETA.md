@@ -1,29 +1,26 @@
-# Beta acceptance and release gate
+# From beta to Grant Radar 0.1.0
 
-Version 0.1.0-beta.3. Scope: public, fictional and draft-only. The live private project is not a test fixture.
+This release covers the offline Python assessment, deterministic package and fictional examples. Test host integration separately. No connected application service is included.
 
-| Requirement | Local evidence | Field acceptance |
-|---|---|---|
-| Existing project identity / one authority | Workflow and duplicate fixture | Chat to Project recovery on fictional sources; no duplicate project |
-| Sponsor-first fit | Frozen digest and ≥2 distinct work options | Sponsor details retained across handoff |
-| Correction and repeat | Unit tests for correction, repeat and stale profile | A fresh chat reproduces corrected decision |
-| Prior uncertain effect | Hold tests | No form, email, resource activation or retry |
-| Existing intake vs new | Existing/duplicate, alias and cycle tests | One private canonical intake |
-| Missing evidence, tie, weak fit | Hold/skip fixtures | Honest limits, independent tasks unaffected |
-| No side effects | Pure CLI returns write=false, submit=false, effects=0 | Hosted test must confirm no external changes |
-| Skills routing | Project-only route and exclusions | Test explicit call, near miss and coordinator return; no global trigger |
-| Privacy | Fictional fixtures, no network or persistence | Inspect exact public diff and installation package |
-| Packaging | Reproducible zip + hashes | Reviewer opens exact candidate revision |
-| Accessibility | Manual alternative when no Python | Try on ChatGPT, dot and Codex separately |
+## Upgrade or roll back
 
-From repository root, run
-```sh
-python3 grant-radar/build.py
-cd skills/dot-grant-radar/scripts && python3 -B -m unittest -v test_radar.py
-```
+Keep the working ledger, evidence, operation IDs, prior receipts and last verified package separately. Unpack 0.1.0 into an empty directory. Check the archive SHA-256 against `local_zip_sha256` in `grant-radar/release.json` at the same release revision. Run [the examples](TRY.md) before using your own private copy.
 
-The build creates a local ZIP and printed SHA-256; CI can upload the fictional bundle as a workflow artifact. Neither installs or activates the skill. Beta promotion requires a reviewed branch/PR, hosted check, and at least one real independent fictional-use trial in each claimed supported host. Separate host failures from product defects. No live submission experiments in this beta.
+Beta event-v1 packets stop at HOLD. Reconcile in-flight actions and old receipts against the original authoritative records before switching. Preserve the original IDs and verified outcomes. Never relabel a packet, clear the history, invent a receipt or flip a verification flag to force an upgrade. Rebuild the v2 snapshot from verified sources. Reassess vague tags and repeat every affected check. If migration is incomplete, pause the integration.
 
-Known limits: supplied evidence and aliases are not verified by code; semantic duplicates beyond supplied normalized aliases require manual discovery; no database, live scanner, scheduler, connector write path, independent reviewer or hosted behavior is implemented. These are deliberate scope limits, not promises of automatic funding. A public beta issue never grants permission to access real data.
+To roll back, disconnect the new adapter, preserve any new decisions privately and restore the earlier bundle in isolation. Reconcile history before resuming. Avoid running two writers.
 
-Independent pre-release review of beta.1 found stale gate attestations, invalid ledger acceptance, one evidenced alternative, ID normalization, recursion and package omissions; beta.2 adds fixes and adversarial regression tests. Beta.3 adds a controller event contract, history checks and fail-closed handling of unfamiliar private states. Repeat with new delivery and run IDs, then try a changed body, conflicting receipt, unfamiliar state and wrong project. Confirm SKIP for identical replay and HOLD for conflicts. Run the unpacked exercise in TRY.md. Host runs remain independent of CI. Report exact version and revision, host, fixture, observed decision, correction, repeat, and zero external effects. Do not publish private traces.
+## Reproduce acceptance
+
+From a clean source checkout, run `python3 -B grant-radar/build.py --check`. It rebuilds in memory, checks every archived file, runs the extracted tests and fixtures and compares both outputs with the committed copies. Maintainers use `--refresh` only after reviewing input changes. Review the complete diff and unpacked ZIP before a release.
+
+| Boundary | Acceptance test |
+| --- | --- |
+| Input and privacy | Only fictional records, documented files and the MIT license in the archive |
+| Decision | Original guide wins, stale approvals hold, corrected evidence restores the decision, ties hold, weak fit skips |
+| Identity | Unknown owner, placeholder work, alias conflict and missing assignment fields cannot produce a draft |
+| Current record | A newer unknown outcome stops work before scoring |
+| Return | A modified return fails verification, a confirmed replay reuses its reference and conflicting history stops the operation |
+| Host | Run the manual exercise in each intended conversation environment. Verify actual installation and dispatch separately before relying on automation. |
+
+For a retest, report the version, environment, fictional example, correction, repeat and observed effects. Follow the [feedback guide](https://github.com/lifeosgit/publication-factory/blob/main/FEEDBACK.md). Keep private inputs and receipts local.

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/chat-to-project"
-FIRST = dict(seq=1, version="2.5.0", start="live", stage="intake",
+FIRST = dict(seq=1, version="2.7.1", start="live", stage="intake",
              status="ok", evidence="observed", code="setup")
 
 
@@ -70,7 +70,7 @@ class Reports(JournalCase):
         self.assertIn("2.4.0", self.invoke("summary", [dict(FIRST, version="2.4.0")]))
 
     def test_old_or_unknown_versions_always_mark_missing_history(self):
-        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1", "2.5.0"):
+        for version in ("unknown", "2.3.0", "2.4.0", "2.4.1", "2.5.0", "2.6.0", "2.7.0", "2.7.1"):
             late = dict(FIRST, version=version, start="late", stage="verify", code="readback")
             for action in ("summary", "public"):
                 self.assertIn("Late start", self.invoke(action, [late]))
@@ -233,3 +233,30 @@ class Storage(JournalCase):
         (self.folder / ".git").mkdir()
         self.invoke("record", FIRST, target, False)
         self.assertFalse(list(target.iterdir()))
+
+
+class Rollup(JournalCase):
+    def test_replay_counts_once_and_splits_evidence(self):
+        rows = [FIRST, row(2, "dispatch", "route-mismatch", "hold"),
+                row(3, "dispatch", "route-mismatch", "hold"),
+                row(4, "dispatch", "route-mismatch", "hold", "simulated"),
+                row(5, "result", "save", "attempt")]
+        packet = dict(coverage="partial", runs={"722": rows}, issues={
+            "3": dict(owner="skill", status="open", evidence="reported"),
+            "7": dict(owner="project", status="fixed", evidence="readback")})
+        result = self.invoke("rollup", packet)
+        self.assertEqual(self.invoke("rollup", packet), result)
+        self.assertNotIn("722", result)
+        self.assertEqual(json.loads(result), dict(coverage="partial", runs_seen=1, late=0,
+            pending_attempts=1, signals_by_run={"simulated/route-mismatch": 1,
+            "observed/route-mismatch": 1}, cases={"skill/open/reported": 1,
+            "project/fixed/readback": 1}))
+        self.assertFalse(list(self.folder.iterdir()))
+
+    def test_empty_window_and_unverified_fix(self):
+        data = dict(coverage="complete", runs={}, issues={})
+        self.assertEqual(json.loads(self.invoke("rollup", data))["coverage"], "unknown")
+        data["issues"]["1"] = dict(owner="skill", status="fixed", evidence="simulated")
+        self.invoke("rollup", data, success=False)
+        self.invoke("rollup", dict(data, notes="fictional-marker"), success=False)
+        self.invoke("rollup", b'{"coverage":"complete","runs":{},"issues":{"1":{},"1":{}}}', success=False)

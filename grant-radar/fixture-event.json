@@ -1,16 +1,58 @@
 {
-  "schema": "grant-radar/event-v1",
-  "caller": "dot-project-controller",
-  "recipient": "dot-project-controller",
-  "mode": "draft",
-  "event_id": "EVT-01",
-  "run_id": "RUN-01",
-  "work_id": "WORK-GARDEN-01",
-  "project_id": "FIXTURE-2030-01",
-  "owner": "Example Group",
-  "intake_id": "example foundation::garden learning::2030::example group",
-  "event_type": "intake.review",
-  "source_revision": "r1",
+  "schema": "grant-radar/event-v2",
+  "assignment": {
+    "root_id": "ROOT-GARDEN-01",
+    "parent_id": "PARENT-GARDEN-01",
+    "project_id": "FIXTURE-2030-01",
+    "work_id": "WORK-GARDEN-01",
+    "event_id": "EVT-01",
+    "run_id": "RUN-01",
+    "owner": "Example Group",
+    "intake_id": "example foundation::garden learning::2030::example group",
+    "event_type": "intake.review",
+    "source_revision": "r1",
+    "input_ref": "fixture-garden-case-r1",
+    "input_digest": "6cd689708025c7dcd0ea53399b8a733a2843da176ef98b89807b9075932f2223",
+    "caller": "dot-project-controller",
+    "recipient": "dot-project-controller",
+    "destination": "dot-project-controller",
+    "executor": "dot-grant-radar",
+    "version": "0.1.0",
+    "scope": "draft",
+    "authority": "draft",
+    "expected_output": "grant-assessment",
+    "acceptance_test": "private-decision-v1"
+  },
+  "current": {
+    "assignment": {
+      "root_id": "ROOT-GARDEN-01",
+      "parent_id": "PARENT-GARDEN-01",
+      "project_id": "FIXTURE-2030-01",
+      "work_id": "WORK-GARDEN-01",
+      "event_id": "EVT-01",
+      "run_id": "RUN-01",
+      "owner": "Example Group",
+      "intake_id": "example foundation::garden learning::2030::example group",
+      "event_type": "intake.review",
+      "source_revision": "r1",
+      "input_ref": "fixture-garden-case-r1",
+      "input_digest": "6cd689708025c7dcd0ea53399b8a733a2843da176ef98b89807b9075932f2223",
+      "caller": "dot-project-controller",
+      "recipient": "dot-project-controller",
+      "destination": "dot-project-controller",
+      "executor": "dot-grant-radar",
+      "version": "0.1.0",
+      "scope": "draft",
+      "authority": "draft",
+      "expected_output": "grant-assessment",
+      "acceptance_test": "private-decision-v1"
+    },
+    "input_verified": true,
+    "history_complete": true,
+    "active_run": false,
+    "prior_effect": "NONE",
+    "history_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
   "prior_effect": "NONE",
   "seen_events": [],
   "case": {
@@ -25,7 +67,7 @@
         "applicant": "Example Group"
       },
       "goal": [
-        "education"
+        "garden education"
       ],
       "deliverable": [
         "guide"
@@ -38,13 +80,13 @@
       ],
       "evidence": "Fictional call v1"
     },
-    "profile_digest": "ce7dae24de7d8ae38d962fd066ec4a9a2b08bea8c8ecbd684280bc1dff4074d2",
+    "profile_digest": "9cd1df8c59435e56eba998fcc6d3e7316094083694419702ed9e9e6474ffb80b",
     "options": [
       {
         "id": "guide",
         "work": "garden guide",
         "goal": [
-          "education"
+          "garden education"
         ],
         "deliverable": [
           "guide"
@@ -85,57 +127,57 @@
       "official_source": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "intake_open": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "deadline_known": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "eligible": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "terms_reviewed": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "no_new_cost": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "no_binding_terms": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "privacy_cleared": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "facts_evidenced": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "authorship_allowed": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       },
       "no_overlap": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "8d21c506ac171f74c1a5eafb5088da4835c82fa877a81e4e30f5c37ca0d0f7d6"
+        "context": "ad9dad23c744271072f98d4613d247a4da14546bac4e768ebc010ab189308880"
       }
     },
     "scope": "project-only",

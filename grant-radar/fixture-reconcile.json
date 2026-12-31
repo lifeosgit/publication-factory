@@ -16,7 +16,7 @@
         "applicant": "Example Group"
       },
       "goal": [
-        "education"
+        "garden education"
       ],
       "deliverable": [
         "guide"
@@ -29,13 +29,13 @@
       ],
       "evidence": "Fictional call v1"
     },
-    "profile_digest": "ce7dae24de7d8ae38d962fd066ec4a9a2b08bea8c8ecbd684280bc1dff4074d2",
+    "profile_digest": "9cd1df8c59435e56eba998fcc6d3e7316094083694419702ed9e9e6474ffb80b",
     "options": [
       {
         "id": "guide",
         "work": "garden guide",
         "goal": [
-          "education"
+          "garden education"
         ],
         "deliverable": [
           "guide"
@@ -86,57 +86,57 @@
       "official_source": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "intake_open": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "deadline_known": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "eligible": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "terms_reviewed": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "no_new_cost": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "no_binding_terms": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "privacy_cleared": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "facts_evidenced": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "authorship_allowed": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       },
       "no_overlap": {
         "pass": true,
         "evidence": "Fictional check only",
-        "context": "89324611021312a7b2a175704770d86c3d68f141c1f3b3a037658ae3f1c4b443"
+        "context": "b440ca827f88fd9b6413a099eae2516d87ee92b0de402946b38147a2cbe55a13"
       }
     },
     "scope": "project-only",

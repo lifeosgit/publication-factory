@@ -4,7 +4,7 @@ The [feedback forms](../FEEDBACK.md) accept questions, reports, suggestions and 
 
 ## Maintainer run
 
-Use an authorized maintainer account. A separate runner can repeat these steps. Installing Chat to Project gives the skill no background access, update permission or reporting channel.
+Use an authorized maintainer account. Start read-only. Before any external write, verify the acting identity, repository, visibility, authorized scope and current revision. A separate runner can repeat these steps. Installing Chat to Project gives the skill no background access, update permission or reporting channel.
 
 1. **Resume.** Read the last verified receipt and current main commit. Check outstanding work, open pull requests and other active releases in this shared repository. Reuse work in progress. If the base changes, inspect the new diff and repeat verification.
 2. **Collect.** Check [issue #6](https://github.com/lifeosgit/publication-factory/issues/6) and all issues and pull requests, open and closed. Page through their comments, submitted reviews, inline review threads and commit comments. Include edited messages, reopened work and bot findings. Check Discussions separately when enabled. Record unknown coverage. Retry missing pages before advancing the last complete scan.
@@ -16,9 +16,16 @@ Use an authorized maintainer account. A separate runner can repeat these steps. 
 8. **Verify.** Reopen main, inspect the merge commit and check its CI. Compare published files and ZIP against the tested bytes. Check the actual download paths. For discovery, test relevant task queries against the root README and inspect the skill directory from a clean context. Record the query, coverage and source revision. Search indexing can lag. Keep the previous verified version until this succeeds. If verification fails, pause distribution, correct or revert through a checked pull request and verify again.
 9. **Update and retest.** For an authorized installation compare its current files to the previous release. Preserve local changes and platform metadata. Update one matching copy only, reopen it and run the [smoke test](README.md#install-once-for-repeat-use). Restore the last working copy if needed. Other users choose when to upgrade. With permission, reply in the original thread with the version link and a short retest request. Otherwise keep a draft. A retest stays unconfirmed until someone reports the outcome.
 
+## Verify boundaries before release
+
+- Try [preflight only](TRY.md#check-before-work) for each explicitly named skill. Compare the loaded version against the matching entry in [release.json](release.json). Check first visible output separately from the order of observable calls. Use two turns for hosts that show only the final response. No project reads or writes during preflight.
+- Run the [scope](TRY.md#choose-what-to-reuse) and [completion](TRY.md#decide-what-to-keep) cases. Check advice without prompting for it. Verify no automatic archiving, deletion, repeated skill creation or delegation on an audit.
+- Use [the GitHub simulation](TRY.md#check-a-github-request) for [Dot GitHub Release](GITHUB.md). Check its independent version, folder, ZIP and file hashes under `github_release`. Keep the original pair request separate. Inspect releases for private material. A review, merge and public download each need their own evidence.
+- Check the text-only path first. Use already available host tools and approved free apps or MCP connections where relevant. Require no new server, account permissions, dependency installs or paid API calls. Offline Python tests use the standard library.
+
 ## Source and repair checks
 
-Run the [volunteer rota](TRY.md#recover-a-volunteer-rota) and [handmade catalog](TRY.md#repair-a-handmade-catalog) with the standalone file and the installed skill in isolated fictional contexts. Verify the package includes [Discovery](../skills/chat-to-project/references/Discovery.md) and [Project Repair](../skills/chat-to-project/references/Project-Repair.md) inside Chat to Project. Keep the two existing installation paths. No third package is required.
+Run the [volunteer rota](TRY.md#recover-a-volunteer-rota) and [handmade catalog](TRY.md#repair-a-handmade-catalog) with the standalone file and the installed skill in isolated fictional contexts. Verify the package includes [Discovery](../skills/chat-to-project/references/Discovery.md) and [Project Repair](../skills/chat-to-project/references/Project-Repair.md) inside Chat to Project. Neither path requires the GitHub add-on.
 
 - Check observed reads before questions or assembly. Test a missing transcript, a recoverable run, an alias collision, an explicit source restriction, denied access, exhausted alternatives and a translation that must trigger no search. A correct draft from supplied text cannot establish connector access.
 - Check which record is editable, who owns each step and whether both generated labels refer to the correct revision. Repeat a correction, change a revision mid-edit and protect an active older run and pending save. Use simulated writes. Inspect read-only runs for side effects.
@@ -51,3 +58,9 @@ git diff --check
 ## Resume after a failure
 
 Keep a private receipt with source IDs and revisions, last complete coverage, decision, issue, previous release, tested head, checks, released commit, installation readback, retest state and next action. Keep unfinished work open across scans. Recheck the live state after any timeout before retrying. A merged change with a failed installation needs an installation retry only. Count an independent user outcome separately from automated checks, downloads and maintainer trials.
+
+## Personal checks and maintainer work
+
+A personal check compares installed packages to their published versions. Follow [the update guide](../skills/chat-to-project/references/Maintenance.md). A maintenance report uses only explicitly designated private records. Reuse the [current snapshot](../skills/chat-to-project/references/Journal.md#storage-and-reporting) and report missing coverage. Do not forward it to maintainers. Opening a public case is a separate choice.
+
+If a maintainer has authorized periodic research, choose one concrete gap. Search by task. Shortlist current, actively reviewed upstream projects with relevant examples and compatible licensing. Check issues, maintenance, tests and releases alongside stars. Inspect the smallest applicable source files in full at pinned revisions. Never execute an upstream hook. Record the scope, review evidence, a comparison with the current behavior and a passing or failing fictional case. Leave unchanged work alone. Test changes to roles, project bindings and the exact return path before any authorized upgrade.

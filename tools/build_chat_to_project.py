@@ -16,12 +16,25 @@ SOURCES = ("SKILL.md", "agents/openai.yaml", "references/Decisions.md",
            "references/Retest.md", "references/Routes.md", "references/Journal.md", "scripts/journal.py",
            "references/Discovery.md", "references/Project-Repair.md",
            "scripts/discover.py", "scripts/repair.py",
-           "scripts/plan.py", "scripts/feedback.py")
+           "scripts/plan.py", "scripts/feedback.py", "references/Scope.md",
+           "scripts/route.py", "scripts/preflight.py",
+           "scripts/intake.py", "references/Intake.md",
+           "scripts/maintenance.py", "references/Maintenance.md")
 
 
 BUILDER = ROOT / "skills/dot-workflow-builder"
 SECOND = ROOT / "dot-workflow-builder.zip"
-PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py")
+PARTS = ("SKILL.md", "agents/openai.yaml", "references/Build.md", "scripts/build.py",
+         "references/Dispatch.md", "scripts/dispatch.py",
+         "scripts/preflight.py")
+DELIVERY = ROOT / "skills/dot-github-release"
+THIRD = ROOT / "dot-github-release.zip"
+GITHUB = ("SKILL.md", "agents/openai.yaml", "references/Delivery.md", "references/Checks.md",
+          "scripts/preflight.py", "scripts/check.py", "scripts/snapshot.py")
+
+
+def delivery():
+    return {DELIVERY.name + "/" + name: safe(DELIVERY / name).read_bytes() for name in GITHUB}
 
 
 def companion():
@@ -43,10 +56,20 @@ def release_record(sources):
     files = companion()
     if "# Dot Workflow Builder · " + version[1] not in files[BUILDER.name + "/SKILL.md"].decode().splitlines():
         raise ValueError("Companion version mismatch")
+    github = delivery()
+    github_version = re.fullmatch(r"# Dot GitHub Release · (\d+\.\d+\.\d+)",
+                                  github[DELIVERY.name + "/SKILL.md"].decode().splitlines()[5])
+    if not github_version:
+        raise ValueError("GitHub release specialist version mismatch")
+    for folder in (DELIVERY, BUILDER):
+        if safe(folder / "scripts/preflight.py").read_bytes() != sources[SKILL.name + "/scripts/preflight.py"]:
+            raise ValueError("Refresh preflight.py from Chat to Project")
     info = {
         "name": "chat-to-project", "version": version[1], "license": "MIT",
         "repository": "https://github.com/lifeosgit/publication-factory",
-        "summary": "Recover project context, assemble a private project or repair an existing workflow.",
+        "summary": "Sort a conversation across projects, reuse prior work and repair existing workflows.",
+        "intake": "skills/chat-to-project/references/Intake.md",
+        "maintenance": "skills/chat-to-project/references/Maintenance.md",
         "examples": ["Review this thread", "What changed in the project?",
                      "Turn this conversation into a project", "Repair this existing project"],
         "hosts": ["dot in ChatGPT", "ChatGPT Work", "Codex"],
@@ -57,6 +80,14 @@ def release_record(sources):
         "repair": "skills/chat-to-project/references/Project-Repair.md",
         "journal": "skills/chat-to-project/references/Journal.md",
         "feedback": "FEEDBACK.md", "archive": ARCHIVE.name,
+        "scope": "skills/chat-to-project/references/Scope.md",
+        "github_release": {
+            "name": DELIVERY.name, "skill": "skills/" + DELIVERY.name,
+            "version": github_version[1], "optional": True,
+            "guide": "chat-to-project/GITHUB.md", "archive": THIRD.name,
+            "archive_sha256": sha256(safe(THIRD).read_bytes()).hexdigest(),
+            "files_sha256": {k: sha256(v).hexdigest() for k, v in sorted(github.items())}
+        },
         "companion": {
             "name": BUILDER.name, "version": version[1], "skill": "skills/" + BUILDER.name,
             "summary": "Create a private skill draft from a recurring process with fictional tests.",
@@ -79,6 +110,7 @@ def check():
         raise ValueError("Refresh the Chat to Project release record")
     check_zip(ARCHIVE, sources)
     check_zip(SECOND, companion())
+    check_zip(THIRD, delivery())
 
 
 def check_zip(path, sources):
@@ -100,6 +132,7 @@ if __name__ == "__main__":
         safe(COPY).write_bytes(data["chat-to-project/references/Chat-to-Project.md"])
         safe(ARCHIVE).write_bytes(package(data))
         safe(SECOND).write_bytes(package(companion()))
+        safe(THIRD).write_bytes(package(delivery()))
         safe(RECORD).write_bytes(release_record(data))
     check()
-    print("Both skill packages match their reviewed sources and release record.")
+    print("All three skill packages match their reviewed sources and release record.")

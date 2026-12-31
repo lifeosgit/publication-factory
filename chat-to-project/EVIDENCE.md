@@ -1,4 +1,47 @@
-# What we checked in 2.5.0
+# What we checked in 2.7.1
+
+[2.7.0](https://github.com/lifeosgit/publication-factory/pull/21) validated two prepared lists. Removing the final item from both lists or omitting one destination from an unapplied decision produced no warning. The [new check](../skills/chat-to-project/references/Intake.md#check-a-rough-request-against-the-source) compares a separately reviewed map against the original extent, revision and proposed routes. A mismatch holds that packet. Matching labels cannot prove that two readings captured the same meaning.
+
+| Maintainer check with fictional inputs | Outcome |
+| --- | --- |
+| [Intake](../tests/test_project_intake.py) | A missing tail, a dropped recipient or mismatched revision holds the checked plan. An idea for a released guide stays in the backlog. Paused and completed projects stay closed without blocking independent work. |
+| [Builder](../tests/test_workflow_builder.py) and [dispatch](../tests/test_dispatch.py) | The old registry accepted a nested coordinator that dispatch rejected. Both now reject it. A successful second worker no longer hides an earlier partial result. |
+| [Isolated package calls](../tests/test_project_integration.py) | A temporary manager ran the actual builder and review scripts from verified ZIP contents and checked both returns. Tests also covered a missing package, a timeout, an unrelated reply and a failed review. No account, live worker service or background delivery was tested. |
+| Standalone file and fresh handoff | The first reader kept the repeated correction to 11, flagged the missing time designation and returned a sign plus an unsent editor request. A separate reader reproduced both from the opener. Removing the location held only the affected work. A paused job, a proposed feature and a deferred settings check remained separate. |
+
+These are maintainer tests. A real host must supply the permitted source, invoke workers, store results and verify each write. No independent use is inferred.
+
+## Earlier checks in 2.7.0
+
+The old version could split work by output, but it lacked a per-decision record of every intended project and verified revision. Run [one thread, several projects](TRY.md#one-thread-several-projects).
+
+| Maintainer check | Observed result |
+| --- | --- |
+| Isolated single file, fictional sign and released guide | The reader grouped an old name with the current project, kept one 11 am correction, returned a separate request for the guide and left an unrelated idea in the backlog. |
+| Russian request without a product name | A reader found the correct setup from the repository home page, resolved a second project name, recognized a repeated correction, held any public changes and kept an unrelated idea separate. Host selection was outside this navigation exercise. |
+| Fresh reader with only the handoff | Returned the same sign with all six details and one open request for the guide. No real projects were changed. |
+| Missing index and conflicting times | Project creation was held. The conflict left only the time out of the sign. A preliminary progress message preceded the receipt in this trial. Use two turns when timing matters. |
+| [Routing tests](../tests/test_project_intake.py) and [return checks](../tests/test_dispatch.py) | Review found a missing owner and an alias that could hide a collision. Both now block unsafe matching. The packaged companions accept a checked handoff and cannot take over as manager. |
+| [Maintenance](../tests/test_maintenance.py), [journal](../tests/test_project_journal.py) and [delivery](../tests/test_github_release.py) | Replayed fictional update choices, duplicate task bindings, private counts and incomplete public receipts. These checks perform no scheduled job, installation or publication. |
+
+The installed coordinator entry went from 10,224 to 4,788 UTF-8 bytes. A full build still loads the complete instructions. This measures file size only. Actual token use, live host selection and independent use are unmeasured.
+
+## Earlier checks in 2.6.0
+
+The previous version handled a direct closure request. The new [end check](TRY.md#decide-what-to-keep) also applies when a job finishes. Repository delivery now has a [separate optional skill](GITHUB.md) with its own version.
+
+| Maintainer trial | What happened |
+| --- | --- |
+| Preflight only, one explicit request per package | The three readers identified the local versions and distinguished the candidate record from a verified public release. No project work was returned. A public goal with a reported private target stayed on hold. |
+| Single file, corrected and repeated book swap, missing source | The sign kept Saturday at 11 am, Pine Hall, free entry and no sign-up. A fresh reader reproduced it from the opener alone. A completely missing source prompted a request for an excerpt. The original stayed open for the unfinished handoff. |
+| Complete fictional handoff, separate ongoing work | Given a report of accepted work and verified recovery, the reader offered archiving or keeping the original. The second team's ongoing work went to a separate project check. No chat was changed. |
+| GitHub preparation with only a private destination | The reader held the public transfer, proposed a private checkpoint and kept a membership list out of both file sets. These were simulations. No account settings changed. |
+
+**Visibility matters.** An early line in a progress message was absent from the final text of a single-file trial. We made the explicit start rule clearer. A final answer cannot establish what a particular app showed before work. Use the [two-turn check](../START.md#check-before-work) when timing matters.
+
+Codex listed all three packages as enabled in a temporary profile. [Local checks](../tests/test_release_preflight.py) cover changed and missing files, malformed records, a changed diff and private review categories. A draft could use the optional specialist's name before it was installed. The [builder tests](../tests/test_workflow_builder.py) now cover that collision, aliases and a legitimate installed route. [Scope checks](../tests/test_project_route.py) and [delivery checks](../tests/test_github_release.py) use supplied evidence. They cannot prove permissions, execution, host selection or independent adoption.
+
+## Earlier checks in 2.5.0
 
 ## Can the assistant recover a project when the opening chat is missing?
 

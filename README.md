@@ -5,56 +5,58 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 | What do you have? | What can you leave with? |
 | --- | --- |
 | A long discussion full of corrections | [Chat to Project](chat-to-project/README.md) gives you a current brief, first draft and next action. |
+| One conversation about several projects | [Sort a mixed thread](chat-to-project/TRY.md#one-thread-several-projects) turns one corrected time into a sign update and a separate request for a published guide. An unrelated idea stays in the backlog. |
 | An older project with conflicting copies | [Project Repair](chat-to-project/README.md#repair-an-existing-project) inside Chat to Project helps you find where to edit and which outputs need a refresh. |
 | The same multi-step job completed twice | [Dot Workflow Builder](chat-to-project/README.md#turn-repeated-work-into-a-skill) turns the method into a private skill draft with fictional checks. |
+| A project ready for GitHub review | [Dot GitHub Release](chat-to-project/GITHUB.md) checks a proposed checkpoint or release. Optional and read-only by default. |
+| A grant call and two possible projects | [Grant Radar](grant-radar/README.md) compares fit and flags a possible repeat submission. [Try the garden club example](grant-radar/TRY.md). |
 | A photo of an object | [Treasures](KEEP.md) separates what you can see from what needs research and drafts a publication plan. Use [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md) separately. |
 
 [Turn a conversation into a project](chat-to-project/README.md) · [Work from a photo with Treasures](#treasures--from-a-photo-to-a-publication-plan) · [All setups](PORTFOLIO.md)
 
 ## Chat to Project
 
-Turn a conversation into a project brief, decision log, next actions and a first draft. **Chat to Project** is a free MIT agent skill for dot in ChatGPT, ChatGPT Work and Codex. It helps you pick up a long discussion in a fresh chat without losing corrections.
-
-**Paste this into your assistant** or [open the installation guide](START.md).
-
-```text
-Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
-```
-
-Ask “Review this thread” for decisions or “What should we add to the project from this conversation?” for just the changes. [View the skill folder](skills/chat-to-project/) · [Release data for tools](chat-to-project/release.json)
-
-**Where did we leave off?** You ask for the Cedar Garden volunteer rota. The original chat is missing. A previous automation run under the old name, East Beds, records a correction from 8 to 9 am. The project ID matches. Another team's Cedar Garden has a different ID. [Try the exercise](chat-to-project/TRY.md#recover-a-volunteer-rota).
-
-> **Cedar Garden · Saturday watering**\
-> 9 am · One volunteer still needed
-
-In 2.5.0, before asking you for details or assembling a project, the assistant checks relevant sources it can actually read in the permitted account and reports gaps. Say “Use only this chat” to limit the search. Installation grants no new access or background monitoring.
-
-**Where do I fix it?** You corrected an item's height to 14 cm in your catalog. Both printed labels still say 12 cm. [Project Repair](chat-to-project/TRY.md#repair-a-handmade-catalog) keeps one editable item record and shows how to regenerate both labels with a reference to that record. It's included in Chat to Project.
-
-**Before.** You agreed on a free Saturday book swap at 10 am at Oak Hall with no sign-up. Later you changed the time to 11 and moved to Pine Hall. A volunteer suggested registration. Which details belong on the sign?
-
-**After.** If the brief already has the correct time, you get one venue change. The registration idea stays out. Ask for the sign and the result is ready to use.
+**Before** · A free book swap moves from 10 to 11 am, then from Oak Hall to Pine Hall. A volunteer suggests registration.\
+**After** · The brief, handoff and printable sign agree. The suggestion stays out.
 
 > **FREE BOOK SWAP**\
 > Saturday at 11 am · Pine Hall\
 > Families welcome · No sign-up needed
 
-Repeating the correction leaves one current sign. If two organizers confirm different prices, work on the room layout can continue while the price waits for a decision.
+**Paste this into your assistant** or [open the installation guide](START.md). The pair includes Chat to Project and Dot Workflow Builder 2.7.1.
 
-**Did the save work?** A timeout leaves you with a finished sign and no confirmation. The [private journal](chat-to-project/QUALITY.md) flags the unfinished save. Reopen the destination. If the correct sign is there, record the check and keep one copy.
+```text
+Install Chat to Project and Dot Workflow Builder for me and check both. If you cannot install them, use Chat to Project here. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+```
 
-[**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md)
+Ask **“Review this thread”** for decisions, **“What's changed since the brief?”** for updates or **“Turn this into a project”** for a first draft and a handoff. On completion, look for [advice about keeping the original](chat-to-project/TRY.md#decide-what-to-keep). No chat is archived or deleted.
+
+**Try the same thread twice.** Ask “Which projects already use this decision?” Recheck after the first result is saved and verified. Expect only outstanding changes. [Update choices](START.md#choose-your-update-settings) are separate from installation.
+
+**What did the plan miss?** [Try a dictated request](chat-to-project/TRY.md#catch-a-missing-request) with a correction, two destinations and a paused project. A status report should distinguish planned work from observed results.
+
+**Check before work.** Select the skill explicitly and ask “Preflight only. Show the loaded version, checked release, mode, target and gaps. Stop.” Read the response, then send the task separately. Use this [two-turn check](START.md#check-before-work) if the app displays only final replies.
+
+**Missing history?** The assistant checks relevant sources within your permissions and reports gaps. Say “Use only this chat” to restrict the search. Try [a missing rota](chat-to-project/TRY.md#recover-a-volunteer-rota), [two stale catalog labels](chat-to-project/TRY.md#repair-a-handmade-catalog) or [a save that timed out](chat-to-project/QUALITY.md). Installation grants no access or monitoring.
+
+[**Try it with one file**](chat-to-project/Chat-to-Project.md) · [**Install for dot or Codex**](chat-to-project/README.md#install-once-for-repeat-use) · [Reproduce the checks](chat-to-project/TRY.md) · [What our tests cover](chat-to-project/EVIDENCE.md) · [Skill folder](skills/chat-to-project/) · [Release data](chat-to-project/release.json)
 
 ## Dot Workflow Builder
 
-**Before.** For each show a club organizer filters unconfirmed performances, puts confirmed ones in time order, checks durations and rewrites the program.
+**Before** · A club repeats the same steps for every show. Filter out tentative acts, sort by start time and check durations.\
+**After** · A 15-minute waltz at 6 pm and a 10-minute tango at 6:15 give a 25-minute program ending at 6:25. The tentative samba stays off the program.
 
-**After.** Chat to Project spots two completed editions. Give it a 15-minute waltz at 6 pm, a 10-minute tango at 6:15 and a tentative samba. You get a 25-minute program ending at 6:25, plus a skill draft that can check the next set of notes. Changing the time twice on one show still counts as one job.
+Two completed editions can justify a private club skill draft. Two corrections to the same show count as one job. First [check for an existing method](chat-to-project/TRY.md#choose-what-to-reuse). A temporary agent can handle an independent review where supported. A different audience with its own records may need a separate project.
 
-**Where should it run?** Two programs for the same club justify a club-only draft. Once approved, its coordinator can request a program and receive it back once. Another club asking for a program gets no access to that workflow. [Try the scope checks](chat-to-project/TRY.md#check-who-can-call-the-skill).
+[Run the example](chat-to-project/TRY.md#turn-repeated-work-into-a-skill) · [Check who can call the skill](chat-to-project/TRY.md#check-who-can-call-the-skill) · [Inspect the builder](skills/dot-workflow-builder/SKILL.md) · [Compare six source projects](chat-to-project/RESEARCH.md) · [Installation](START.md)
 
-[Run the example](chat-to-project/TRY.md#turn-repeated-work-into-a-skill) · [Inspect the builder](skills/dot-workflow-builder/SKILL.md) · [Compare six source projects](chat-to-project/RESEARCH.md) · [Installation](START.md)
+## Dot GitHub Release
+
+For a project checkpoint or release on GitHub, request [this optional skill](chat-to-project/GITHUB.md) separately. It starts read-only. Keep private notes and journals out of public releases. A local copy or open pull request cannot prove publication.
+
+```text
+Install only Dot GitHub Release for me and check it. Keep GitHub read-only. https://github.com/lifeosgit/publication-factory/blob/main/START.md
+```
 
 ## Treasures · From a photo to a publication plan
 

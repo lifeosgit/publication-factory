@@ -57,10 +57,10 @@ def validate(row):
     fields = {"seq", "stage", "status", "evidence", "code"}
     if seq == 1:
         fields.update(("version", "start"))
-        require(row.get("version") in ("2.3.0", "2.4.0", "2.4.1", "2.5.0", "unknown"))
+        require(row.get("version") in ("2.3.0", "2.4.0", "2.4.1", "2.5.0", "2.6.0", "2.7.0", "2.7.1", "unknown"))
         require(row.get("start") in ("live", "late"))
         if row["start"] == "live":
-            require(row["version"] in ("2.4.0", "2.4.1", "2.5.0") and row.get("stage") == "intake")
+            require(row["version"] in ("2.4.0", "2.4.1", "2.5.0", "2.6.0", "2.7.0", "2.7.1") and row.get("stage") == "intake")
     if "unit" in row:
         fields.add("unit")
         require(type(row["unit"]) is int and 1 <= row["unit"] <= 99)
@@ -252,7 +252,44 @@ def public(rows):
     ))
 
 
+def rollup(packet):
+    """Summarize one authorized snapshot. No storage, run labels or text in output."""
+    require(type(packet) is dict and set(packet) == {"coverage", "runs", "issues"})
+    require(packet["coverage"] in ("complete", "partial"))
+    runs, issues = packet["runs"], packet["issues"]
+    for group in (runs, issues):
+        require(type(group) is dict and len(group) <= 512)
+        require(all(k.isascii() and k.isdecimal() and k[0] != "0" and len(k) <= 8 for k in group))
+    result = {"coverage": packet["coverage"], "runs_seen": len(runs),
+              "late": 0, "pending_attempts": 0, "signals_by_run": {}, "cases": {}}
+
+    def count(key, label):
+        group = result[key]
+        group[label] = group.get(label, 0) + 1
+
+    for rows in runs.values():
+        check(rows)
+        result["late"] += int(rows[0]["start"] == "late")
+        result["pending_attempts"] += len(open_attempts(rows))
+        # One signal per evidence class and category per run. Signals are not bugs.
+        signals = {(r["evidence"], r["code"]) for r in rows
+                   if r["status"] in ("failed", "partial", "hold") or r["code"] in PROBLEMS}
+        for kind, code in signals:
+            count("signals_by_run", kind + "/" + code)
+    for case in issues.values():
+        require(type(case) is dict and set(case) == {"owner", "status", "evidence"})
+        require(case["owner"] in ("project", "skill"))
+        require(case["status"] in ("open", "fixed") and case["evidence"] in EVIDENCE)
+        require(case["status"] != "fixed" or case["evidence"] == "readback")
+        count("cases", "/".join((case["owner"], case["status"], case["evidence"])))
+    if not runs:
+        result["coverage"] = "unknown"
+    return json.dumps(result, sort_keys=True)
+
+
 def main(args):
+    if args == ["rollup"]:
+        return rollup(decode(sys.stdin.buffer.read(LIMIT + 1)))
     require(len(args) in (1, 2) and args[0] in ("record", "summary", "public"),
             "Usage: journal.py record DIR | summary [DIR] | public [DIR]")
     action = args[0]

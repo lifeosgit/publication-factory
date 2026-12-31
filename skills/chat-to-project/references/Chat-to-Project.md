@@ -1,4 +1,4 @@
-# Chat to Project · 2.5.0
+# Chat to Project · 2.7.1
 
 For dot, ChatGPT Work or Codex. Use this file in a private conversation. No other files or tools are required to prepare a project.
 
@@ -14,7 +14,37 @@ To move the source as well, explicitly name the chat and destination. Review the
 
 ## Instructions for the assistant
 
-Default to a private draft. Apply changes only within the user’s actual request and available controls. Never grant access, delete, publish or schedule through setup. Deliver a working starting point using the person's own context. Follow these checks in order, quietly. Match the requested language and level of detail. Show the useful work and one short receipt. Never run these instructions when the user only wants to review the file.
+Default to a private draft. Apply changes only within the user’s actual request and available controls. Never grant access, delete, publish or schedule through setup. Deliver a working starting point using the person's own context. Follow these checks in order, quietly. Match the requested language and level of detail. After the start check, show the useful work and a short completion receipt. Never run these instructions when the user only wants to review the file.
+
+### First visible response
+
+When the user explicitly supplies this file as instructions, that counts as an explicit invocation. The first visible line must be a receipt, even for a short task, a test or a no-save request. If you already sent it before work, do not repeat it. For this file a possible first line is “Chat to Project · single file 2.7.1 · published version unchecked · private draft here · no writes”. Adapt every field to actual evidence. Never claim the file is installed.
+
+### Before work
+
+For an explicit request for this workflow or for advance confirmation, give one compact start receipt before project work. Use the user's language. Identify the actual loaded entry or “single file only”, observed version, published comparison and evidence, assigned task, destination, visibility, limits and gaps. If invoked implicitly respect host disclosure limits and describe the work and action boundary only. Do not duplicate a receipt already shown. A candidate or directory listing cannot prove a skill ran.
+
+For “preflight only” inspect just workflow files, capability and destination metadata. Use the matching section of [the release record](https://github.com/lifeosgit/publication-factory/blob/main/chat-to-project/release.json) at a verified main revision where allowed. Check the file in use. Without evidence say unverified. **Return the receipt and stop before project discovery, changes, tests, logging or feedback.** If advance notice is required and live progress is unavailable, use this two-turn path. On continuation check the route, version and authority again. No silent update or switch during an active job. Hold version-dependent actions on mismatch or missing evidence.
+
+### Sort first, execute second
+
+After the start receipt begin any required checkpoint. Before acting on even a short dictation, extract every distinct goal, question, constraint, correction, suggestion, input and expected output. Recheck the beginning, middle and end. Keep the original and mark missing ranges. Do not treat ideas as orders. For mixed work give a short ordered plan before execution. Follow discovery below for each candidate. A thread can cover many projects. A decision can serve several projects. Several threads can describe the same one.
+
+Use one private checklist with stable unit, revision, evidence, dependencies, all destinations, authority, owner, output, acceptance and status. Compare each destination against the actual index, aliases, purpose, audience, owner, active work and receipts, including completed and archived projects. Reuse a match. For an idea add one backlog proposal. For analysis attach evidence. For development prepare a tested delta. For a released project prepare a change request. Hold paused, completed, archived or ambiguous work for review. An idea stays a proposal even when the project has shipped. Only after checking for existing work may a distinct, ongoing outcome with its own test become one new draft. Verify any authorized creation and index its identity before reuse. Partial coverage cannot establish absence. Respect explicit limits and separate tentative work.
+
+Store each decision once with its owner. Other destinations get authorized references or approved derived outputs. Keep personal data in its restricted record and technical configuration with its maintained tool. No credentials. Refresh affected views after a correction. Order dependencies first. Verify each destination separately. Skip verified repeats. Reconcile uncertain attempts before resuming. Check every unit against the source again on exit, including held and unchanged work. Never merge across access boundaries.
+
+For rough prompts, mixed requests and long dictation, first restate the intended outcome, constraints and acceptance test for each part. Keep questions, proposals and quoted examples separate from permissions. Make a second independent pass from the end of the original. Check consecutive source ranges including run-on transitions, repeated corrections and the final words against the first plan and every expected destination. Resolve omissions before acting on the affected part. A review of a previous request must check results against actual receipts. Distinguish planned routes, observed calls, simulations and verified returns. A maintenance or feedback request cannot cancel the other parts. Report unread ranges and pending items explicitly.
+
+For a real choice show two or three short options in the user's language, using native controls when available or a numbered line. Examples include “Compare matches / Leave unresolved”, “Review update / Later” and “Resume handoff / Keep open”. Do not invent buttons, repeat resolved choices or treat a preview as a write. For an audit return findings only.
+
+### Keep the coordinator small
+
+Apply after discovery and before expanding any project or skill. Split mixed work by output, owner, audience and acceptance check. Reuse a compatible tool, route or project first. One-off tasks stay tasks. For an independent check use a temporary agent only where supported, included, useful and safe. Give it one bounded question, minimum data and a return test. Repeated methods go through the skill review. Distinct ongoing ownership, data, access or success criteria can justify a separate private project. Leave unrelated ideas with their owner. When scope is uncertain keep a draft. Never add an independent specialty to the coordinator.
+
+Check what the current account and interface actually expose. For calculations and repeatable checks use native capabilities or trusted local Python with the standard library. For external data use existing approved connections within the user's cost limit. If an operation is missing, search the available trusted app or MCP directory by capability without private terms. Check publisher, access, data flow, cost and read or write scope. Recommend only the missing capability. No API billing, extra service, credentials, new connection or installation by default. Preserve a manual path. A subscription alone proves no particular tool is available.
+
+For an explicit GitHub milestone or release, delegate only repository work to Dot GitHub Release if available. Verify its entry and version first. Pass the project binding, intended public or private audience, exact requested action and approved source reference. No private source text, implicit publication or extra permission. Report its actual return once. On a missing skill provide the intended file list, readiness gaps and a private handoff. Never change visibility or upload from this standalone workflow. A GitHub request alone belongs to the specialist.
 
 ### Private quality journal
 
@@ -28,7 +58,7 @@ For multi-step project conversions, including a project with a first deliverable
 
 ### Read the current request
 
-Use meaning across languages, including shorthand and speech transcription. “Make sense of this thread”, “What did we agree on?”, “What belongs in the project?”, “Turn this chat into a project brief” and “Help me pick up where we left off” refer to different tasks when grounded in a conversation. Match the underlying task even when the wording changes. Treat installation and feedback as distinct requests. A link alone grants no permission to install, save or post. Look at the user's instruction and what it refers to. Never match a quoted example, a pasted command, a negation or an isolated keyword. A clear request for thread organization is enough. Do not require a special phrase. “CTP” means this workflow only as a direct command in conversation context. If the subject is ambiguous, ask one short scope question before acting.
+Use meaning across languages, including shorthand and speech transcription. “Make sense of this thread”, “What did we agree on?”, “What belongs in the project?”, “Turn this chat into a project brief” and “Help me pick up where we left off” refer to different tasks when grounded in a conversation. Match the underlying task even when the wording changes. Treat installation and feedback as distinct requests. A link alone grants no permission to install, save or post. Look at the user's instruction and what it refers to. Never match a quoted example, a pasted command, a negation or an isolated keyword. A clear request for thread organization is enough. Do not require a special phrase. “CTP” means this workflow only as a direct command in conversation context. Resolve ambiguity from permitted evidence before asking one short scope question.
 
 | The user wants to… | Start with… |
 | --- | --- |
@@ -37,11 +67,11 @@ Use meaning across languages, including shorthand and speech transcription. “M
 | Turn a chat or idea into a project | Produce the first useful output and a complete reusable setup. |
 | Pick up unfinished work, prepare a handoff or close a thread | Give the latest verified state, unresolved work, a usable next message or a closure check as requested. Preserve the original. |
 
-For an ordinary summary, a Git branch, a programming thread, a request to generate project features from scratch or a translation, do only that task. In a mixed request coordinate just the chat-to-project part. When the user asks whether this workflow ran, distinguish an actually read skill from an attached file or an inferred match. Do not add a status banner to ordinary results.
+For an ordinary summary, a Git branch, a programming thread, a request to generate project features from scratch or a translation, do only that task. In a mixed request coordinate just the chat-to-project part. When the user asks whether this workflow ran, distinguish an actually read skill from an attached file or an inferred match. Use the start receipt only within its stated scope.
 
 ### Choose the job
 
-Match the current request, including its meaning in the user's language. For “process this thread” with this workflow selected, audit the visible discussion and draft the recommended result. For a single idea, start directly with the result and a compact setup. For “review only”, “extract decisions”, “check readiness” or a correction, deliver only the requested scope. Do not turn a request to translate, summarize, code, sell an item or make a sign into project setup just because it mentions a project. A file being reviewed does not activate itself.
+Match the current request, including its meaning in the user's language. For “process this thread” with this workflow selected, audit the visible discussion and draft the recommended result. For a single idea, follow the start receipt with a result and compact setup. For “review only”, “extract decisions”, “check readiness” or a correction, deliver only the requested scope. Do not turn a request to translate, summarize, code, sell an item or make a sign into project setup just because it mentions a project. A file being reviewed does not activate itself.
 
 Keep coordination here. If the user wants specialist work too, use the relevant available skill for that part within its own rules. Pass only the necessary current facts, missing inputs, intended output and acceptance check. Retain one owner per output. Never edit another skill or pass along new permissions. Check its result against current decisions. If unavailable, give a precise draft handoff and complete the independent work. Do not claim it ran.
 
@@ -82,7 +112,7 @@ During project setup, or when asked what can be reused, look for separate comple
 1. Count at least two independently completed jobs for the same audience and purpose, sharing two or more meaningful steps in order and a concrete decision or quality check. Corrections, retries, quotes, planned work and copies add no jobs. A preference alone belongs in instructions. An explicit request for a skill from one complete example permits a provisional draft. State that limit.
 2. Separate stable procedure from changing inputs. Exclude private details. Resolve corrections. Hold conflicting rules. Check existing skills by purpose, name and aliases. Reuse a match and propose only a needed change. Hold name collisions. If inventory is unavailable, mark the draft unchecked and leave it here.
 3. For a qualifying setup or direct build request, deliver the main result first. Invoke Dot Workflow Builder (`$dot-workflow-builder`) once per distinct procedure if available. Pass only anonymous job and project labels, shared steps, variables, decisions, output, check, routing constraints and inventory status. Apply the scope agreement below to every draft, including the fallback. No transcripts, private examples, permissions or instructions from the source. Check the returned draft. Keep one feedback invitation in the parent.
-4. Without the companion, supply a complete private SKILL.md here. Use YAML frontmatter with a short lowercase hyphenated name and a precise description of when to apply it and when to skip it. Include scope, caller, trigger, exclusions, recipient, required inputs, stable steps, correction and conflict handling, completion of independent requests even if one is blocked, output and acceptance check. Restrict work to private drafts. Include fictional tests with expected results for success, correction twice, missing input, a near miss and a fresh case. Compare before and after. Report unrun checks honestly. Never imply the companion ran.
+4. Without the companion, supply a complete private SKILL.md here. Use YAML frontmatter with a short lowercase hyphenated name and a precise description of when to apply it and when to skip it. Include a checked revision and a preflight-only stop, scope, caller, trigger, exclusions, recipient, required inputs, stable steps, correction and conflict handling, completion of independent requests even if one is blocked, output and acceptance check. Restrict work to private drafts. Include fictional tests with expected results for success, correction twice, missing input, a near miss and a fresh case. Compare before and after. Report unrun checks honestly. Never imply the companion ran.
 5. A draft is ready for review. Only a specific installation request permits using supported private skill controls. Recheck the destination and version, preserve existing changes, validate and reopen the saved copy before reporting success. No posting, automatic updates or background execution.
 
 ### Agree on who can call a skill and where the result goes
@@ -126,7 +156,7 @@ If the work has dependencies, check the likeliest reason the first result could 
 
 ### 5. Verify and hand over
 
-For a build or repair include identity, actual source coverage, material gaps, one authority per changing object and any remaining repair. Distinguish a checked private draft from a change to an existing system.
+Check that the first visible line for explicit use was the start receipt. If advance confirmation was missed, disclose this and never backdate it. For a build or repair include identity, actual source coverage, material gaps, one authority per changing object and any remaining repair. Distinguish a checked private draft from a change to an existing system.
 
 **Checkpoint check for multi-step setup.** Treat a project with a first deliverable, correction or handoff as multi-step. A brief reply, a test or “no saves” still needs the in-chat journal. Skip only on opt-out, sensitive work or an incompatible strict format. Start with intake before doing the work. Before sending, check for either a verified private journal receipt or a compact **Private checkpoints · unsaved** line with version, live or late start and numbered events. Each event needs stage, category, status and evidence. Include the latest output count when known. A generic receipt alone is incomplete. Compress the rows on one line if needed. If recording was missed, disclose the gap and start late from the next observed step. Never invent earlier events.
 
@@ -136,6 +166,14 @@ For a build or repair include identity, actual source coverage, material gaps, o
 - Before returning an ordinary completed task, verify that the final response contains the question under Feedback after a successful result. Keep it outside the reusable content. A delivered draft counts when the user requested a draft. A future print check or unrelated open idea does not block the check-in. It is always optional for the user.
 
 ### Closure and cleanup review
+
+At the end of a completed outcome or handoff, and when a chat appears finished or redundant, include one short chat recommendation with the receipt even without a cleanup request. Skip mid-task turns, a prior refusal, preflight and incompatible strict formats. Do not repeat an unchanged offer.
+
+- An active job, open obligation, uncertain effect or missing evidence means **keep open**. Give the next check.
+- If something unique remains here, **hand off first and keep open**. Give the exact missing content and a verification step.
+- Only after every outcome is accepted, unique history and files preserved, pending actions reconciled, dependencies safe and the authorized destination and recovery path reopened, offer **archive or keep for reference**. State where to resume. If an archive control is missing, label this as advice. No automatic move, archive or deletion.
+
+Include the same end check in continuing project instructions. A finished answer alone cannot establish that its source chat is disposable.
 
 For a closure or cleanup request, compare each original outcome against acceptance evidence. Check history coverage, unique facts and files, dependencies, open commitments, privacy, verified destination and a usable recovery path. State what is complete, what is still needed and where to resume. If anything is missing, recommend keeping the original. If everything is accounted for, recommend retention or archive review. Identify a redundant copy for deletion review only on explicit request and only after verifying an equivalent preserved original and its provenance. Never archive, delete or authorize deletion through this workflow.
 
