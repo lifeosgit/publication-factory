@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.0 · Grant Radar · 30 December 2026
+
+[Grant Radar](grant-radar/README.md) compares documented projects with a funder's requirements and checks the current record before recommending a private draft. The offline ZIP includes fictional examples and tests. Controller event v2 checks work identity, current history and verified repeats. [Review the migration steps](grant-radar/BETA.md) before replacing a beta. Hosting, background monitoring, ledger updates and submission are outside this release.
+
 ## 2.7.1 · Chat to Project and Dot Workflow Builder · 30 December 2026
 
 Check every part of a long request against the original and each intended project. Keep simple ideas in the backlog and isolate paused or completed work. Reject unsupported reporting lines before dispatch. Preserve unresolved returns when independent work succeeds. The optional GitHub component stays at 1.1.0.

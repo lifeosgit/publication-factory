@@ -9,6 +9,7 @@ Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenA
 | An older project with conflicting copies | [Project Repair](chat-to-project/README.md#repair-an-existing-project) inside Chat to Project helps you find where to edit and which outputs need a refresh. |
 | The same multi-step job completed twice | [Dot Workflow Builder](chat-to-project/README.md#turn-repeated-work-into-a-skill) turns the method into a private skill draft with fictional checks. |
 | A project ready for GitHub review | [Dot GitHub Release](chat-to-project/GITHUB.md) checks a proposed checkpoint or release. Optional and read-only by default. |
+| A grant call and two possible projects | [Grant Radar](grant-radar/README.md) compares fit and flags a possible repeat submission. [Try the garden club example](grant-radar/TRY.md). |
 | A photo of an object | [Treasures](KEEP.md) separates what you can see from what needs research and drafts a publication plan. Use [Research Factory](setups/Research-Factory.md), [Content Factory](setups/Content-Factory.md) or [Publication Factory](setups/Publication-Factory.md) separately. |
 
 [Turn a conversation into a project](chat-to-project/README.md) · [Work from a photo with Treasures](#treasures--from-a-photo-to-a-publication-plan) · [All setups](PORTFOLIO.md)
