@@ -1,0 +1,24 @@
+{
+  "archive": "dot-grant-radar.zip",
+  "controller_contract": "grant-radar/event-v2",
+  "files_sha256": {
+    "LICENSE": "1af9c84733ad304b8befe6ea39fd2aeb8f27966de8d7a48f961433431fd87619",
+    "grant-radar/BETA.md": "1abc62f0b39b514c51038b8db9b1a83b7ffb1456834f71771a5bacb3d50d9755",
+    "grant-radar/README.md": "8a47499fcc3cb63acc8a777506ec7cab937a877c9fd9d5ee5eff0b4a91aa3ec1",
+    "grant-radar/TRY.md": "72a6ec291c4ff56d76a4e85940b98a5d26960fbbe262f6a6b4f01e067f0b3f95",
+    "grant-radar/build.py": "b51674de43b224e772114978fa502af43df9010cc9f547205daf16837adcefed",
+    "grant-radar/fixture-case.json": "93190b8252097390b67b84393082339aebbb934843b35c510cda5e2c4f5ef83b",
+    "grant-radar/fixture-event.json": "b88d03d26166f2756dcaee717a5edd62757547f1d5fba7e50db31c9fafc6eca6",
+    "grant-radar/fixture-profile.json": "6be79663586092e801a6fbae029700ff2d75ed709beebffc75ae704b4307fda3",
+    "grant-radar/fixture-reconcile.json": "b7b1cc4e983bcdf7d532b7c1329754bd5b268362ff3423d1f5958a867678d723",
+    "skills/dot-grant-radar/SKILL.md": "e7086d560990a16e4e2ca59712230f96d3e49730825c7e18c1608c4619d4faf9",
+    "skills/dot-grant-radar/references/WORKFLOW.md": "00119a8e2a22550d27312c96f40d3c58a709d116037bf1e7bf0f0670a948743f",
+    "skills/dot-grant-radar/scripts/radar.py": "dee2fc932687009ad81b1904b9eb96472391037c5408e53257aa826b819bb33c",
+    "skills/dot-grant-radar/scripts/test_radar.py": "c236e2b9b3ba0915f7612c332b944115a75d919bcf739631afb989684a462f92"
+  },
+  "license": "MIT",
+  "local_zip_sha256": "c0f00cf43094bfec1d56d75dea4b32be3f0f8f437f289f4bc2b1d842904488b6",
+  "name": "dot-grant-radar",
+  "scope": "offline assessment only",
+  "version": "0.1.0"
+}

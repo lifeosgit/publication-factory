@@ -58,7 +58,7 @@ The direct example keeps its original fields. To let an education service reques
 
 The three work IDs must be distinct. Each hop names one parent. The lineage lists every service from the root to the caller. The host verifies the grant against the entire binding, active path, roles, current policy, source selection and return address. Keep the verified grant reference in the assignment. A changed path requires reconciliation. For a successful response, check both recipient fields for education. A route error yields a safe diagnostic for the host. No calls on return.
 
-For `--specialist`, use the worker's own binding, including its approved delegation where applicable. Compare the exact assignment and version against the trusted service request. Only service roles can have children. Chat to Project, Workflow Builder and GitHub Release are leaves. The optional Radar beta retains its own direct Controller contract. Never infer delegated support for another tool. Use checked references for permitted peer exchanges. Pass neither chat history nor a coworker's authority.
+For `--specialist`, use the worker's own binding, including its approved delegation where applicable. Compare the exact assignment and version against the trusted service request. Only service roles can have children. Chat to Project, Workflow Builder and GitHub Release are leaves. Grant Radar 0.1.0 uses its own direct Controller contract, `grant-radar/event-v2`. Use [private aliases](Pilot.md#grant-radar-interface) in the separate pilot assignment. Never infer delegated support for another tool. Use checked references for permitted peer exchanges. Pass neither chat history nor a coworker's authority.
 
 ## Other specialists
 

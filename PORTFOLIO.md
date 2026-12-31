@@ -13,6 +13,7 @@ For the full workflow, pick the closest match. Use a single file for a chat draf
 | An existing project with conflicting copies | [**Project Repair**](chat-to-project/README.md#repair-an-existing-project) · Included in Chat to Project. Trace stale outputs to one editable source and protect work in progress. | [Refresh two catalog labels](chat-to-project/TRY.md#repair-a-handmade-catalog) |
 | A repeatable task within a conversation | [**Dot Workflow Builder**](chat-to-project/README.md#turn-repeated-work-into-a-skill) · Draft and test a reusable method directly or after Chat to Project finds a repeat. | [Prepare a show program](chat-to-project/TRY.md#turn-repeated-work-into-a-skill) |
 | A project checkpoint or release on GitHub | [**Dot GitHub Release**](chat-to-project/GITHUB.md) · Optional. Check scope, visibility and the current revision before any authorized change. | [Try a read-only review](chat-to-project/TRY.md#check-a-github-request) |
+| A grant call and a current record | [**Grant Radar 0.1.0**](grant-radar/README.md) · Check two project options against the call and decide whether to draft, pause or skip. Offline, MIT. | [Try the garden club](grant-radar/TRY.md) · [Download the ZIP](dot-grant-radar.zip) |
 | A photo or notes about an object | [**Treasures**](Treasures.md) · Research the item, prepare a story and adapt it into channel drafts with a publication plan. | [Investigate a brass-colored owl](examples/treasures/DEMO.md) |
 | Only the evidence | [**Research Factory**](setups/Research-Factory.md) · Make an item card with observations, defects and open checks. | A brass color leaves the material unknown. |
 | Only the creative work | [**Content Factory**](setups/Content-Factory.md) · Use checked facts for copy and a visual brief. | Keep the missing felt pad in the story. |
@@ -45,6 +46,14 @@ Version numbers describe the files on this page. Installation requests that link
 Try [reserving one copy shared by two bundles](examples/treasures/DEMO.md#two-bundles-one-shared-copy).
 
 **Optional setup help** · Ask your assistant to check and unpack only the packages you chose. The [local unpacker](controller/Unpack.md) needs a trusted copy of this repository and a compatible private workspace. Your app handles activation separately. If those controls are missing, stay with [one chat file](Dot-Start.md).
+
+## Check a draft offline
+
+[**Dot DraftCheck**](https://github.com/lifeosgit/dot-draftcheck) compares a draft with your own rules. Try a reserved bookend whose description hides a missing pad and invites a purchase. Select a finding, correct the text and run the check again.
+
+[Download the browser checker](https://github.com/lifeosgit/dot-draftcheck/releases/download/v0.2.0/DraftCheck.html) · [Watch the 29-second demo](https://github.com/lifeosgit/dot-draftcheck/releases/download/v0.2.0/DraftCheck-demo.mp4) · [Get the Python kit](https://github.com/lifeosgit/dot-draftcheck/releases/tag/v0.2.0)
+
+Open the HTML file locally for a quick check. The Python edition adds measurements, custom states and batch reports. Both work without an account or uploads. A person still reviews the meaning and decides whether to publish.
 
 ## Help shape the next version
 

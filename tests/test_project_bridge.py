@@ -138,9 +138,56 @@ class Bridge(unittest.TestCase):
         audit["original"]["length"] = audit["reviewed"]["length"] = len(units)
         self.assertEqual(self.call()["blockers"], ["split-review"])
 
+    def test_grant_pilot_matches_current_offline_release(self):
+        # Use a separate offline fixture. A successful draft does not activate any service.
+        folder = ROOT / "grant-radar"
+        packet = json.loads((folder / "fixture-event.json").read_bytes())
+        release = json.loads((folder / "release.json").read_bytes())
+        guide = (self.skill / "references/Pilot.md").read_text().split("## Grant Radar interface")[1]
+        self.assertEqual(release["controller_contract"], packet["schema"])
+        self.assertEqual(release["version"], packet["assignment"]["version"])
+
+        def evaluate(command, payload):
+            script = ROOT / "skills/dot-grant-radar/scripts/radar.py"
+            run = subprocess.run([sys.executable, "-I", "-B", script, command],
+                                 input=json.dumps(payload).encode(), cwd=self.home,
+                                 capture_output=True, check=True, timeout=6)
+            reply = json.loads(run.stdout)
+            self.assertEqual((reply["effects"], reply["write"], reply["submit"]), ([], False, False))
+            return reply
+
+        returned = evaluate("event", packet)
+        self.assertEqual(returned["status"], "DRAFT")
+        self.assertEqual(evaluate("verify", dict(packet=packet, returned=returned))["status"], "MATCH")
+        self.assertEqual(evaluate("event", dict(packet, schema="grant-radar/event-v1"))["status"], "HOLD")
+        self.assertEqual(evaluate("event", dict(packet, prior_effect="UNKNOWN_EFFECT"))["status"], "HOLD")
+        self.assertEqual(evaluate("event", packet), returned)
+        self.assertIn("Grant Radar " + release["version"], guide)
+        self.assertIn("`" + packet["schema"] + "`", guide)
+        self.assertNotIn("`grant-radar/event-v1`", guide)
+
+    def test_pilot_uses_separate_assignment_and_preserves_radar_key(self):
+        raw = (ROOT / "grant-radar/fixture-event.json").read_bytes()
+        radar = json.loads(raw)["assignment"]
+        self.assertNotEqual(self.job["intake_id"], radar["intake_id"])
+        original = self.call()
+        self.assertEqual(original["status"], "DRAFT")
+        for key in ("intake_id", "source_revision"):
+            mismatch = deepcopy(self.p)
+            mismatch["case"][key] = "wrong"
+            self.assertEqual(self.call(mismatch)["status"], "HOLD")
+        copied = deepcopy(self.p)
+        copied["assignment"]["intake_id"] = copied["case"]["intake_id"] = radar["intake_id"]
+        self.assertEqual(self.call(copied)["status"], "HOLD")
+        self.assertEqual(self.call(), original)
+        self.assertEqual((ROOT / "grant-radar/fixture-event.json").read_bytes(), raw)
+        for path in (ROOT / "controller/README.md", self.skill / "references/Controller.md"):
+            self.assertIn("Grant Radar " + radar["version"], path.read_text())
+            self.assertIn(json.loads(raw)["schema"], path.read_text())
+
     def test_specialists_are_observations_only(self):
         for name, ver in [("dot-workflow-builder", "2.8.0"), ("dot-github-release", "1.1.1"),
-                          ("dot-grant-radar", "0.1.0-beta.3"), ("tre-intake", "0.1.3"),
+                          ("dot-grant-radar", "0.1.0"), ("tre-intake", "0.1.3"),
                           ("other-specialist", "1.0.0")]:
             job = dict(self.job, executor=name, version=ver, expected_output="brief")
             obs = dict(assignment=job, status="DRAFT", result="brief", evidence=["readback"],

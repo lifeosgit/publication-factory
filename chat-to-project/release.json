@@ -67,18 +67,18 @@
       "dot-workflow-builder/scripts/preflight.py": "fd5f8c8f836b3179eacf5a2332b6ad847a630cebca8b0695db584ce9811b7c69"
     }
   },
-  "archive_sha256": "d0f94b74b087e495d64b970751dbb3fe4cd758947c5ee78cd049ec320b00ce17",
+  "archive_sha256": "b5482540fa89828ea05ea47dbeb19a4c39f77b8e0893d612838761863c4a1586",
   "files_sha256": {
     "chat-to-project/SKILL.md": "ca5b64bb9052c5e2d01c31cf204296ddefe88213e2ffd4d02e011313b085e1f5",
     "chat-to-project/agents/openai.yaml": "ab32a8c8c2f9601c1cf55b83e2eedf6d35a7031d02f89e2509d14a02b237f6f1",
     "chat-to-project/references/Chat-to-Project.md": "de028c55b0927d563592c92147e9825ec61867fa9b47a985591777311092b482",
-    "chat-to-project/references/Controller.md": "c7b9183743ab170f82988c12b9c74f22a71e091d767afc1c9d06fbb15b3da34f",
+    "chat-to-project/references/Controller.md": "6a87cc1faddcc6900ae473f310a560ab3f94903201a321ea941a0a620b0f8a29",
     "chat-to-project/references/Decisions.md": "f605240fb2c8e6f494a07de5f84ccee62edcb37002ed68a4332634deb25a104f",
     "chat-to-project/references/Discovery.md": "bb8e4a3f63dfb03844e46e7cb69068ba8703a6ebaf48a8a7ed6376f36305f6e9",
     "chat-to-project/references/Intake.md": "4eadf3afa9f5011fbcd0f9fc8e8d54ebeb6209fa3ff58dfea4157f8083e0eb70",
     "chat-to-project/references/Journal.md": "c7a0249fbbc1eaae43eb1612ac948a174ba55d938af3d44e95cb6582f840d524",
     "chat-to-project/references/Maintenance.md": "68335d2f41b6de5265396409047215fa7316aa82c350da114f90ae6387c90fe5",
-    "chat-to-project/references/Pilot.md": "0d581413adb488f6fc53a3487434bc6ab6824c1b924ebddd00c3495b83d3dd84",
+    "chat-to-project/references/Pilot.md": "94ab5bf0a9e22644f27adda0f7d8302a2acddf796de03ef2975ed0c66adeb711",
     "chat-to-project/references/Project-Repair.md": "2f6c6460f75f534d04c51e97dddd15f0fc923a83eff6606284918b66db64cd67",
     "chat-to-project/references/Retest.md": "90db24c3bb9b07afc3dfade71f12521ab65d33a221d28449dc4fc26c77b70b04",
     "chat-to-project/references/Routes.md": "882586da5634001d9a4fc65fc2a2a17991eda0a5e43d856c00db51baa47e3bce",
