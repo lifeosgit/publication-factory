@@ -1,0 +1,93 @@
+namespace stardelta
+
+// A bounded, deterministic join. The input contract is in README.md.
+struct Row {
+    key: str,
+    paired: bool,
+    delta: i64,
+    text: str,
+}
+
+fn number(s: str) -> u64 fails { std.Malformed } {
+    if s.len == 0 || s.len > 12 { fail std.Malformed { at: 0 } }
+    for c in std.bytes.of_str(s) {
+        if c < '0' || c > '9' { fail std.Malformed { at: 0 } }
+    }
+    std.num.parse_u64(s) ?? fail std.Malformed { at: 0 }
+}
+
+fn valid_key(s: str) -> bool {
+    if s.len == 0 || s.len > 180 { return false }
+    for c in std.bytes.of_str(s) {
+        if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') { continue }
+        if c != '-' && c != '_' && c != '.' && c != '/' { return false }
+    }
+    true
+}
+
+fn add(mut table: std.Map<str,u64>, key: str, count: u64) fails { std.Malformed } {
+    if table.len() >= 100000 || table.contains(key) { fail std.Malformed { at: 0 } }
+    table.insert(key.clone(), count)
+}
+
+fn compare(text: str) -> std.bytes.Bytes fails { std.Malformed } {
+    let lines = text.split("\n")
+    let hdr = lines[0].split("\t")
+    if hdr.len() != 4 || number(hdr[0])? >= number(hdr[1])? { fail std.Malformed { at: 0 } }
+    let n = number(hdr[2])?
+    let m = number(hdr[3])?
+    if n == 0 || m == 0 || n + m + 2 != lines.len() || lines[lines.len()-1] != "" {
+        fail std.Malformed { at: 0 }
+    }
+    let before = std.Map.new<str,u64>()
+    let after = std.Map.new<str,u64>()
+    for i in 1..lines.len()-1 {
+        let f = lines[i].split("\t")
+        if f.len() != 3 || !valid_key(f[1]) { fail std.Malformed { at: i } }
+        let stars = number(f[2])?
+        if f[0] == "A" { add(mut before, f[1], stars)? }
+        else if f[0] == "B" { add(mut after, f[1], stars)? }
+        else { fail std.Malformed { at: i } }
+    }
+    if before.len() != n || after.len() != m { fail std.Malformed { at: 0 } }
+    let rows = Vec.new<Row>()
+    for k in after.keys_view() {
+        let b = after.get(k) ?? fail std.Malformed { at: 0 }
+        if before.contains(k) {
+            let a = before.get(k) ?? fail std.Malformed { at: 0 }
+            let d = b.to_i64() - a.to_i64()
+            rows.push(Row { key: k.clone(), paired: true, delta: d, text: "$k\t$a\t$b\t$d\n" })
+        } else {
+            rows.push(Row { key: k.clone(), paired: false, delta: 0, text: "$k\t-\t$b\tnew\n" })
+        }
+    }
+    for k in before.keys_view() {
+        if !after.contains(k) {
+            let a = before.get(k) ?? fail std.Malformed { at: 0 }
+            rows.push(Row { key: k.clone(), paired: false, delta: 0, text: "$k\t$a\t-\tmissing\n" })
+        }
+    }
+    rows.sort_by(|a: Row, b: Row| -> std.Ordering {
+        if a.paired != b.paired { if a.paired { .Less } else { .Greater } }
+        else { b.delta.cmp(a.delta).then(a.key.cmp(b.key)) }
+    })
+    let out = std.bytes.Bytes.new()
+    for row in rows { out.push_str(row.text) }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let bytes = std.sys.Stdio.read_all_bytes(16777216)?
+    let input = try { bytes.to_str()? } catch { _ => fail std.Malformed { at: 0 } }
+    let out = compare(input)?
+    std.sys.Stdio.write_out(out)?
+}
+
+test "appearances and disappearances have no numeric delta" {
+    assert compare("1\t2\t1\t1\nA\t1\t6\nB\t2\t60\n")?.to_str()? == "1\t6\t-\tmissing\n2\t-\t60\tnew\n"
+}
+
+test "positive, flat and negative changes are sorted by net gain" {
+    let input = "1\t2\t3\t3\nA\tx\t6\nA\ty\t0\nA\tz\t0\nB\tx\t2\nB\ty\t0\nB\tz\t3\n"
+    assert compare(input)?.to_str()? == "z\t0\t3\t3\ny\t0\t0\t0\nx\t6\t2\t-4\n"
+}

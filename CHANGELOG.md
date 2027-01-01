@@ -1,5 +1,9 @@
 # Change history
 
+## Star Delta 0.1.0 preview · 1 January 2027
+
+[Dot Blood Lab](blood/README.md) adds a Blood CLI, a Python reference, two fictional snapshots and an optional offline Blood Browser check. The existing attachments are unchanged.
+
 ## 0.1.0 · Grant Radar · 30 December 2026
 
 [Grant Radar](grant-radar/README.md) compares documented projects with a funder's requirements and checks the current record before recommending a private draft. The offline ZIP includes fictional examples and tests. Controller event v2 checks work identity, current history and verified repeats. [Review the migration steps](grant-radar/BETA.md) before replacing a beta. Hosting, background monitoring, ledger updates and submission are outside this release.

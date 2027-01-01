@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "capturedAt": "2027-01-01T00:00:00Z", "totals": {"repos": 3},
+  "repos": [
+    {"id": 7, "name": "demo/old-name", "stars": 4},
+    {"id": 1, "name": "demo/map", "stars": 9},
+    {"id": 2, "name": "demo/ink", "stars": 3}
+  ]
+}
