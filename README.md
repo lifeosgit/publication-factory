@@ -2,7 +2,7 @@
 
 Free MIT skills for dot in ChatGPT, ChatGPT Work and Codex. Independent of OpenAI.
 
-[**Dot Blood Lab · Star Delta**](blood/README.md) compares two GitHub snapshots offline. Try a rename, a reused project name and a local Blood Browser example. Preview for developers.
+[**Dot Blood Lab · Star Delta**](blood/README.md) compares two GitHub snapshots offline. Try a rename, a reused project name and a local Blood Browser example. Version 0.1.0 includes a Python reference and a native Blood engine.
 
 | What do you have? | What can you leave with? |
 | --- | --- |

@@ -21,7 +21,7 @@ def unique(items):
 
 
 def timestamp(ts):
-    if not isinstance(ts, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z", ts):
+    if not isinstance(ts, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", ts):
         raise ValueError("use UTC timestamps with whole seconds")
     dt = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
     return int((dt - datetime(1970, 1, 1)).total_seconds())
@@ -50,18 +50,21 @@ def parse(doc):
                 (type(row["id"]) is not int or not 0 < row["id"] < 2**64)):
             raise ValueError("missing or invalid repository ID")
         key = str(row["id"]) if use_ids else name.lower()
-        if not use_ids:
-            if ("createdAt" in row) != use_dates:
-                raise ValueError("partial creation dates")
+        if not use_ids and ("createdAt" in row) != use_dates:
+            raise ValueError("partial creation dates")
+        created = None
+        if "createdAt" in row:
+            created = timestamp(row["createdAt"])
+            if not 0 <= created <= epoch:
+                raise ValueError("invalid creation date")
             if use_dates:
-                created = timestamp(row["createdAt"])
-                if not 0 <= created <= epoch or len(name) > 167:
+                if len(name) > 167:
                     raise ValueError("invalid dated key")
                 key += "/" + str(created)
         if key in by_key:
             raise ValueError("duplicate repository ID")
         names.add(name.lower())
-        by_key[key] = (name, stars)
+        by_key[key] = (name, stars, created)
     return epoch, ("id" if use_ids else "name+created" if use_dates else "name"), by_key
 
 
@@ -73,14 +76,24 @@ def read(path):
     return parse(json.loads(raw.decode("utf-8"), object_pairs_hook=unique))
 
 
+def matched_keys(a, b):
+    keys = a.keys() & b.keys()
+    for k in keys:
+        first, second = a[k][2], b[k][2]
+        if first is not None and second is not None and first != second:
+            raise ValueError("conflicting creation dates for one repository")
+    return keys
+
+
 def packet(left, right):
     ta, ka, a = left
     tb, kb, b = right
     if ta >= tb or ka != kb:
         raise ValueError("check time order and identity mode")
+    matched_keys(a, b)
     lines = [f"{ta}\t{tb}\t{len(a)}\t{len(b)}\n"]
     for label, group in (("A", a), ("B", b)):
-        lines.extend(f"{label}\t{k}\t{stars}\n" for k, (_, stars) in group.items())
+        lines.extend(f"{label}\t{k}\t{stars}\n" for k, (_, stars, _) in group.items())
     raw = "".join(lines).encode("ascii")
     if len(raw) > 16 << 20:
         raise ValueError("normalized stream exceeds 16 MiB")
@@ -88,7 +101,7 @@ def packet(left, right):
 
 
 def reference(a, b):
-    pairs = [(b[k][1] - a[k][1], k) for k in a.keys() & b.keys()]
+    pairs = [(b[k][1] - a[k][1], k) for k in matched_keys(a, b)]
     lines = [f"{k}\t{a[k][1]}\t{b[k][1]}\t{d}\n"
              for d, k in sorted(pairs, key=lambda item: (-item[0], item[1]))]
     for k in sorted(a.keys() ^ b.keys()):

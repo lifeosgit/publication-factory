@@ -1,8 +1,8 @@
 # Change history
 
-## Star Delta 0.1.0 preview · 1 January 2027
+## Star Delta 0.1.0 · 1 January 2027
 
-[Dot Blood Lab](blood/README.md) adds a Blood CLI, a Python reference, two fictional snapshots and an optional offline Blood Browser check. The existing attachments are unchanged.
+[Dot Blood Lab](blood/README.md) adds a Blood CLI, a Python reference, two fictional snapshots and an optional offline Blood Browser check. The adapter rejects conflicting creation dates for a single repository ID. Build the source archive with `python3 -IB tools/build_star_delta.py`.
 
 ## 0.1.0 · Grant Radar · 30 December 2026
 

@@ -1,6 +1,6 @@
 # Dot Ecosystem · Ready-to-use skills
 
-**Developer preview** · [Dot Blood Lab](blood/README.md) tracks star changes and checks a fictional store page with Blood Browser.
+**Star Delta 0.1.0** · [Dot Blood Lab](blood/README.md) tracks star changes and checks a fictional store page with Blood Browser.
 
 Choose a starting point and try a fictional case in a private chat. Each setup is free under the MIT license.
 

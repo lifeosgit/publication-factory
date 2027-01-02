@@ -35,6 +35,30 @@ class Snapshots(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.parse(doc(row, dict(name="demo/a", stars=0)))
 
+    def test_id_invalid_creation(self):
+        for value in (None, "2026-02-30T00:00:00Z", "2026-12-01", "2027-01-01T00:00:01Z"):
+            with self.subTest(created=value), self.assertRaises(ValueError):
+                c.parse(doc(dict(id=7, name="demo/a", stars=4, createdAt=value)))
+
+    def test_id_contradictory_dates(self):
+        row = dict(id=7, name="demo/a", stars=4, createdAt="2026-01-01T00:00:00Z")
+        other = dict(row, name="demo/b", stars=7, createdAt="2026-02-01T00:00:00Z")
+        left = c.parse(doc(row))
+        right = c.parse(dict(doc(other), capturedAt="2027-01-02T00:00:00Z"))
+        with self.assertRaises(ValueError):
+            c.packet(left, right)
+        with self.assertRaises(ValueError):
+            c.reference(left[2], right[2])
+
+    def test_id_optional_date_on_rename(self):
+        row = dict(id=7, name="demo/a", stars=4, createdAt="2026-01-01T00:00:00Z")
+        left = c.parse(doc(row))
+        other = dict(row, name="demo/b", stars=7)
+        for value in (other, {k: v for k, v in other.items() if k != "createdAt"}):
+            right = c.parse(dict(doc(value), capturedAt="2027-01-02T00:00:00Z"))
+            self.assertTrue(c.packet(left, right).endswith(b"B\t7\t7\n"))
+            self.assertEqual(c.reference(left[2], right[2]), b"7\t4\t7\t3\n")
+
     def test_collisions(self):
         row = dict(id=3, name="demo/red", stars=1)
         for extra in (dict(row, name="demo/blue"), dict(row, id=5, name="demo/RED"),
@@ -75,7 +99,7 @@ class Native(unittest.TestCase):
     def test_parity(self):
         rng = random.Random(7)
         for _ in range(25):
-            a, b = [{str(k): ("demo/r"+str(k), rng.randrange(10**12))
+            a, b = [{str(k): ("demo/r"+str(k), rng.randrange(10**12), None)
                      for k in rng.sample(range(100), 80)} for _ in range(2)]
             proc = self.run_engine(c.packet((1, "id", a), (2, "id", b)))
             self.assertEqual(proc.returncode, 0)

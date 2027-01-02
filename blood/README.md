@@ -1,12 +1,12 @@
 # Dot Blood Lab · Star Delta
 
-**0.1.0 preview** · A small offline tool for comparing GitHub star counts.
+**0.1.0** · A small offline tool for comparing GitHub star counts.
 
 A repository called `demo/ink` had 3 stars yesterday. Today the same name has 99. Should it lead the growth chart? In the [example](after.json) the repository ID changed. Star Delta reports two unmatched records. A renamed project with the same ID keeps its history and leads with **+3**.
 
 ## Try the example
 
-Open this directory in a trusted checkout. Python 3.11 or later is enough to run the reference version. All sample data is fictional.
+Open the `blood` directory in a trusted checkout or in the extracted release archive. Python 3.11 or later is enough to run the reference version. All sample data is fictional.
 
 ```sh
 python3 -IB compare.py before.json after.json
@@ -47,7 +47,7 @@ python3 -IB compare.py before.json after.json --emit > pair.tsv
 
 Save two separate [Blood Watch](https://github.com/anomalyco/blood-watch) version 1 JSON exports at different times. Check the embedded capture time and coverage of each export. Run `python3 -IB compare.py older.json newer.json --engine ./star-delta`. Redirect standard output to a TSV file and check the exit code before consuming it. A failed comparison means discard the output and check both source files. The tool never fetches data.
 
-- Each JSON file supplies `schemaVersion`, `capturedAt` (whole UTC seconds), `totals.repos` and `repos`. Rows carry `name` and `stars`. Use a positive integer GitHub `id` on every row whenever possible.
+- Each JSON file supplies `schemaVersion`, `capturedAt` (whole UTC seconds), `totals.repos` and `repos`. Rows carry `name` and `stars`. Use a positive integer GitHub `id` on every row whenever possible. Every supplied `createdAt` must be a valid UTC timestamp no later than capture. When both snapshots give a creation date for the same ID, the dates must agree.
 - Without IDs the adapter uses lowercase names with `createdAt` when available. With names alone the result is provisional. Check transfers and reused names against GitHub. Identity modes must match. Verify any fork relationship separately.
 - The native input starts with four tab-separated integers, the earlier and later UTC epoch seconds and their respective positive row counts. Each remaining line has `A` or `B`, a canonical key and the star count separated by tabs. End each line with LF. The key is opaque, 1–180 characters from `a-z0-9._/-`. Normalize IDs before supplying raw input. Counts use up to 12 decimal digits.
 - The native output has four fields per row, the key, old and new counts, and the change. Paired rows come first, sorted by descending change then key. Unmatched keys follow in lexical order. Missing counts appear as a dash. “New” and “missing” describe visibility in these two snapshots. Verify creation dates separately.
@@ -67,6 +67,6 @@ Expect two passes of six checks. JavaScript fills in the price, a click reveals 
 
 ## Review and recovery
 
-This independent Dot project is distributed under the repository [MIT license](../LICENSE). The compiler, browser and datasets are external and retain their own terms. This preview includes no binaries. Keep snapshots separate. Rebuild after a toolchain change, rerun both suites and compare outputs. To roll back, use the Python reference without the engine or return to the previous checkout. No service or account needs to be removed.
+This independent Dot project is distributed under the repository [MIT license](../LICENSE). The compiler, browser and datasets are external and retain their own terms. This source release includes no binaries. Keep snapshots separate. Rebuild after a toolchain change, rerun both suites and compare outputs. To roll back, use the Python reference without the engine or return to the previous checkout. No service or account needs to be removed.
 
-[Contributing](../CONTRIBUTING.md) · [Report a reproducible example](../FEEDBACK.md) · [Security](../SECURITY.md)
+[Contributing](https://github.com/lifeosgit/publication-factory/blob/main/CONTRIBUTING.md) · [Report a reproducible example](https://github.com/lifeosgit/publication-factory/blob/main/FEEDBACK.md) · [Security](https://github.com/lifeosgit/publication-factory/blob/main/SECURITY.md)
